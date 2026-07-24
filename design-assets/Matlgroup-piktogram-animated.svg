@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 157.52 117">
+  <defs>
+    <style>
+      .draw {
+        fill: #000201;
+        stroke: #000201;
+        stroke-width: 1.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill-opacity: 0;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: mg-draw 2.6s ease-in-out forwards, mg-fill 0.9s ease-out 2.3s forwards;
+      }
+
+      @keyframes mg-draw {
+        to { stroke-dashoffset: 0; }
+      }
+
+      @keyframes mg-fill {
+        to { fill-opacity: 1; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .draw {
+          animation: none;
+          stroke-dashoffset: 0;
+          fill-opacity: 1;
+        }
+      }
+    </style>
+  </defs>
+  <path class="draw" pathLength="1" d="M129.36,116.96h-22.21s13.26-45.16,13.26-45.16l-38.26,35.86-9.6,9.34-18.05-.03,7.8-58.18-11.25,11.27-22.59,23.1-21.4,21.77c-.53.54-1.98,2.05-1.98,2.05l-5.07-.03v-24.18s6.8-7.05,6.8-7.05l25.21-25.61,37.33-37.81L91.38,0l-13.1,87.91,11.88-11.27,14.5-13.95,14.24-13.7,10.41-9.93,10.16-9.77,18.04-.12"/>
+</svg>
