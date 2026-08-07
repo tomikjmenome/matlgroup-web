@@ -2,7 +2,53 @@
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* kotvy v menu: plynule sroluj, ale nezapisuj #sekci do URL — refresh pak zůstane nahoře */
+  /* ---------- kotvy ----------
+     Pevné scroll-margin-top nestačí: lepkavý nav se při scrollu zmenšuje
+     (88 → 60 px na desktopu). Cíl se spočítá jednou, ale než tam scroll dojede,
+     lišta se smrskne — sekce pak dosedne o desítky pixelů jinam.
+     Proto se odsazení bere ze skutečné výšky lišty a po dojetí se dorovná. */
+  var MG_GAP = 24;   // vzduch mezi spodkem lišty a začátkem sekce (chceš níž? zvětši)
+
+  function mgStickyH(){
+    var h = 0;
+    document.querySelectorAll('nav').forEach(function(n){
+      if(getComputedStyle(n).position !== 'sticky') return;
+      if(!n.offsetParent && getComputedStyle(n).display === 'none') return;
+      var r = n.getBoundingClientRect();
+      if(r.height && r.top <= 1) h = Math.max(h, r.height);
+    });
+    return h;
+  }
+
+  /* scroll-margin-top se nastaví na aktuální výšku lišty a scrolluje se přes
+     scrollIntoView — tedy stejným mechanismem jako dřív, jen se správným odsazením */
+  function mgGoTo(el, smooth){
+    el.style.scrollMarginTop = (mgStickyH() + MG_GAP) + 'px';
+    el.scrollIntoView({behavior: (smooth && !reduce) ? 'smooth' : 'instant', block:'start'});
+
+    // po dojetí přeměř — lišta je teď ve své konečné (zmenšené) výšce
+    var tries = 0;
+    function settle(){
+      var want = mgStickyH() + MG_GAP;
+      if(Math.abs(el.getBoundingClientRect().top - want) > 2 && tries < 4){
+        tries++;
+        el.style.scrollMarginTop = want + 'px';
+        el.scrollIntoView({behavior:'instant', block:'start'});
+        requestAnimationFrame(settle);
+      }
+    }
+    if(smooth && !reduce && 'onscrollend' in window){
+      window.addEventListener('scrollend', function once(){
+        window.removeEventListener('scrollend', once);
+        settle();
+      });
+      setTimeout(settle, 900);          // pojistka, kdyby scrollend nedorazil
+    } else {
+      requestAnimationFrame(settle);
+    }
+  }
+
+  /* klik na kotvu: plynule sroluj, ale nezapisuj #sekci do URL — refresh pak zůstane nahoře */
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click', function(e){
       var id = a.getAttribute('href').slice(1);
@@ -10,14 +56,30 @@
       var target = document.getElementById(id);
       if(!target) return;
       e.preventDefault();
-      target.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+      mgGoTo(target, true);
       history.replaceState(null, '', location.pathname + location.search);
     });
   });
-  /* pokud stránka přijde s #sekcí v URL (starý odkaz), zahoď ji a začni nahoře */
+
+  /* stránka přišla s #sekcí v URL: pokud sekce existuje (odkaz z jiné stránky, např.
+     Antikoroze.dc.html#poptavka), sroluj k ní; jinak hash zahoď a začni nahoře.
+     Tady je dorovnání nejdůležitější — při načtení je lišta ještě v plné výšce. */
   if(location.hash){
+    var incoming = null;
+    try { incoming = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch(err){}
     history.replaceState(null, '', location.pathname + location.search);
-    window.scrollTo({top:0, behavior:'instant'});
+    if(incoming){
+      requestAnimationFrame(function(){ mgGoTo(incoming, false); });
+      // po dokreslení (fonty, obrázky) se pozice sekce posune — dorovnat,
+      // ale jen dokud uživatel sám nezačal scrollovat
+      var userScrolled = false;
+      addEventListener('wheel',     function(){ userScrolled = true; }, {once:true, passive:true});
+      addEventListener('touchstart',function(){ userScrolled = true; }, {once:true, passive:true});
+      addEventListener('keydown',   function(){ userScrolled = true; }, {once:true});
+      addEventListener('load', function(){ if(!userScrolled) mgGoTo(incoming, false); });
+    } else {
+      window.scrollTo({top:0, behavior:'instant'});
+    }
   }
 
   /* style-hover -> apply inline styles on hover (faithful to design) */
@@ -77,7 +139,18 @@
                              style="width:100%;height:100%;object-fit:cover;">  uvnitř .img-slot
      JS sám vloží loader (logo + záblesk), fotku stáhne až když se blíží do viewportu,
      a po načtení loader plynule schová a fotku odkryje. */
-  var MG_LOGO = 'assets/media/e50ef4c6-83f6-4ae4-a96a-efd81e74224e.png';
+  /* Kořen webu odvozený z adresy tohoto skriptu. Stránky detailu galerie leží
+     v galerie/<slug>/, takže cesta 'assets/…' by z nich mířila do jejich
+     vlastního adresáře a logo v loaderu by se nenačetlo. */
+  var MG_BASE = (function(){
+    var s = document.currentScript;
+    if(!s){
+      var vse = document.getElementsByTagName('script');
+      for(var i = vse.length - 1; i >= 0; i--){ if(/assets\/js\/main\.js/.test(vse[i].src)){ s = vse[i]; break; } }
+    }
+    return (s && s.src) ? s.src.replace(/assets\/js\/main\.js.*$/, '') : '';
+  })();
+  var MG_LOGO = MG_BASE + 'assets/media/e50ef4c6-83f6-4ae4-a96a-efd81e74224e.png';
   function mgBuildLoader(){
     var l = document.createElement('div');
     l.className = 'mg-loader';
@@ -103,6 +176,421 @@
     img.src = img.getAttribute('data-src');
     img.removeAttribute('data-src');
   }
+  /* --- before / after posuvník (stránka Antikoroze) ---
+     <div class="mg-ba" data-ba> ... <input class="mg-ba__range" type="range"> ... </div>
+     Poloha se přenáší do CSS proměnné --pos, kterou čte clip-path i rukojeť. */
+  document.querySelectorAll('[data-ba]').forEach(function(ba){
+    var range = ba.querySelector('.mg-ba__range');
+    if(!range) return;
+    function sync(){ ba.style.setProperty('--pos', range.value + '%'); }
+    range.addEventListener('input', sync);
+    sync();
+  });
+
+  /* --- poptávkový formulář bez backendu ---
+     Odesílání se napojí až se serverovou částí. Do té doby formulář neodejde
+     do prázdna: řekne to a nabídne telefon / e-mail. */
+  document.querySelectorAll('form[data-form-todo]').forEach(function(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var msg = form.querySelector('[data-form-msg]');
+      if(!msg) return;
+      msg.hidden = false;
+      msg.innerHTML = 'Odesílání formuláře zatím není spuštěné. Napište prosím na ' +
+        '<a href="mailto:info@matlgroup.cz" style="color:#D2232E;">info@matlgroup.cz</a> ' +
+        'nebo zavolejte na <a href="tel:+420732760085" style="color:#D2232E;">732 760 085</a>.';
+      msg.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+    });
+  });
+
+  /* --- slideshow postupu ---
+     Kroky se dají překlikat, nebo se přepínají samy. Autoplay se rozjede až
+     ve chvíli, kdy sekce doscrolluje do záběru, a zase se zastaví, jakmile
+     zmizí — jinak by odběhla, než se k ní člověk dostane. */
+  document.querySelectorAll('[data-slides]').forEach(function(root){
+    var tabs   = [].slice.call(root.querySelectorAll('[role="tab"]'));
+    var panels = [].slice.call(root.querySelectorAll('[role="tabpanel"]'));
+    if(tabs.length < 2 || tabs.length !== panels.length) return;
+
+    var dur = parseInt(root.getAttribute('data-interval'), 10) || 6000;
+    root.style.setProperty('--dur', dur + 'ms');
+
+    var i = 0, timer = null, running = false, inView = false, held = false;
+
+    function show(n){
+      i = (n + panels.length) % panels.length;
+      tabs.forEach(function(t, k){
+        t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        t.tabIndex = k === i ? 0 : -1;
+      });
+      panels.forEach(function(p, k){ p.classList.toggle('is-active', k === i); });
+      restartBar();
+    }
+
+    /* proužek je CSS animace — pro restart ji musíme sundat a vynutit přepočet */
+    function restartBar(){
+      var bar = tabs[i].querySelector('.mg-slides__bar');
+      if(!bar) return;
+      bar.style.animation = 'none';
+      void bar.offsetWidth;
+      bar.style.animation = '';
+    }
+
+    function schedule(){
+      clearTimeout(timer);
+      if(running && !held) timer = setTimeout(function(){ show(i + 1); schedule(); }, dur);
+    }
+    function play(){
+      if(reduce || running) return;      // při prefers-reduced-motion se nepřepíná samo
+      running = true;
+      root.classList.add('is-playing');
+      restartBar();
+      schedule();
+    }
+    function stop(){
+      running = false;
+      root.classList.remove('is-playing', 'is-paused');
+      clearTimeout(timer);
+    }
+    /* pozastavení pod kurzorem: odpočet i proužek se zastaví; po odjetí
+       se pro jednoduchost rozjede celý interval znovu od začátku */
+    function hold(on){
+      held = on;
+      root.classList.toggle('is-paused', on && running);
+      if(on){ clearTimeout(timer); }
+      else if(running){ restartBar(); schedule(); }
+    }
+
+    tabs.forEach(function(t, k){
+      t.addEventListener('click', function(){ show(k); if(running) schedule(); });
+    });
+
+    /* šipky dopředu / dozadu */
+    var prev = root.querySelector('[data-slide-prev]'),
+        next = root.querySelector('[data-slide-next]');
+    if(prev) prev.addEventListener('click', function(){ show(i - 1); if(running) schedule(); });
+    if(next) next.addEventListener('click', function(){ show(i + 1); if(running) schedule(); });
+
+    /* šipkami mezi kroky — tablist to má mít */
+    root.querySelector('[role="tablist"]').addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if(!d) return;
+      e.preventDefault();
+      show(i + d);
+      tabs[i].focus();
+      if(running) schedule();
+    });
+
+    root.addEventListener('mouseenter', function(){ hold(true); });
+    root.addEventListener('mouseleave', function(){ hold(false); });
+    root.addEventListener('focusin',    function(){ hold(true); });
+    root.addEventListener('focusout',   function(){ hold(false); });
+
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          inView = e.isIntersecting;
+          if(inView) play(); else stop();
+        });
+      }, {threshold:.4}).observe(root);
+    } else {
+      play();
+    }
+    /* na skrytém panelu nemá smysl odpočítávat */
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden) stop(); else if(inView) play();
+    });
+  });
+
+  /* --- souhlas s cookies ---
+     Výchozí stav je "nic nezapnuto" — analytika ani marketing se nespustí,
+     dokud je člověk sám nepovolí. Volba se ukládá do localStorage. */
+  (function(){
+    var KEY = 'mg-cookies', VER = 1;
+    var box = document.querySelector('[data-cookies]');
+
+    function read(){
+      try {
+        var v = JSON.parse(localStorage.getItem(KEY));
+        return (v && v.v === VER) ? v : null;      // starší verze = zeptat se znovu
+      } catch(e){ return null; }
+    }
+    function write(cats){
+      try {
+        localStorage.setItem(KEY, JSON.stringify({
+          v: VER, ts: new Date().toISOString(),
+          analytika: !!cats.analytika, marketing: !!cats.marketing
+        }));
+      } catch(e){}
+    }
+
+    /* jednoduché API pro budoucí měřicí skripty: mgConsent.allowed('analytika') */
+    window.mgConsent = {
+      get: read,
+      allowed: function(cat){ var v = read(); return cat === 'nezbytne' ? true : !!(v && v[cat]); }
+    };
+
+    if(!box) return;
+    var panel = box.querySelector('[data-cookies-panel]');
+    var moreBtn = box.querySelector('[data-cookies-prefs]');
+    function cat(id){ return box.querySelector('[data-cookie-cat="' + id + '"]'); }
+
+    function open(showPrefs){
+      var v = read();
+      if(cat('analytika')) cat('analytika').checked = !!(v && v.analytika);
+      if(cat('marketing')) cat('marketing').checked = !!(v && v.marketing);
+      box.hidden = false;
+      box.classList.remove('is-hiding');
+      togglePrefs(!!showPrefs);
+    }
+    function close(){
+      box.classList.add('is-hiding');
+      setTimeout(function(){ box.hidden = true; box.classList.remove('is-hiding'); }, reduce ? 0 : 350);
+    }
+    function togglePrefs(on){
+      if(!panel || !moreBtn) return;
+      panel.hidden = !on;
+      moreBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      moreBtn.textContent = on ? 'Skrýt nastavení' : 'Nastavení';
+    }
+    function decide(cats){ write(cats); close(); }
+
+    box.querySelector('[data-cookies-all]').addEventListener('click', function(){
+      decide({analytika:true, marketing:true});
+    });
+    box.querySelector('[data-cookies-min]').addEventListener('click', function(){
+      decide({analytika:false, marketing:false});
+    });
+    if(moreBtn) moreBtn.addEventListener('click', function(){
+      togglePrefs(panel.hidden);
+    });
+    var saveBtn = box.querySelector('[data-cookies-save]');
+    if(saveBtn) saveBtn.addEventListener('click', function(){
+      decide({
+        analytika: cat('analytika') && cat('analytika').checked,
+        marketing: cat('marketing') && cat('marketing').checked
+      });
+    });
+
+    /* odkaz v patičce — dovolí volbu kdykoli změnit, což GDPR vyžaduje */
+    document.querySelectorAll('[data-cookies-open]').forEach(function(a){
+      a.addEventListener('click', function(e){ e.preventDefault(); open(true); });
+    });
+
+    if(!read()) open(false);
+  })();
+
+  /* --- galerie: filtry + postupné načítání ---
+     Dlaždice jsou v HTML už z buildu (kvůli vyhledávačům), tady se jen
+     schovávají. Stav filtrů se zapisuje do URL, aby šel výsledek poslat
+     odkazem a fungovalo tlačítko zpět. */
+  (function(){
+    var grid = document.querySelector('[data-gallery-grid]');
+    if(!grid) return;
+
+    var KROK    = 12;                                   // kolik dlaždic přibude naráz
+    var items   = [].slice.call(grid.querySelectorAll('.g-item'));
+    var selects = [].slice.call(document.querySelectorAll('[data-filter]'));
+    var searchEl= document.querySelector('[data-gallery-search]');
+    var sortEl  = document.querySelector('[data-gallery-sort]');
+    var countEl = document.querySelector('[data-gallery-count]');
+    var emptyEl = document.querySelector('[data-gallery-empty]');
+    var moreBtn = document.querySelector('[data-gallery-more]');
+    var resets  = [].slice.call(document.querySelectorAll('[data-filter-reset]'));
+    var resetVPanelu = document.querySelector('.g-side [data-filter-reset]');
+    var sideEl = document.querySelector('[data-gallery-side]');
+    var sideToggle = document.querySelector('[data-side-toggle]');
+    var sideBadge = document.querySelector('[data-side-badge]');
+    var clearBtn = document.querySelector('[data-search-clear]');
+    var limit   = KROK;
+
+    /* diakritika stranou — ať "skoda" najde Škodu */
+    function bezDiakritiky(s){
+      return (s || '').toLowerCase().normalize ? (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '') : (s || '').toLowerCase();
+    }
+
+    /* skupiny dlaždic (služba) se chovají jako select — hodnota je na kontejneru */
+    var chipGroups = [].slice.call(document.querySelectorAll('[data-filter-chips]'));
+
+    function stav(){
+      var s = {};
+      selects.forEach(function(sel){ if(sel.value) s[sel.getAttribute('data-filter')] = sel.value; });
+      chipGroups.forEach(function(g){
+        var v = g.getAttribute('data-value');
+        if(v) s[g.getAttribute('data-filter-chips')] = v;
+      });
+      return s;
+    }
+
+    /* u každé dlaždice číslo, kolik realizací by po jejím zapnutí zbylo
+       (ostatní filtry a hledání se do toho počítají) */
+    function prepocitejDlazdice(){
+      var q = dotaz();
+      chipGroups.forEach(function(g){
+        var klic = g.getAttribute('data-filter-chips');
+        var ostatni = stav();
+        delete ostatni[klic];
+        [].forEach.call(g.querySelectorAll('.g-opt'), function(b){
+          var v = b.getAttribute('data-value');
+          var s = Object.assign({}, ostatni);
+          if(v) s[klic] = v;
+          var n = items.filter(function(el){ return sedi(el, s, q); }).length;
+          var el = b.querySelector('[data-chip-count]');
+          if(el) el.textContent = n;
+          b.classList.toggle('is-empty', n === 0);
+        });
+      });
+    }
+    function dotaz(){ return searchEl ? searchEl.value.trim() : ''; }
+
+    function sedi(el, s, q){
+      var ok = Object.keys(s).every(function(k){ return el.getAttribute('data-' + k) === s[k]; });
+      if(ok && q) ok = bezDiakritiky(el.getAttribute('data-hledat')).indexOf(bezDiakritiky(q)) !== -1;
+      return ok;
+    }
+
+    /* řazení mění pořadí prvků v mřížce, ne jen jejich viditelnost */
+    function serad(){
+      var jak = sortEl ? sortEl.value : 'nej';
+      var kopie = items.slice().sort(function(a, b){
+        var da = a.getAttribute('data-datum') || '', db = b.getAttribute('data-datum') || '';
+        if(jak === 'stare'){
+          if(!da) return 1;
+          if(!db) return -1;
+          return da.localeCompare(db);
+        }
+        if(jak === 'vybrane'){
+          var fa = a.getAttribute('data-featured'), fb = b.getAttribute('data-featured');
+          if(fa !== fb) return fb.localeCompare(fa);
+        }
+        return db.localeCompare(da);
+      });
+      kopie.forEach(function(el){ grid.appendChild(el); });
+    }
+
+    function vykresli(){
+      var s = stav(), q = dotaz(), vyhovuje = 0, zobrazeno = 0;
+      items.forEach(function(el){
+        if(sedi(el, s, q)){
+          vyhovuje++;
+          el.hidden = zobrazeno >= limit;
+          if(!el.hidden) zobrazeno++;
+        } else {
+          el.hidden = true;
+        }
+      });
+
+      var filtrovano = Object.keys(s).length > 0 || !!q;
+      if(countEl){
+        countEl.textContent = vyhovuje === 0 ? ''
+          : (filtrovano ? 'Zobrazeno ' + zobrazeno + ' z ' + vyhovuje + ' odpovídajících realizací'
+                        : 'Zobrazeno ' + zobrazeno + ' z ' + vyhovuje + ' realizací');
+      }
+      if(emptyEl) emptyEl.hidden = vyhovuje !== 0;
+      grid.hidden = vyhovuje === 0;
+      if(moreBtn) moreBtn.hidden = zobrazeno >= vyhovuje;
+      if(resetVPanelu) resetVPanelu.hidden = !filtrovano;
+      if(sideBadge){
+        var kolik = Object.keys(s).length + (q ? 1 : 0);
+        sideBadge.hidden = kolik === 0;
+        sideBadge.textContent = kolik;
+      }
+      if(clearBtn) clearBtn.hidden = !q;
+      prepocitejDlazdice();
+    }
+
+    /* filtry v adrese: galerie.html?sluzba=antikoroze&znacka=Škoda */
+    function doUrl(){
+      var s = stav();
+      if(dotaz()) s.q = dotaz();
+      if(sortEl && sortEl.value !== 'nej') s.razeni = sortEl.value;
+      var q = new URLSearchParams(s).toString();
+      history.replaceState(null, '', location.pathname + (q ? '?' + q : ''));
+    }
+    function zUrl(){
+      var q = new URLSearchParams(location.search);
+      selects.forEach(function(sel){
+        var v = q.get(sel.getAttribute('data-filter'));
+        if(v && [].some.call(sel.options, function(o){ return o.value === v; })) sel.value = v;
+      });
+      chipGroups.forEach(function(g){
+        var v = q.get(g.getAttribute('data-filter-chips'));
+        var b = v && g.querySelector('.g-opt[data-value="' + CSS.escape(v) + '"]');
+        if(!b) return;
+        g.setAttribute('data-value', v);
+        [].forEach.call(g.querySelectorAll('.g-opt'), function(x){
+          var on = x === b;
+          x.classList.toggle('is-on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+      if(searchEl && q.get('q')) searchEl.value = q.get('q');
+      var r = q.get('razeni');
+      if(sortEl && r && [].some.call(sortEl.options, function(o){ return o.value === r; })) sortEl.value = r;
+    }
+
+    selects.forEach(function(sel){
+      sel.addEventListener('change', function(){ limit = KROK; doUrl(); vykresli(); });
+    });
+    if(searchEl){
+      var t = null;
+      searchEl.addEventListener('input', function(){
+        clearTimeout(t);                       // psaní se nevyhodnocuje po každém písmenu
+        t = setTimeout(function(){ limit = KROK; doUrl(); vykresli(); }, 180);
+      });
+      searchEl.addEventListener('keydown', function(e){ if(e.key === 'Enter') e.preventDefault(); });
+    }
+    if(sortEl) sortEl.addEventListener('change', function(){ serad(); doUrl(); vykresli(); });
+
+    chipGroups.forEach(function(g){
+      g.addEventListener('click', function(e){
+        var b = e.target.closest('.g-opt');
+        if(!b || !g.contains(b)) return;
+        g.setAttribute('data-value', b.getAttribute('data-value'));
+        [].forEach.call(g.querySelectorAll('.g-opt'), function(x){
+          var on = x === b;
+          x.classList.toggle('is-on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        limit = KROK; doUrl(); vykresli();
+      });
+    });
+
+    /* na úzké obrazovce je panel sbalený pod tlačítkem */
+    if(sideToggle && sideEl) sideToggle.addEventListener('click', function(){
+      var open = sideEl.classList.toggle('is-open');
+      sideToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    if(clearBtn) clearBtn.addEventListener('click', function(){
+      searchEl.value = '';
+      limit = KROK; doUrl(); vykresli();
+      searchEl.focus();
+    });
+
+    resets.forEach(function(b){
+      b.addEventListener('click', function(){
+        selects.forEach(function(sel){ sel.value = ''; });
+        chipGroups.forEach(function(g){
+          g.setAttribute('data-value', '');
+          [].forEach.call(g.querySelectorAll('.g-opt'), function(x){
+            var on = x.getAttribute('data-value') === '';
+            x.classList.toggle('is-on', on);
+            x.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        });
+        if(searchEl) searchEl.value = '';
+        limit = KROK; doUrl(); vykresli();
+        grid.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+      });
+    });
+    if(moreBtn) moreBtn.addEventListener('click', function(){ limit += KROK; vykresli(); });
+
+    zUrl();
+    serad();
+    vykresli();
+  })();
+
   var lazyImgs = document.querySelectorAll('img.img-load[data-src]');
   if(lazyImgs.length){
     if('IntersectionObserver' in window){

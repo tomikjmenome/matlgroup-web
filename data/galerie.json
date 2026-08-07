@@ -1,0 +1,88 @@
+{
+  "_navod": [
+    "Zdroj pravdy pro galerii. Po úpravě spusť z kořene repa: node tools/build.js",
+    "Build z toho vygeneruje dlaždice do galerie.html a stránku pro každou realizaci.",
+    "Povinné: slug, titulek, sluzba. Ostatní může být null.",
+    "sluzba: antikoroze | nakup-a-prodej | cisteni-a-detailing | folie-a-polepy | preprava-vozidel | pneuservis",
+    "media[].role: hlavni (náhled v mřížce) | before | after | process",
+    "media[].alt je POVINNÝ u každé fotky — popiš, co na ní je.",
+    "\"demo\": true označí ukázkový záznam bez fotek. Na dlaždici se zobrazí štítek UKÁZKA.",
+    "TODO-OBSAH: demo záznamy smazat, až klient dodá reálné realizace a fotky."
+  ],
+
+  "realizace": [
+    {
+      "slug": "antikorozni-ochrana-podvozku",
+      "titulek": "Antikorozní ochrana podvozku",
+      "sluzba": "antikoroze",
+      "znacka": null,
+      "model": null,
+      "rok": null,
+      "datum": null,
+      "featured": true,
+      "popis": "Kompletní ošetření podvozku voskem včetně dutin.",
+      "media": [
+        {
+          "role": "hlavni",
+          "src": "assets/media/09a963e4-6672-4e9b-be93-8e100533866b.jpg",
+          "alt": "Antikorozní ochrana podvozku vozidla"
+        }
+      ]
+    },
+    {
+      "slug": "kryta-preprava-vozidla",
+      "titulek": "Krytá přeprava vozidla",
+      "sluzba": "preprava-vozidel",
+      "znacka": null,
+      "model": null,
+      "rok": null,
+      "datum": null,
+      "featured": true,
+      "popis": "Přeprava krytým přepravníkem, pojištěno do 18 mil. Kč.",
+      "media": [
+        {
+          "role": "hlavni",
+          "src": "assets/media/1401206e-c458-4be2-8d1d-c215043850c0.jpg",
+          "alt": "Krytá přeprava vozidla přepravníkem Matl Group"
+        }
+      ]
+    },
+    {
+      "slug": "prodej-ctyrkolek",
+      "titulek": "Prodej čtyřkolek",
+      "sluzba": "nakup-a-prodej",
+      "znacka": null,
+      "model": null,
+      "rok": null,
+      "datum": null,
+      "featured": true,
+      "popis": "Zprostředkování nákupu a prodeje včetně pojištění.",
+      "media": [
+        {
+          "role": "hlavni",
+          "src": "assets/media/3e2b4b4e-1586-4641-a753-253422533096.jpg",
+          "alt": "Čtyřkolky připravené k prodeji"
+        }
+      ]
+    },
+
+    { "demo": true, "slug": "ukazka-octavia-antikoroze", "titulek": "Škoda Octavia", "sluzba": "antikoroze",
+      "znacka": "Škoda", "model": "Octavia", "rok": 2016, "datum": "2026-03-14", "featured": false,
+      "popis": null, "media": [] },
+    { "demo": true, "slug": "ukazka-transporter-antikoroze", "titulek": "Volkswagen Transporter", "sluzba": "antikoroze",
+      "znacka": "Volkswagen", "model": "Transporter", "rok": 2019, "datum": "2026-02-02", "featured": false,
+      "popis": null, "media": [] },
+    { "demo": true, "slug": "ukazka-hilux-antikoroze", "titulek": "Toyota Hilux", "sluzba": "antikoroze",
+      "znacka": "Toyota", "model": "Hilux", "rok": 2022, "datum": "2026-01-20", "featured": false,
+      "popis": null, "media": [] },
+    { "demo": true, "slug": "ukazka-superb-detailing", "titulek": "Škoda Superb", "sluzba": "cisteni-a-detailing",
+      "znacka": "Škoda", "model": "Superb", "rok": 2018, "datum": "2025-12-08", "featured": false,
+      "popis": null, "media": [] },
+    { "demo": true, "slug": "ukazka-bmw-polepy", "titulek": "BMW řada 3", "sluzba": "folie-a-polepy",
+      "znacka": "BMW", "model": "řada 3", "rok": 2015, "datum": "2025-11-19", "featured": false,
+      "popis": null, "media": [] },
+    { "demo": true, "slug": "ukazka-transit-pneuservis", "titulek": "Ford Transit", "sluzba": "pneuservis",
+      "znacka": "Ford", "model": "Transit", "rok": 2020, "datum": "2025-10-30", "featured": false,
+      "popis": null, "media": [] }
+  ]
+}
