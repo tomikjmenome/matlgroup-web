@@ -18,7 +18,7 @@
   .g-cta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:44px;background:#101113;color:#fff;margin-top:16px;padding:42px 48px;text-decoration:none;box-sizing:border-box;}
   .g-cta__accent{position:absolute;top:0;right:0;bottom:0;width:320px;background:linear-gradient(#D2232E,#8f141c);transform:skewX(-18deg) translateX(90px);opacity:.16;pointer-events:none;}
   .g-cta__tex{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 26px);pointer-events:none;}
-  .g-cta__btn{display:inline-flex;align-items:center;background:#D2232E;color:#fff;padding:19px 40px;transform:skewX(-8deg);box-shadow:0 12px 30px rgba(210,35,46,.3);transition:background .25s ease,transform .25s ease,box-shadow .25s ease;white-space:nowrap;}
+  .g-cta__btn{display:inline-flex;align-items:center;flex:0 0 auto;background:#D2232E;color:#fff;padding:19px 40px;margin-right:14px;transform:skewX(-8deg);box-shadow:0 12px 30px rgba(210,35,46,.3);transition:background .25s ease,transform .25s ease,box-shadow .25s ease;white-space:nowrap;}
   .g-cta:hover .g-cta__btn{background:#b81c26;transform:skewX(-8deg) translateY(-3px);box-shadow:0 16px 38px rgba(210,35,46,.4);}
   .g-cta__btn>span{display:inline-flex;align-items:center;gap:14px;transform:skewX(8deg);font:italic 700 26px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;}
   .g-cta__arrow{transition:transform .3s ease;}
