@@ -490,8 +490,8 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 
 
 /* --- mřížka --- */
-.g-grid{display:grid;grid-template-columns:repeat(min(3,var(--visible,3)),1fr);gap:2px;background:#E4E4E1;}
-.g-item{position:relative;display:flex;flex-direction:column;background:#101113;overflow:hidden;}
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.g-item{position:relative;display:flex;flex-direction:column;background:#101113;box-shadow:0 0 0 1px #E4E4E1;overflow:hidden;}
 .g-item[hidden]{display:none;}
 .g-item__media{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;
   background:linear-gradient(150deg,#34383d,#1b1e21);}
@@ -531,7 +531,7 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .g-detail__nav--next{text-align:right;}
 
 @media (max-width:1100px){
-  .g-grid{grid-template-columns:repeat(min(2,var(--visible,2)),1fr);}
+  .g-grid{grid-template-columns:repeat(2,1fr);}
   .g-detail__pod{grid-template-columns:1fr;gap:32px;}
 }
 @media (max-width:860px){
