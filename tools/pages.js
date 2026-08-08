@@ -22,6 +22,7 @@ module.exports = {
       ['Galerie', '#galerie-g'],
       ['FAQ',     '#faq-g'],
       ['Kontakt', '#kontakt-g'],
+      ['Poptávka','poptavka.html'],
     ],
     navm: [
       ['Služby',  '#sluzby-m'],
@@ -30,6 +31,7 @@ module.exports = {
       ['Galerie', '#galerie-m'],
       ['FAQ',     '#faq-m'],
       ['Kontakt', '#kontakt-m'],
+      ['Poptávka','poptavka.html'],
     ],
   },
 
@@ -47,14 +49,15 @@ module.exports = {
       ['Naše práce', '#prace'],
       ['Ceník',      '#cenik'],
       ['FAQ',        '#faq'],
-      ['Poptávka',   '#poptavka'],
+      // poptávka žije na vlastní stránce a nese s sebou předvyplněnou službu
+      ['Poptávka',   'poptavka.html?sluzba=antikoroze'],
     ],
     navm: [
       ['Postup',        '#postup'],
       ['Naše práce',    '#prace'],
       ['Ceník',         '#cenik'],
       ['Časté otázky',  '#faq'],
-      ['Poptávka',      '#poptavka'],
+      ['Poptávka',      'poptavka.html?sluzba=antikoroze'],
       ['Galerie',       'galerie.html'],
       ['← Všechny služby', 'index.html#sluzby-m', 'up'],
     ],
@@ -74,13 +77,36 @@ module.exports = {
       ['O nás',   'index.html#onas-g'],
       ['Recenze', 'index.html#recenze-g'],
       ['Kontakt', 'index.html#kontakt-g'],
+      ['Poptávka','poptavka.html'],
     ],
     navm: [
       ['Služby',  'index.html#sluzby-m'],
       ['O nás',   'index.html#onas-m'],
       ['Recenze', 'index.html#recenze-m'],
       ['Kontakt', 'index.html#kontakt-m'],
+      ['Poptávka','poptavka.html'],
       ['← Zpět na úvod', 'index.html', 'up'],
+    ],
+  },
+
+  'poptavka.html': {
+    navClass: ' mg-only-d',
+    navmClass: ' mg-only-m',
+    footerClass: ' mg-only-d',
+    footermClass: ' mg-only-m',
+    home: 'index.html',
+    shrinkNav: true,
+    nav: [
+      ['← Všechny služby', 'index.html#sluzby-g', 'up'],
+      ['Galerie',         'galerie.html'],
+      ['Formulář',        '#formular'],
+      ['Kde nás najdete', '#kde-nas-najdete'],
+    ],
+    navm: [
+      ['Poptávkový formulář', '#formular'],
+      ['Kde nás najdete',     '#kde-nas-najdete'],
+      ['Galerie',             'galerie.html'],
+      ['← Všechny služby', 'index.html#sluzby-m', 'up'],
     ],
   },
 

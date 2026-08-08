@@ -85,7 +85,7 @@ function footer(p) {
     <div class="mg-footer__col">
       <strong class="mg-footer__h">Služby</strong>
       <a class="mg-footer__link" href="${U(p, 'Antikoroze.dc.html')}">Antikorozní ochrana</a>
-      <a class="mg-footer__link" href="${U(p, 'Preprava.dc.html')}">Přeprava vozidel</a>
+      <a class="mg-footer__link" href="${U(p, 'index.html')}#sluzby-g">Přeprava vozidel</a>
       <a class="mg-footer__link" href="${U(p, h + '#sluzby-g')}">Nákup a prodej · Detailing</a>
       <a class="mg-footer__link" href="${U(p, h + '#sluzby-g')}">Fólie a polepy · Pneuservis</a>
     </div>
@@ -102,8 +102,7 @@ function footer(p) {
     </div>
   </div>
   <div class="mg-footer__bottom">
-    <span>© 2026 Matl Group s.r.o. · IČO/DIČ všech subjektů (DOPLNIT) · <a href="${U(p, 'ochrana-osobnich-udaju.html')}">Ochrana osobních údajů</a> · <a href="${U(p, 'zasady-cookies.html')}">Zásady cookies</a> · <a href="#" data-cookies-open="">Nastavení cookies</a></span>
-    <span>web: podpis vývojáře</span>
+    <span>© 2026 Matl Group s.r.o. · IČO/DIČ všech subjektů (DOPLNIT) · <a href="${U(p, 'ochrana-osobnich-udaju.html')}">Ochrana osobních údajů</a> · <a href="${U(p, 'zasady-cookies.html')}">Zásady cookies</a></span>
   </div>
 </footer>`;
 }
@@ -121,7 +120,7 @@ function footerm(p) {
       <div class="mg-footerm__col">
         <strong class="mg-footerm__h">Služby</strong>
         <a class="mg-footerm__link" href="${U(p, 'Antikoroze.dc.html')}">Antikorozní ochrana</a>
-        <a class="mg-footerm__link" href="${U(p, 'Preprava.dc.html')}">Přeprava vozidel</a>
+        <a class="mg-footerm__link" href="${U(p, 'index.html')}#sluzby-g">Přeprava vozidel</a>
         <a class="mg-footerm__link" href="${U(p, h + '#sluzby-m')}">Nákup a prodej · Detailing</a>
         <a class="mg-footerm__link" href="${U(p, h + '#sluzby-m')}">Fólie a polepy · Pneuservis</a>
       </div>
@@ -135,58 +134,11 @@ function footerm(p) {
     </div>
     ${social(' mg-soc--m')}
     <div class="mg-footerm__bottom">
-      <span>© 2026 Matl Group s.r.o. · <a href="${U(p, 'ochrana-osobnich-udaju.html')}">Ochrana osobních údajů</a> · <a href="${U(p, 'zasady-cookies.html')}">Zásady cookies</a> · <a href="#" data-cookies-open="">Nastavení cookies</a></span>
+      <span>© 2026 Matl Group s.r.o. · <a href="${U(p, 'ochrana-osobnich-udaju.html')}">Ochrana osobních údajů</a> · <a href="${U(p, 'zasady-cookies.html')}">Zásady cookies</a></span>
     </div>
   </div>
 </footer>`;
 }
 
-/* ---------- lišta se souhlasem s cookies ----------
-   Markup je ve stránce staticky, ale schovaný přes `hidden`. Zobrazí ho až
-   main.js, a jen když souhlas ještě není uložený — kdyby se vkládal až
-   JavaScriptem, vracejícím se návštěvníkům by lišta problikla. */
-function cookies(p) {
-  const cat = (id, name, desc, extra) => `        <div class="mg-cookies__row">
-          <label class="mg-switch">
-            <input type="checkbox" data-cookie-cat="${id}"${extra}>
-            <span class="mg-switch__t"></span><span class="mg-switch__k"></span>
-          </label>
-          <div>
-            <span class="mg-cookies__rowh">${name}</span>
-            <p class="mg-cookies__rowt">${desc}</p>
-          </div>
-        </div>`;
 
-  return `<div class="mg-cookies" data-cookies="" role="dialog" aria-modal="false"
-     aria-labelledby="mg-cookies-h" aria-describedby="mg-cookies-t" hidden>
-  <div class="mg-cookies__panel">
-    <span class="mg-cookies__accent" aria-hidden="true"></span>
-    <span class="mg-tex" aria-hidden="true"></span>
-    <div class="mg-cookies__in">
-      <div class="mg-cookies__text">
-        <h2 class="mg-cookies__h" id="mg-cookies-h">Cookies</h2>
-        <p class="mg-cookies__t" id="mg-cookies-t">Nezbytné cookies potřebujeme, aby web fungoval. Ty ostatní nám jen ukazují, co lidi na webu zajímá — a zapneme je jen, když nám to dovolíte.
-          <a href="${U(p, 'zasady-cookies.html')}">Zásady cookies</a></p>
-      </div>
-      <div class="mg-cookies__btns">
-        <button class="mg-btn mg-btn--red" type="button" data-cookies-all=""><span>Přijmout vše</span></button>
-        <button class="mg-btn mg-btn--ghost" type="button" data-cookies-min=""><span>Jen nezbytné</span></button>
-        <button class="mg-cookies__more" type="button" data-cookies-prefs="" aria-expanded="false">Nastavení</button>
-      </div>
-    </div>
-
-    <div class="mg-cookies__prefs" data-cookies-panel="" hidden>
-      <div class="mg-cookies__in mg-cookies__in--prefs">
-${cat('nezbytne', 'Nezbytné', 'Bez nich web nefunguje — pamatují si třeba tuhle volbu. Nejdou vypnout.', ' checked disabled')}
-${cat('analytika', 'Analytické', 'Anonymní statistika návštěvnosti: které stránky lidi čtou a odkud přišli.', '')}
-${cat('marketing', 'Marketingové', 'Měření účinnosti reklamy. Zatím je nepoužíváme — kdyby se to změnilo, zeptáme se znovu.', '')}
-        <div class="mg-cookies__save">
-          <button class="mg-btn mg-btn--dark" type="button" data-cookies-save=""><span>Uložit výběr</span></button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>`;
-}
-
-module.exports = { NAV: nav, NAVM: navm, FOOTER: footer, FOOTERM: footerm, COOKIES: cookies };
+module.exports = { NAV: nav, NAVM: navm, FOOTER: footer, FOOTERM: footerm };

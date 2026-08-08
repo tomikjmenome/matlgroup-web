@@ -42,7 +42,9 @@ for (const [file, cfg] of Object.entries(pages)) {
   const before = fs.readFileSync(full, 'utf8');
   let after = before;
 
-  const blocks = ['NAV', 'NAVM', 'FOOTER', 'FOOTERM', 'COOKIES'];
+  /* COOKIES tu záměrně není — lišta se souhlasem se ze stránek odstranila,
+     dokud web nepoužívá nic, co souhlas vyžaduje (AI-PLAN.md §5 bod 7). */
+  const blocks = ['NAV', 'NAVM', 'FOOTER', 'FOOTERM'];
   if (cfg.galerie) blocks.push('GALERIE', 'FILTRY');
 
   for (const block of blocks) {
