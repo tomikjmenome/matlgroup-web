@@ -74,7 +74,7 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .mg-navm__call svg{transform:skewX(8deg);}
 .mg-navm__burger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;border:1px solid #E4E4E1;}
 .mg-navm__burger span{width:20px;height:2px;background:#101113;}
-.mg-navm__panel{position:absolute;left:0;right:0;top:64px;background:#fff;border-bottom:1px solid #E4E4E1;box-shadow:0 24px 40px rgba(0,0,0,.15);display:flex;flex-direction:column;}
+.mg-navm__panel{position:fixed;left:0;right:0;top:64px;bottom:0;background:#fff;border-bottom:1px solid #E4E4E1;box-shadow:0 24px 40px rgba(0,0,0,.15);display:flex;flex-direction:column;overflow-y:auto;z-index:7;}
 .mg-navm__link{display:flex;align-items:center;min-height:50px;padding:0 20px;border-bottom:1px solid #F0F0EE;color:#101113;font:600 16px 'Barlow',sans-serif;}
 .mg-navm__link[aria-current="page"]{color:#D2232E;}
 .mg-navm__cta{padding:14px 20px 18px;}
@@ -278,8 +278,8 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .mg-faq summary:hover,.mg-faq details[open] summary{color:#D2232E;}
 .mg-faq summary span{display:inline-block;font:300 26px 'Barlow',sans-serif;color:#D2232E;transition:transform .35s ease;}
 .mg-faq details[open] summary span{transform:rotate(45deg);}
-.mg-faq details::details-content{opacity:0;block-size:0;overflow:hidden;transition:opacity .16s ease,block-size .24s ease-out,content-visibility .24s allow-discrete;}
-.mg-faq details[open]::details-content{opacity:1;block-size:auto;}
+.mg-faq details::details-content{opacity:0;block-size:0;transform:translateY(-8px);overflow:hidden;transition:opacity .38s cubic-bezier(.22,1,.36,1),block-size .42s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1),content-visibility .42s allow-discrete;}
+.mg-faq details[open]::details-content{opacity:1;block-size:auto;transform:none;}
 .mg-faq__a{font:400 16.5px/1.7 'Barlow',sans-serif;color:#6b6e73;padding:0 0 24px;}
 
 /* CTA blok na konci podstránky */
@@ -377,7 +377,7 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
   .mg-slides__stage{min-height:0;}
   .mg-slides__slide{position:relative;grid-template-columns:1fr;display:none;}
   .mg-slides__slide.is-active{display:grid;}
-  .mg-slides__media{aspect-ratio:16/9;}
+  .mg-slides__media{aspect-ratio:16/9;max-height:34vh;}
   .mg-slides__ph{font-size:130px;}
   .mg-slides__body{margin-left:0;clip-path:none;padding:28px 20px 32px;}
   .mg-slides__h{font-size:32px;margin-top:12px;}
@@ -535,8 +535,8 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
   .g-detail__pod{grid-template-columns:1fr;gap:32px;}
 }
 @media (max-width:860px){
-  .g-grid{grid-template-columns:1fr;}
-  .g-item__h{font-size:23px;}
+  .g-grid{grid-template-columns:repeat(2,1fr);}
+  .g-item__h{font-size:15px;}
   .g-detail__hlavni{aspect-ratio:4/3;}
   .g-detail__fotky{grid-template-columns:1fr;}
   .g-detail__sousedi{grid-template-columns:1fr;}

@@ -61,8 +61,8 @@
   @keyframes mgMarquee{to{transform:translateX(-50%);}}
   /* 7a — FAQ rozevírání */
   #faq-g details{interpolate-size:allow-keywords;}
-  #faq-g details::details-content{opacity:0;block-size:0;overflow:hidden;transition:opacity .16s ease,block-size .24s ease-out,content-visibility .24s allow-discrete;}
-  #faq-g details[open]::details-content{opacity:1;block-size:auto;}
+  #faq-g details::details-content{opacity:0;block-size:0;transform:translateY(-8px);overflow:hidden;transition:opacity .38s cubic-bezier(.22,1,.36,1),block-size .42s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1),content-visibility .42s allow-discrete;}
+  #faq-g details[open]::details-content{opacity:1;block-size:auto;transform:none;}
   #faq-g summary span{display:inline-block;transition:transform .35s ease;}
   #faq-g details[open] summary span{transform:rotate(45deg);}
   @keyframes mgFaqIn{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:none;}}
