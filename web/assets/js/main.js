@@ -434,10 +434,6 @@
         }
       });
 
-      /* zamezí prázdné buňce s podbarvením na neúplném posledním řádku
-         (méně položek, než má mřížka sloupců) */
-      grid.style.setProperty('--visible', Math.max(1, zobrazeno));
-
       var filtrovano = Object.keys(s).length > 0 || !!q;
       if(countEl){
         countEl.textContent = vyhovuje === 0 ? ''
