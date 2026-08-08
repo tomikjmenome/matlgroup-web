@@ -193,6 +193,20 @@
     sync();
   });
 
+  /* --- předvyplnění služby z adresy ---
+     Odkaz z podstránky služby nese ?sluzba=<slug> (stejné slugy jako filtry
+     galerie). Zákazník, který přijde z antikoroze, tak má rovnou vybráno,
+     co chce, a nemusí to hledat znovu. Neznámý slug se ignoruje a zůstane
+     výchozí "Nevím, poraďte mi". */
+  (function(){
+    var sel = document.querySelector('[data-sluzba-select]');
+    if(!sel) return;
+    var slug = new URLSearchParams(location.search).get('sluzba');
+    if(!slug) return;
+    var ok = [].some.call(sel.options, function(o){ return o.value === slug; });
+    if(ok) sel.value = slug;
+  })();
+
   /* --- poptávkový formulář bez backendu ---
      Odesílání se napojí až se serverovou částí. Do té doby formulář neodejde
      do prázdna: řekne to a nabídne telefon / e-mail. */

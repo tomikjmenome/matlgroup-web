@@ -92,7 +92,7 @@
     <a class="mg-nav__link" href="#prace">Naše práce</a>
     <a class="mg-nav__link" href="#cenik">Ceník</a>
     <a class="mg-nav__link" href="#faq">FAQ</a>
-    <a class="mg-nav__link" href="#poptavka">Poptávka</a>
+    <a class="mg-nav__link" href="poptavka.html?sluzba=antikoroze">Poptávka</a>
     <a class="mg-btn mg-btn--dark" href="tel:+420732760085"><span>732 760 085</span></a>
   </div>
 </nav>
@@ -112,7 +112,7 @@
         <a class="mg-navm__link" href="#prace">Naše práce</a>
         <a class="mg-navm__link" href="#cenik">Ceník</a>
         <a class="mg-navm__link" href="#faq">Časté otázky</a>
-        <a class="mg-navm__link" href="#poptavka">Poptávka</a>
+        <a class="mg-navm__link" href="poptavka.html?sluzba=antikoroze">Poptávka</a>
         <a class="mg-navm__link" href="galerie.html">Galerie</a>
         <a class="mg-navm__link mg-navm__link--up" href="index.html#sluzby-m">← Všechny služby</a>
         <div class="mg-navm__cta">
@@ -137,7 +137,7 @@
     <p class="mg-phero__lead">Rez se nezastaví sama. Podvozek a dutiny ošetříme voskem tak, aby auto vydrželo dalších pár zim — a řekneme rovnou, jestli to u vašeho vozu ještě dává smysl.</p>
     <div class="mg-phero__cta">
       <a class="mg-btn mg-btn--red mg-btn--lg" href="tel:+420732760085"><span>Zavolat 732 760 085</span></a>
-      <a class="mg-btn mg-btn--ghost mg-btn--lg" href="#poptavka"><span>Napsat poptávku</span></a>
+      <a class="mg-btn mg-btn--ghost mg-btn--lg" href="poptavka.html?sluzba=antikoroze"><span>Napsat poptávku</span></a>
     </div>
   </div>
 </header>
@@ -330,7 +330,7 @@
     </table>
     <p class="mg-price__note">Cena se odvíjí od velikosti vozu, stavu podvozku a zvoleného rozsahu. Pokud je potřeba víc čištění nebo odstranění koroze, řekneme to <strong>před</strong> zahájením práce, ne až na faktuře.</p>
     <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;">
-      <a class="mg-btn mg-btn--dark mg-btn--md" href="#poptavka"><span>Chci cenovou nabídku</span></a>
+      <a class="mg-btn mg-btn--dark mg-btn--md" href="poptavka.html?sluzba=antikoroze"><span>Chci cenovou nabídku</span></a>
       <!-- TODO: /cenik.pdf se generuje až s backendem (plán sekce 14) -->
     </div>
   </div>
@@ -381,52 +381,8 @@
     </div>
     <div class="mg-cta__btns">
       <a class="mg-btn mg-btn--red mg-btn--lg" href="tel:+420732760085"><span>732 760 085</span></a>
-      <a class="mg-btn mg-btn--ghost mg-btn--lg" href="https://wa.me/420732760085" target="_blank" rel="noopener"><span>WhatsApp</span></a>
+      <a class="mg-btn mg-btn--ghost mg-btn--lg" href="poptavka.html?sluzba=antikoroze"><span>Napsat poptávku</span></a>
     </div>
-  </div>
-</section>
-
-<section class="mg-sec">
-  <div class="mg-wrap" data-reveal="">
-    <span class="mg-sec__label">POPTÁVKA</span>
-    <h2 class="mg-sec__h2">Poptávkový formulář</h2>
-
-    <form class="mg-form" data-form-todo="" novalidate>
-      <div class="mg-field">
-        <label for="f-jmeno">Jméno a příjmení *</label>
-        <input id="f-jmeno" name="jmeno" type="text" autocomplete="name" required>
-      </div>
-      <div class="mg-field">
-        <label for="f-tel">Telefon *</label>
-        <input id="f-tel" name="telefon" type="tel" autocomplete="tel" required>
-      </div>
-      <div class="mg-field">
-        <label for="f-mail">E-mail</label>
-        <input id="f-mail" name="email" type="email" autocomplete="email">
-      </div>
-      <div class="mg-field">
-        <label for="f-vuz">Značka, model a rok vozu</label>
-        <input id="f-vuz" name="vuz" type="text" placeholder="např. Škoda Octavia 2016">
-      </div>
-      <div class="mg-field mg-form__row--full">
-        <label for="f-zprava">Co potřebujete</label>
-        <textarea id="f-zprava" name="zprava" placeholder="Stručně popište, co s vozem chcete řešit."></textarea>
-      </div>
-      <label class="mg-check mg-form__row--full">
-        <input type="checkbox" name="souhlas_gdpr" required>
-        <span>Souhlasím se zpracováním osobních údajů za účelem vyřízení této poptávky. *</span>
-      </label>
-      <label class="mg-check mg-form__row--full">
-        <input type="checkbox" name="souhlas_newsletter">
-        <span>Chci občas dostat e-mailem novinky a akce. (nepovinné)</span>
-      </label>
-      <div class="mg-form__row--full" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;">
-        <button class="mg-btn mg-btn--red mg-btn--md" type="submit"><span>Odeslat poptávku</span></button>
-        <span class="mg-form__note" style="margin:0;">* povinné pole</span>
-      </div>
-      <!-- TODO-BACKEND: odesílání se napojí až se serverovou částí (plán sekce 10) -->
-      <p class="mg-form__note" data-form-msg="" hidden></p>
-    </form>
   </div>
 </section>
 
