@@ -89,6 +89,32 @@ module.exports = {
     ],
   },
 
+  'Pneuservis.dc.html': {
+    navClass: ' mg-only-d',
+    navmClass: ' mg-only-m',
+    footerClass: ' mg-only-d',
+    footermClass: ' mg-only-m',
+    home: 'index.html',
+    shrinkNav: true,
+    nav: [
+      ['← Všechny služby', 'index.html#sluzby-g', 'up'],
+      ['Uskladnění', '#uskladneni'],
+      ['Ceník',      '#cenik'],
+      ['Termín',     '#termin'],
+      ['FAQ',        '#faq'],
+      ['Poptávka',   'poptavka.html?sluzba=pneuservis'],
+    ],
+    navm: [
+      ['Uskladnění',    '#uskladneni'],
+      ['Ceník',         '#cenik'],
+      ['Objednání termínu', '#termin'],
+      ['Časté otázky',  '#faq'],
+      ['Poptávka',      'poptavka.html?sluzba=pneuservis'],
+      ['Galerie',       'galerie.html'],
+      ['← Všechny služby', 'index.html#sluzby-m', 'up'],
+    ],
+  },
+
   'poptavka.html': {
     navClass: ' mg-only-d',
     navmClass: ' mg-only-m',

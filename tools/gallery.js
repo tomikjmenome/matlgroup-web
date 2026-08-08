@@ -28,7 +28,8 @@ const SLUZBY = {
 
 /* podstránka služby, pokud už existuje (jinak se odkazuje na rozcestník) */
 const SLUZBA_URL = {
-  'antikoroze':       'Antikoroze.dc.html'
+  'antikoroze':       'Antikoroze.dc.html',
+  'pneuservis':       'Pneuservis.dc.html'
   // až vznikne podstránka další služby, přidej ji sem (např.
   // 'preprava-vozidel': 'Preprava.dc.html') — do té doby odkaz míří
   // na rozcestník služeb, ať nevzniká odkaz na neexistující stránku
