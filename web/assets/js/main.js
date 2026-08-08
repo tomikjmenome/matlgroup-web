@@ -82,8 +82,14 @@
     }
   }
 
-  /* style-hover -> apply inline styles on hover (faithful to design) */
+  /* style-hover -> apply inline styles on hover (faithful to design)
+     Jen na zařízeních se skutečným hoverem (myš). Na dotykových displejích
+     touch vyvolá mouseenter, ale mouseleave často nepřijde, dokud se
+     nezaklepne jinam - tlačítko by tak po ťuknutí zůstalo "zaseknuté"
+     v hover barvě (např. Napsat poptávku zůstává červené). */
+  var mgHasHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.querySelectorAll('[style-hover]').forEach(function(el){
+    if(!mgHasHover) return;
     var base = el.getAttribute('style') || '';
     var hover = el.getAttribute('style-hover');
     el.addEventListener('mouseenter', function(){ el.setAttribute('style', base + ';' + hover); });
@@ -427,6 +433,10 @@
           el.hidden = true;
         }
       });
+
+      /* zamezí prázdné buňce s podbarvením na neúplném posledním řádku
+         (méně položek, než má mřížka sloupců) */
+      grid.style.setProperty('--visible', Math.max(1, zobrazeno));
 
       var filtrovano = Object.keys(s).length > 0 || !!q;
       if(countEl){
