@@ -24,6 +24,14 @@
   .g-cta__btn>span{display:inline-flex;align-items:center;gap:14px;transform:skewX(8deg);font:italic 700 26px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;}
   .g-cta__arrow{transition:transform .3s ease;}
   .g-cta:hover .g-cta__arrow{transform:translateX(7px);}
+  /* .g-cta byla stavěná jen pro desktop šířky (na homepage ji pod 860px
+     nahrazuje samostatný mobilní blok) — kde se použije přímo, jako na
+     Antikoroze.dc.html, potřebuje vlastní zúžení, jinak přeteče do strany */
+  @media (max-width:860px){
+    .g-cta{flex-direction:column;align-items:stretch;gap:22px;padding:32px 22px;}
+    .g-cta__btn{align-self:stretch;justify-content:center;padding:16px 20px;}
+    .g-cta__btn>span{font-size:20px;justify-content:center;}
+  }
 
   html,body{margin:0;padding:0;background:#fff;}
   body{font-family:'Barlow',sans-serif;}
