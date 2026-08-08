@@ -88,12 +88,27 @@
      nezaklepne jinam - tlačítko by tak po ťuknutí zůstalo "zaseknuté"
      v hover barvě (např. Napsat poptávku zůstává červené). */
   var mgHasHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  document.querySelectorAll('[style-hover]').forEach(function(el){
-    if(!mgHasHover) return;
-    var base = el.getAttribute('style') || '';
-    var hover = el.getAttribute('style-hover');
-    el.addEventListener('mouseenter', function(){ el.setAttribute('style', base + ';' + hover); });
-    el.addEventListener('mouseleave', function(){ el.setAttribute('style', base); });
+  if(mgHasHover){
+    document.querySelectorAll('[style-hover]').forEach(function(el){
+      var base = el.getAttribute('style') || '';
+      var hover = el.getAttribute('style-hover');
+      el.addEventListener('mouseenter', function(){ el.setAttribute('style', base + ';' + hover); });
+      el.addEventListener('mouseleave', function(){ el.setAttribute('style', base); });
+    });
+  } else {
+    /* Bez hoveru zbývá jako odezva na ťuknutí jen :active (filter:brightness).
+       Safari na iOS ho ale nespustí, dokud na dokumentu není posluchač dotyku —
+       tenhle prázdný posluchač to odemkne, jinak by tlačítka na iPhonu
+       nedávala při ťuknutí žádnou zpětnou vazbu. */
+    document.addEventListener('touchstart', function(){}, {passive:true});
+  }
+
+  /* Celoobrazovkové mobilní menu překrývá stránku — bez zámku se obsah pod ním
+     dá odscrollovat a po zavření je člověk jinde, než kde menu otevíral. */
+  document.querySelectorAll('[data-mmenu]').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      document.body.style.overflow = d.open ? 'hidden' : '';
+    });
   });
 
   /* reveal on scroll — s pojistkou, aby obsah nikdy nezůstal skrytý */
@@ -318,14 +333,22 @@
     stage.addEventListener('touchend', function(e){
       if(!tracking) return;
       tracking = false;
-      hold(false);
       var dx = e.changedTouches[0].clientX - tx;
       var dy = e.changedTouches[0].clientY - ty;
       if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
         show(i + (dx < 0 ? 1 : -1));
-        tabs[i].focus({preventScroll:true});
-        if(running) schedule();
       }
+      /* hold(false) až nakonec: show() nesmí běžet pod drženým odpočtem a
+         focus tabu tu záměrně neděláme — focusin by hned nastavil held zpět
+         na true a autoplay by se po swipu už nikdy nerozjel */
+      hold(false);
+    }, {passive:true});
+    /* přerušené gesto (příchozí hovor, systémové gesto) — jinak by zůstalo
+       tracking/held viset a odpočet by se nerozeběhl */
+    stage.addEventListener('touchcancel', function(){
+      if(!tracking) return;
+      tracking = false;
+      hold(false);
     }, {passive:true});
 
     if('IntersectionObserver' in window){
