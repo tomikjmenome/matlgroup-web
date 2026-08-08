@@ -326,7 +326,7 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .mg-ba__range:focus-visible+.mg-ba__handle::after{box-shadow:0 0 0 4px rgba(255,255,255,.55);}
 .mg-ba__handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:#D2232E;pointer-events:none;z-index:3;}
 .mg-ba__handle::after{content:"⟷";position:absolute;top:50%;left:50%;width:54px;height:54px;
-  transform:translate(-50%,-50%) skewX(-8deg);background:#D2232E;box-shadow:0 10px 28px rgba(0,0,0,.45);
+  transform:skewX(-8deg) translate(-50%,-50%);background:#D2232E;box-shadow:0 10px 28px rgba(0,0,0,.45);
   display:flex;align-items:center;justify-content:center;font:700 22px 'Barlow',sans-serif;color:#fff;}
 .mg-ba__tag{position:absolute;top:16px;font:italic 800 17px 'Barlow Condensed',sans-serif;letter-spacing:2.5px;
   color:#fff;background:rgba(11,12,13,.72);padding:7px 16px;transform:skewX(-8deg);}
