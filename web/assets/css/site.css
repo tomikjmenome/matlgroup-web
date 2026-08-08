@@ -74,7 +74,7 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .mg-navm__call svg{transform:skewX(8deg);}
 .mg-navm__burger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;border:1px solid #E4E4E1;}
 .mg-navm__burger span{width:20px;height:2px;background:#101113;}
-.mg-navm__panel{position:absolute;left:0;right:0;top:64px;background:#fff;border-bottom:1px solid #E4E4E1;box-shadow:0 24px 40px rgba(0,0,0,.15);display:flex;flex-direction:column;}
+.mg-navm__panel{position:fixed;left:0;right:0;top:64px;bottom:0;background:#fff;border-bottom:1px solid #E4E4E1;box-shadow:0 24px 40px rgba(0,0,0,.15);display:flex;flex-direction:column;overflow-y:auto;z-index:7;}
 .mg-navm__link{display:flex;align-items:center;min-height:50px;padding:0 20px;border-bottom:1px solid #F0F0EE;color:#101113;font:600 16px 'Barlow',sans-serif;}
 .mg-navm__link[aria-current="page"]{color:#D2232E;}
 .mg-navm__cta{padding:14px 20px 18px;}
@@ -278,8 +278,8 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .mg-faq summary:hover,.mg-faq details[open] summary{color:#D2232E;}
 .mg-faq summary span{display:inline-block;font:300 26px 'Barlow',sans-serif;color:#D2232E;transition:transform .35s ease;}
 .mg-faq details[open] summary span{transform:rotate(45deg);}
-.mg-faq details::details-content{opacity:0;block-size:0;overflow:hidden;transition:opacity .16s ease,block-size .24s ease-out,content-visibility .24s allow-discrete;}
-.mg-faq details[open]::details-content{opacity:1;block-size:auto;}
+.mg-faq details::details-content{opacity:0;block-size:0;transform:translateY(-8px);overflow:hidden;transition:opacity .38s cubic-bezier(.22,1,.36,1),block-size .42s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1),content-visibility .42s allow-discrete;}
+.mg-faq details[open]::details-content{opacity:1;block-size:auto;transform:none;}
 .mg-faq__a{font:400 16.5px/1.7 'Barlow',sans-serif;color:#6b6e73;padding:0 0 24px;}
 
 /* CTA blok na konci podstránky */
@@ -326,7 +326,7 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .mg-ba__range:focus-visible+.mg-ba__handle::after{box-shadow:0 0 0 4px rgba(255,255,255,.55);}
 .mg-ba__handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:#D2232E;pointer-events:none;z-index:3;}
 .mg-ba__handle::after{content:"⟷";position:absolute;top:50%;left:50%;width:54px;height:54px;
-  transform:translate(-50%,-50%) skewX(-8deg);background:#D2232E;box-shadow:0 10px 28px rgba(0,0,0,.45);
+  transform:skewX(-8deg) translate(-50%,-50%);background:#D2232E;box-shadow:0 10px 28px rgba(0,0,0,.45);
   display:flex;align-items:center;justify-content:center;font:700 22px 'Barlow',sans-serif;color:#fff;}
 .mg-ba__tag{position:absolute;top:16px;font:italic 800 17px 'Barlow Condensed',sans-serif;letter-spacing:2.5px;
   color:#fff;background:rgba(11,12,13,.72);padding:7px 16px;transform:skewX(-8deg);}
@@ -377,7 +377,7 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
   .mg-slides__stage{min-height:0;}
   .mg-slides__slide{position:relative;grid-template-columns:1fr;display:none;}
   .mg-slides__slide.is-active{display:grid;}
-  .mg-slides__media{aspect-ratio:16/9;}
+  .mg-slides__media{aspect-ratio:16/9;max-height:34vh;}
   .mg-slides__ph{font-size:130px;}
   .mg-slides__body{margin-left:0;clip-path:none;padding:28px 20px 32px;}
   .mg-slides__h{font-size:32px;margin-top:12px;}
@@ -409,79 +409,6 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
   .mg-faq summary{font-size:17px;}
   .mg-btn--lg,.mg-btn--md{font-size:19px;padding:13px 26px;}
 }
-
-/* ============================================================
-   COOKIES — lišta se souhlasem
-   Markup je ve stránce staticky s `hidden`; zobrazuje ho main.js,
-   a jen když souhlas ještě není uložený.
-   ============================================================ */
-.mg-cookies{position:fixed;left:0;right:0;bottom:0;z-index:60;}
-.mg-cookies__panel{position:relative;overflow:hidden;background:#101113;color:#fff;
-  border-top:3px solid #D2232E;box-shadow:0 -20px 55px rgba(0,0,0,.5);}
-.mg-cookies__accent{position:absolute;top:0;right:0;bottom:0;width:300px;
-  background:linear-gradient(#D2232E,#8f141c);transform:skewX(-18deg) translateX(120px);opacity:.16;pointer-events:none;}
-.mg-cookies__in{position:relative;z-index:2;display:flex;align-items:center;gap:40px;
-  max-width:1600px;margin:0 auto;padding:26px 48px;}
-.mg-cookies__text{flex:1 1 auto;min-width:0;}
-.mg-cookies__h{font:italic 900 30px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;
-  letter-spacing:1px;margin:0 0 8px;color:#fff;}
-.mg-cookies__t{font:400 15.5px/1.65 'Barlow',sans-serif;color:#9a9da1;margin:0;max-width:780px;}
-.mg-cookies__t a{color:#fff;text-decoration:underline;text-underline-offset:3px;}
-.mg-cookies__t a:hover{color:#D2232E;}
-.mg-cookies__btns{flex:0 0 auto;display:flex;align-items:center;gap:12px;}
-.mg-cookies__more{background:none;border:0;cursor:pointer;padding:8px 4px;
-  font:600 13.5px 'Barlow',sans-serif;letter-spacing:1px;color:#8a8d90;text-decoration:underline;
-  text-underline-offset:4px;transition:color .25s ease;}
-.mg-cookies__more:hover{color:#fff;}
-.mg-cookies__more:focus-visible,.mg-cookies .mg-btn:focus-visible{outline:2px solid #D2232E;outline-offset:3px;}
-
-/* rozbalené nastavení */
-.mg-cookies__prefs{position:relative;z-index:2;border-top:1px solid #26292c;background:#0b0c0d;}
-.mg-cookies__in--prefs{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:28px;align-items:start;padding:26px 48px 28px;}
-.mg-cookies__row{display:flex;align-items:flex-start;gap:14px;}
-.mg-cookies__rowh{display:block;font:600 15px 'Barlow',sans-serif;color:#fff;margin-bottom:4px;}
-.mg-cookies__rowt{font:400 13.5px/1.55 'Barlow',sans-serif;color:#8a8d90;margin:0;}
-.mg-cookies__save{display:flex;align-items:center;}
-
-/* přepínač — obdélník ve stejném sklonu jako tlačítka */
-.mg-switch{position:relative;display:inline-block;width:54px;height:28px;flex:0 0 auto;margin-top:2px;}
-.mg-switch input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;}
-.mg-switch__t{position:absolute;inset:0;background:#26292c;transform:skewX(-8deg);transition:background .25s ease;}
-.mg-switch__k{position:absolute;top:3px;left:3px;width:22px;height:22px;background:#6d7075;transform:skewX(-8deg);
-  transition:transform .3s cubic-bezier(.65,0,.35,1),background .25s ease;pointer-events:none;}
-.mg-switch input:checked ~ .mg-switch__t{background:rgba(210,35,46,.3);}
-.mg-switch input:checked ~ .mg-switch__k{transform:skewX(-8deg) translateX(26px);background:#D2232E;}
-.mg-switch input:disabled{cursor:not-allowed;}
-.mg-switch input:disabled ~ .mg-switch__t,.mg-switch input:disabled ~ .mg-switch__k{opacity:.55;}
-.mg-switch input:focus-visible ~ .mg-switch__t{outline:2px solid #D2232E;outline-offset:3px;}
-
-/* příchod a odchod lišty */
-@keyframes mgCookiesIn{from{opacity:0;transform:translateY(100%);}to{opacity:1;transform:none;}}
-@keyframes mgCookiesOut{from{opacity:1;transform:none;}to{opacity:0;transform:translateY(100%);}}
-.mg-cookies .mg-cookies__panel{animation:mgCookiesIn .55s cubic-bezier(.22,1,.36,1) both;}
-.mg-cookies.is-hiding .mg-cookies__panel{animation:mgCookiesOut .35s ease both;}
-
-@media (max-width:1100px){
-  .mg-cookies__in--prefs{grid-template-columns:1fr 1fr;}
-  .mg-cookies__save{grid-column:1/-1;}
-}
-@media (max-width:860px){
-  /* na telefonu spodní plachta — tlačítka na celou šířku a v dosahu palce */
-  .mg-cookies__panel{max-height:88vh;overflow-y:auto;}
-  .mg-cookies__accent{display:none;}
-  .mg-cookies__in{flex-direction:column;align-items:stretch;gap:18px;padding:22px 20px 24px;}
-  .mg-cookies__h{font-size:26px;}
-  .mg-cookies__t{font-size:14.5px;}
-  .mg-cookies__btns{flex-direction:column;align-items:stretch;gap:10px;}
-  .mg-cookies__btns .mg-btn{display:flex;align-items:center;justify-content:center;height:50px;padding:0;font-size:19px;}
-  .mg-cookies__more{padding:6px 0 0;}
-  .mg-cookies__in--prefs{grid-template-columns:1fr;gap:20px;padding:20px 20px 24px;}
-  .mg-cookies__save .mg-btn{width:100%;display:flex;align-items:center;justify-content:center;height:48px;padding:0;}
-}
-@media (prefers-reduced-motion: reduce){
-  .mg-cookies .mg-cookies__panel,.mg-cookies.is-hiding .mg-cookies__panel{animation:none;}
-}
-
 /* ============================================================
    GALERIE
    Dlaždice generuje build z data/galerie.json; filtry běží
@@ -490,8 +417,8 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 
 
 /* --- mřížka --- */
-.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#E4E4E1;}
-.g-item{position:relative;display:flex;flex-direction:column;background:#101113;overflow:hidden;}
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.g-item{position:relative;display:flex;flex-direction:column;background:#101113;box-shadow:0 0 0 1px #E4E4E1;overflow:hidden;}
 .g-item[hidden]{display:none;}
 .g-item__media{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;
   background:linear-gradient(150deg,#34383d,#1b1e21);}
@@ -535,8 +462,7 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
   .g-detail__pod{grid-template-columns:1fr;gap:32px;}
 }
 @media (max-width:860px){
-  .g-grid{grid-template-columns:1fr;}
-  .g-item__h{font-size:23px;}
+  .g-item__h{font-size:15px;}
   .g-detail__hlavni{aspect-ratio:4/3;}
   .g-detail__fotky{grid-template-columns:1fr;}
   .g-detail__sousedi{grid-template-columns:1fr;}

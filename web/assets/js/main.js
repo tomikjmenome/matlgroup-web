@@ -82,12 +82,33 @@
     }
   }
 
-  /* style-hover -> apply inline styles on hover (faithful to design) */
-  document.querySelectorAll('[style-hover]').forEach(function(el){
-    var base = el.getAttribute('style') || '';
-    var hover = el.getAttribute('style-hover');
-    el.addEventListener('mouseenter', function(){ el.setAttribute('style', base + ';' + hover); });
-    el.addEventListener('mouseleave', function(){ el.setAttribute('style', base); });
+  /* style-hover -> apply inline styles on hover (faithful to design)
+     Jen na zařízeních se skutečným hoverem (myš). Na dotykových displejích
+     touch vyvolá mouseenter, ale mouseleave často nepřijde, dokud se
+     nezaklepne jinam - tlačítko by tak po ťuknutí zůstalo "zaseknuté"
+     v hover barvě (např. Napsat poptávku zůstává červené). */
+  var mgHasHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if(mgHasHover){
+    document.querySelectorAll('[style-hover]').forEach(function(el){
+      var base = el.getAttribute('style') || '';
+      var hover = el.getAttribute('style-hover');
+      el.addEventListener('mouseenter', function(){ el.setAttribute('style', base + ';' + hover); });
+      el.addEventListener('mouseleave', function(){ el.setAttribute('style', base); });
+    });
+  } else {
+    /* Bez hoveru zbývá jako odezva na ťuknutí jen :active (filter:brightness).
+       Safari na iOS ho ale nespustí, dokud na dokumentu není posluchač dotyku —
+       tenhle prázdný posluchač to odemkne, jinak by tlačítka na iPhonu
+       nedávala při ťuknutí žádnou zpětnou vazbu. */
+    document.addEventListener('touchstart', function(){}, {passive:true});
+  }
+
+  /* Celoobrazovkové mobilní menu překrývá stránku — bez zámku se obsah pod ním
+     dá odscrollovat a po zavření je člověk jinde, než kde menu otevíral. */
+  document.querySelectorAll('[data-mmenu]').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      document.body.style.overflow = d.open ? 'hidden' : '';
+    });
   });
 
   /* reveal on scroll — s pojistkou, aby obsah nikdy nezůstal skrytý */
@@ -186,6 +207,20 @@
     range.addEventListener('input', sync);
     sync();
   });
+
+  /* --- předvyplnění služby z adresy ---
+     Odkaz z podstránky služby nese ?sluzba=<slug> (stejné slugy jako filtry
+     galerie). Zákazník, který přijde z antikoroze, tak má rovnou vybráno,
+     co chce, a nemusí to hledat znovu. Neznámý slug se ignoruje a zůstane
+     výchozí "Nevím, poraďte mi". */
+  (function(){
+    var sel = document.querySelector('[data-sluzba-select]');
+    if(!sel) return;
+    var slug = new URLSearchParams(location.search).get('sluzba');
+    if(!slug) return;
+    var ok = [].some.call(sel.options, function(o){ return o.value === slug; });
+    if(ok) sel.value = slug;
+  })();
 
   /* --- poptávkový formulář bez backendu ---
      Odesílání se napojí až se serverovou částí. Do té doby formulář neodejde
@@ -286,6 +321,36 @@
     root.addEventListener('focusin',    function(){ hold(true); });
     root.addEventListener('focusout',   function(){ hold(false); });
 
+    /* swipe prstem: vodorovné tažení přes stage přepne krok, svislé se nechá projít
+       (jinak by se nedalo scrollovat) */
+    var stage = root.querySelector('.mg-slides__stage') || root;
+    var tx = 0, ty = 0, tracking = false;
+    stage.addEventListener('touchstart', function(e){
+      if(e.touches.length !== 1) return;
+      tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+      hold(true);
+    }, {passive:true});
+    stage.addEventListener('touchend', function(e){
+      if(!tracking) return;
+      tracking = false;
+      var dx = e.changedTouches[0].clientX - tx;
+      var dy = e.changedTouches[0].clientY - ty;
+      if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
+        show(i + (dx < 0 ? 1 : -1));
+      }
+      /* hold(false) až nakonec: show() nesmí běžet pod drženým odpočtem a
+         focus tabu tu záměrně neděláme — focusin by hned nastavil held zpět
+         na true a autoplay by se po swipu už nikdy nerozjel */
+      hold(false);
+    }, {passive:true});
+    /* přerušené gesto (příchozí hovor, systémové gesto) — jinak by zůstalo
+       tracking/held viset a odpočet by se nerozeběhl */
+    stage.addEventListener('touchcancel', function(){
+      if(!tracking) return;
+      tracking = false;
+      hold(false);
+    }, {passive:true});
+
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(entries){
         entries.forEach(function(e){
@@ -302,83 +367,9 @@
     });
   });
 
-  /* --- souhlas s cookies ---
-     Výchozí stav je "nic nezapnuto" — analytika ani marketing se nespustí,
-     dokud je člověk sám nepovolí. Volba se ukládá do localStorage. */
-  (function(){
-    var KEY = 'mg-cookies', VER = 1;
-    var box = document.querySelector('[data-cookies]');
-
-    function read(){
-      try {
-        var v = JSON.parse(localStorage.getItem(KEY));
-        return (v && v.v === VER) ? v : null;      // starší verze = zeptat se znovu
-      } catch(e){ return null; }
-    }
-    function write(cats){
-      try {
-        localStorage.setItem(KEY, JSON.stringify({
-          v: VER, ts: new Date().toISOString(),
-          analytika: !!cats.analytika, marketing: !!cats.marketing
-        }));
-      } catch(e){}
-    }
-
-    /* jednoduché API pro budoucí měřicí skripty: mgConsent.allowed('analytika') */
-    window.mgConsent = {
-      get: read,
-      allowed: function(cat){ var v = read(); return cat === 'nezbytne' ? true : !!(v && v[cat]); }
-    };
-
-    if(!box) return;
-    var panel = box.querySelector('[data-cookies-panel]');
-    var moreBtn = box.querySelector('[data-cookies-prefs]');
-    function cat(id){ return box.querySelector('[data-cookie-cat="' + id + '"]'); }
-
-    function open(showPrefs){
-      var v = read();
-      if(cat('analytika')) cat('analytika').checked = !!(v && v.analytika);
-      if(cat('marketing')) cat('marketing').checked = !!(v && v.marketing);
-      box.hidden = false;
-      box.classList.remove('is-hiding');
-      togglePrefs(!!showPrefs);
-    }
-    function close(){
-      box.classList.add('is-hiding');
-      setTimeout(function(){ box.hidden = true; box.classList.remove('is-hiding'); }, reduce ? 0 : 350);
-    }
-    function togglePrefs(on){
-      if(!panel || !moreBtn) return;
-      panel.hidden = !on;
-      moreBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
-      moreBtn.textContent = on ? 'Skrýt nastavení' : 'Nastavení';
-    }
-    function decide(cats){ write(cats); close(); }
-
-    box.querySelector('[data-cookies-all]').addEventListener('click', function(){
-      decide({analytika:true, marketing:true});
-    });
-    box.querySelector('[data-cookies-min]').addEventListener('click', function(){
-      decide({analytika:false, marketing:false});
-    });
-    if(moreBtn) moreBtn.addEventListener('click', function(){
-      togglePrefs(panel.hidden);
-    });
-    var saveBtn = box.querySelector('[data-cookies-save]');
-    if(saveBtn) saveBtn.addEventListener('click', function(){
-      decide({
-        analytika: cat('analytika') && cat('analytika').checked,
-        marketing: cat('marketing') && cat('marketing').checked
-      });
-    });
-
-    /* odkaz v patičce — dovolí volbu kdykoli změnit, což GDPR vyžaduje */
-    document.querySelectorAll('[data-cookies-open]').forEach(function(a){
-      a.addEventListener('click', function(e){ e.preventDefault(); open(true); });
-    });
-
-    if(!read()) open(false);
-  })();
+  /* Cookie banner záměrně není implementovaný — web zatím nepoužívá nic, co by
+     souhlas vyžadovalo (Umami je cookie-less). Viz AI-PLAN.md §5 bod 7:
+     lištu přidat až spolu s tím, co ji reálně vyžaduje (např. Clarity, fáze 2). */
 
   /* --- galerie: filtry + postupné načítání ---
      Dlaždice jsou v HTML už z buildu (kvůli vyhledávačům), tady se jen
