@@ -259,6 +259,18 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 
 /* ceníková tabulka */
 .mg-price{width:100%;border-collapse:collapse;}
+/* dvě krátké ceníkové tabulky vedle sebe — jinak z nich na šířku vzniká
+   nekonečný sloupec. Na mobilu jdou zase pod sebe. */
+.mg-price-duo{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start;}
+@media (max-width:860px){ .mg-price-duo{grid-template-columns:1fr;gap:30px;} }
+/* Široká tabulka se na telefon nevejde a .mg-sec má overflow:hidden — bez
+   vlastního posuvníku by se poslední sloupec (a tím i cena) uřízl. */
+.mg-price-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.mg-price-scroll>table{min-width:520px;}
+.mg-price-hint{display:none;}
+@media (max-width:860px){
+  .mg-price-hint{display:block;font:500 12.5px 'Barlow',sans-serif;color:#8a8d90;margin:0 0 8px;}
+}
 .mg-price caption{text-align:left;font:600 13px 'Barlow',sans-serif;letter-spacing:2.5px;color:#8a8d90;padding-bottom:12px;}
 .mg-price th{text-align:left;font:600 13px 'Barlow',sans-serif;letter-spacing:2px;color:#8a8d90;text-transform:uppercase;padding:0 0 12px;border-bottom:2px solid #101113;}
 .mg-price th:last-child,.mg-price td:last-child{text-align:right;}
