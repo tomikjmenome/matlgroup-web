@@ -286,6 +286,28 @@
     root.addEventListener('focusin',    function(){ hold(true); });
     root.addEventListener('focusout',   function(){ hold(false); });
 
+    /* swipe prstem: vodorovné tažení přes stage přepne krok, svislé se nechá projít
+       (jinak by se nedalo scrollovat) */
+    var stage = root.querySelector('.mg-slides__stage') || root;
+    var tx = 0, ty = 0, tracking = false;
+    stage.addEventListener('touchstart', function(e){
+      if(e.touches.length !== 1) return;
+      tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+      hold(true);
+    }, {passive:true});
+    stage.addEventListener('touchend', function(e){
+      if(!tracking) return;
+      tracking = false;
+      hold(false);
+      var dx = e.changedTouches[0].clientX - tx;
+      var dy = e.changedTouches[0].clientY - ty;
+      if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
+        show(i + (dx < 0 ? 1 : -1));
+        tabs[i].focus({preventScroll:true});
+        if(running) schedule();
+      }
+    }, {passive:true});
+
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(entries){
         entries.forEach(function(e){
@@ -302,83 +324,9 @@
     });
   });
 
-  /* --- souhlas s cookies ---
-     Výchozí stav je "nic nezapnuto" — analytika ani marketing se nespustí,
-     dokud je člověk sám nepovolí. Volba se ukládá do localStorage. */
-  (function(){
-    var KEY = 'mg-cookies', VER = 1;
-    var box = document.querySelector('[data-cookies]');
-
-    function read(){
-      try {
-        var v = JSON.parse(localStorage.getItem(KEY));
-        return (v && v.v === VER) ? v : null;      // starší verze = zeptat se znovu
-      } catch(e){ return null; }
-    }
-    function write(cats){
-      try {
-        localStorage.setItem(KEY, JSON.stringify({
-          v: VER, ts: new Date().toISOString(),
-          analytika: !!cats.analytika, marketing: !!cats.marketing
-        }));
-      } catch(e){}
-    }
-
-    /* jednoduché API pro budoucí měřicí skripty: mgConsent.allowed('analytika') */
-    window.mgConsent = {
-      get: read,
-      allowed: function(cat){ var v = read(); return cat === 'nezbytne' ? true : !!(v && v[cat]); }
-    };
-
-    if(!box) return;
-    var panel = box.querySelector('[data-cookies-panel]');
-    var moreBtn = box.querySelector('[data-cookies-prefs]');
-    function cat(id){ return box.querySelector('[data-cookie-cat="' + id + '"]'); }
-
-    function open(showPrefs){
-      var v = read();
-      if(cat('analytika')) cat('analytika').checked = !!(v && v.analytika);
-      if(cat('marketing')) cat('marketing').checked = !!(v && v.marketing);
-      box.hidden = false;
-      box.classList.remove('is-hiding');
-      togglePrefs(!!showPrefs);
-    }
-    function close(){
-      box.classList.add('is-hiding');
-      setTimeout(function(){ box.hidden = true; box.classList.remove('is-hiding'); }, reduce ? 0 : 350);
-    }
-    function togglePrefs(on){
-      if(!panel || !moreBtn) return;
-      panel.hidden = !on;
-      moreBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
-      moreBtn.textContent = on ? 'Skrýt nastavení' : 'Nastavení';
-    }
-    function decide(cats){ write(cats); close(); }
-
-    box.querySelector('[data-cookies-all]').addEventListener('click', function(){
-      decide({analytika:true, marketing:true});
-    });
-    box.querySelector('[data-cookies-min]').addEventListener('click', function(){
-      decide({analytika:false, marketing:false});
-    });
-    if(moreBtn) moreBtn.addEventListener('click', function(){
-      togglePrefs(panel.hidden);
-    });
-    var saveBtn = box.querySelector('[data-cookies-save]');
-    if(saveBtn) saveBtn.addEventListener('click', function(){
-      decide({
-        analytika: cat('analytika') && cat('analytika').checked,
-        marketing: cat('marketing') && cat('marketing').checked
-      });
-    });
-
-    /* odkaz v patičce — dovolí volbu kdykoli změnit, což GDPR vyžaduje */
-    document.querySelectorAll('[data-cookies-open]').forEach(function(a){
-      a.addEventListener('click', function(e){ e.preventDefault(); open(true); });
-    });
-
-    if(!read()) open(false);
-  })();
+  /* Cookie banner záměrně není implementovaný — web zatím nepoužívá nic, co by
+     souhlas vyžadovalo (Umami je cookie-less). Viz AI-PLAN.md §5 bod 7:
+     lištu přidat až spolu s tím, co ji reálně vyžaduje (např. Clarity, fáze 2). */
 
   /* --- galerie: filtry + postupné načítání ---
      Dlaždice jsou v HTML už z buildu (kvůli vyhledávačům), tady se jen
