@@ -315,6 +315,76 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .mg-check input{margin-top:3px;accent-color:#D2232E;width:17px;height:17px;flex:0 0 auto;}
 .mg-form__note{grid-column:1/-1;font:400 13.5px/1.6 'Barlow',sans-serif;color:#8a8d90;}
 
+/* ============================================================
+   KALKULAČKA PŘEPRAVY  (Preprava.dc.html)
+   Tmavý panel v duchu .mg-cta — formulář vlevo, výsledek vpravo.
+   Bez JS zůstává celý blok skrytý přes [hidden], viz kalkulacka-ui.js.
+   ============================================================ */
+.mg-kalk{position:relative;overflow:hidden;background:#101113;color:#fff;padding:44px 46px;}
+.mg-kalk[hidden]{display:none;}
+.mg-kalk__accent{position:absolute;top:0;right:0;bottom:0;width:300px;background:linear-gradient(#D2232E,#8f141c);transform:skewX(-18deg) translateX(120px);opacity:.14;pointer-events:none;}
+.mg-kalk__tex{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 26px);pointer-events:none;}
+.mg-kalk__in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;}
+
+/* ---- levý sloupec: formulář ---- */
+.mg-kalk__h{font:italic 900 34px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 6px;}
+.mg-kalk__t{font:400 15.5px/1.6 'Barlow',sans-serif;color:#9a9da1;margin:0 0 22px;}
+.mg-kalk__form{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.mg-kalk__full{grid-column:1/-1;}
+.mg-kalk .mg-field label{color:#8a8d90;}
+.mg-kalk .mg-field input,.mg-kalk .mg-field select{background:#17191b;border-color:#2b2e31;color:#fff;}
+.mg-kalk .mg-field input::placeholder{color:#6b6e73;}
+.mg-kalk .mg-field input:focus,.mg-kalk .mg-field select:focus{border-color:#D2232E;box-shadow:0 0 0 3px rgba(210,35,46,.2);}
+.mg-kalk .mg-check{color:#9a9da1;}
+/* dotykové cíle: na mobilu je 70–80 % návštěv, zaškrtávátko musí být trefitelné */
+.mg-kalk__volby{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:2px;}
+.mg-kalk__volby .mg-check{min-height:44px;align-items:center;}
+
+/* ---- stav (hledám / chyba) ---- */
+.mg-kalk__stav{grid-column:1/-1;font:500 14.5px/1.5 'Barlow',sans-serif;color:#9a9da1;margin:0;}
+.mg-kalk__stav[hidden]{display:none;}
+.mg-kalk[data-stav="chyba"] .mg-kalk__stav,
+.mg-kalk[data-stav="rucne"] .mg-kalk__stav{color:#ff8189;}
+.mg-kalk[data-stav="hleda"] .mg-kalk__stav{color:#fff;}
+/* tečky u „hledám" — pohyb jen tam, kde ho uživatel povolil */
+.mg-kalk[data-stav="hleda"] .mg-kalk__stav::after{content:'';display:inline-block;width:6px;height:6px;margin-left:8px;border-radius:50%;background:#D2232E;animation:mgKalkPuls 1s ease-in-out infinite;vertical-align:middle;}
+@keyframes mgKalkPuls{0%,100%{opacity:.25;}50%{opacity:1;}}
+.mg-kalk__rucne[hidden]{display:none;}
+
+/* ---- pravý sloupec: výsledek ---- */
+.mg-kalk__vysledek{background:#17191b;border-left:4px solid #D2232E;padding:26px 28px;}
+.mg-kalk__vysledek[hidden]{display:none;}
+.mg-kalk__prazdno{background:#17191b;border-left:4px solid #2b2e31;padding:26px 28px;font:400 15.5px/1.65 'Barlow',sans-serif;color:#6b6e73;}
+.mg-kalk__vysledek:not([hidden])+.mg-kalk__prazdno{display:none;}
+.mg-kalk__kudy{font:600 13px 'Barlow',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#8a8d90;margin:0 0 16px;}
+.mg-kalk__castka{display:flex;flex-direction:column;gap:2px;padding-bottom:18px;border-bottom:1px solid #2b2e31;}
+.mg-kalk__castka-l{font:600 12.5px 'Barlow',sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#D2232E;}
+.mg-kalk__castka-v{font:italic 900 clamp(38px,6vw,54px)/1 'Barlow Condensed',sans-serif;color:#fff;}
+.mg-kalk__castka-d{font:400 14px 'Barlow',sans-serif;color:#8a8d90;}
+.mg-kalk__rozpis{list-style:none;margin:18px 0 0;padding:0;}
+.mg-kalk__rozpis li{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid #202325;font:400 15px 'Barlow',sans-serif;color:#9a9da1;}
+.mg-kalk__rozpis li:last-child{border-bottom:none;}
+.mg-kalk__rozpis strong{font:italic 800 18px 'Barlow Condensed',sans-serif;color:#fff;white-space:nowrap;}
+.mg-kalk__disclaimer{font:400 13.5px/1.6 'Barlow',sans-serif;color:#8a8d90;margin:18px 0 0;}
+.mg-kalk__disclaimer strong{color:#fff;font-weight:600;}
+.mg-kalk__akce{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;}
+.mg-kalk__zdroj{position:relative;z-index:2;margin:26px 0 0;font:400 12.5px/1.6 'Barlow',sans-serif;color:#5a5d61;}
+.mg-kalk__zdroj a{color:#8a8d90;text-decoration:underline;}
+
+@media (max-width:1100px){
+  .mg-kalk__in{grid-template-columns:1fr;gap:32px;}
+}
+@media (max-width:860px){
+  .mg-kalk{padding:32px 22px;}
+  .mg-kalk__form{grid-template-columns:1fr;}
+  .mg-kalk__volby{flex-direction:column;gap:4px;}
+  .mg-kalk__vysledek,.mg-kalk__prazdno{padding:22px 20px;}
+  .mg-kalk__akce .mg-btn{width:100%;justify-content:center;}
+}
+@media (prefers-reduced-motion:reduce){
+  .mg-kalk[data-stav="hleda"] .mg-kalk__stav::after{animation:none;opacity:.8;}
+}
+
 /* ---------- before / after posuvník ---------- */
 /* žádné max-height — při zastropované výšce prohlížeč kvůli aspect-ratio
    zúžil i šířku a blok pak nelícoval s galerijním pruhem pod ním */
@@ -353,6 +423,11 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 /* ---------- pás "další služby" na konci podstránky ---------- */
 /* všech šest služeb natvrdo v jednom řádku */
 .mg-more{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:#26292c;}
+/* Varianta se čtyřmi dlaždicemi ("co děláme" / "co převezeme").
+   Musí to být třída, ne inline style="grid-template-columns:..." — inline
+   zápis přebije media query níž a na telefonu pak zůstanou 4 sloupce,
+   ve kterých se nadpisy lámou po slabikách. */
+.mg-more--4{grid-template-columns:repeat(4,1fr);}
 .mg-more__i{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;
   min-height:150px;background:#101113;color:#fff;padding:20px 16px 18px;transition:background .3s ease;}
 .mg-more__i::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:#D2232E;
@@ -404,7 +479,13 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
   .mg-ba__handle::after{width:44px;height:44px;font-size:18px;}
   .mg-empty{padding:32px 20px;}
   .mg-more{grid-template-columns:repeat(2,1fr);}
+  .mg-more--4{grid-template-columns:repeat(2,1fr);}
   .mg-more__i{min-height:110px;padding:16px 14px 14px;}
+}
+@media (max-width:520px){
+  /* na úzkém telefonu se ani dva sloupce nadpisů nevejdou bez lámání */
+  .mg-more--4{grid-template-columns:1fr;}
+  .mg-more--4 .mg-more__i{min-height:0;}
 }
 @media (max-width:860px){
   .mg-phero{padding:38px 20px 44px;}

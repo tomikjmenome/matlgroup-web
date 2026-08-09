@@ -35,33 +35,8 @@ module.exports = {
     ],
   },
 
-  'Antikoroze.dc.html': {
-    navClass: ' mg-only-d',
-    navmClass: ' mg-only-m',
-    footerClass: ' mg-only-d',
-    footermClass: ' mg-only-m',
-    home: 'index.html',
-    shrinkNav: true,
-    // na podstránce vede menu na sekce TÉTO stránky
-    nav: [
-      ['← Všechny služby', 'index.html#sluzby-g', 'up'],
-      ['Postup',     '#postup'],
-      ['Naše práce', '#prace'],
-      ['Ceník',      '#cenik'],
-      ['FAQ',        '#faq'],
-      // poptávka žije na vlastní stránce a nese s sebou předvyplněnou službu
-      ['Poptávka',   'poptavka.html?sluzba=antikoroze'],
-    ],
-    navm: [
-      ['Postup',        '#postup'],
-      ['Naše práce',    '#prace'],
-      ['Ceník',         '#cenik'],
-      ['Časté otázky',  '#faq'],
-      ['Poptávka',      'poptavka.html?sluzba=antikoroze'],
-      ['Galerie',       'galerie.html'],
-      ['← Všechny služby', 'index.html#sluzby-m', 'up'],
-    ],
-  },
+  /* Podstránka Antikoroze se 2026-08-09 smazala — udělá se znovu od začátku.
+     Až vznikne, přidej ji sem zpátky (a do tools/gallery.js → SLUZBA_URL). */
 
   'galerie.html': {
     navClass: ' mg-only-d',
@@ -86,6 +61,30 @@ module.exports = {
       ['Kontakt', 'index.html#kontakt-m'],
       ['Poptávka','poptavka.html'],
       ['← Zpět na úvod', 'index.html', 'up'],
+    ],
+  },
+
+  'Preprava.dc.html': {
+    navClass: ' mg-only-d',
+    navmClass: ' mg-only-m',
+    footerClass: ' mg-only-d',
+    footermClass: ' mg-only-m',
+    home: 'index.html',
+    shrinkNav: true,
+    nav: [
+      ['← Všechny služby', 'index.html#sluzby-g', 'up'],
+      ['Kalkulačka',    '#kalkulacka'],
+      ['Jak to probíhá','#postup'],
+      ['Pojištění',     '#pojisteni'],
+      ['Poptávka',      'poptavka.html?sluzba=preprava-vozidel'],
+    ],
+    navm: [
+      ['Spočítat cenu',  '#kalkulacka'],
+      ['Jak to probíhá', '#postup'],
+      ['Pojištění',      '#pojisteni'],
+      ['Poptávka',       'poptavka.html?sluzba=preprava-vozidel'],
+      ['Galerie',        'galerie.html'],
+      ['← Všechny služby', 'index.html#sluzby-m', 'up'],
     ],
   },
 
@@ -132,6 +131,24 @@ module.exports = {
       ['Galerie',             'galerie.html'],
       ['← Všechny služby', 'index.html#sluzby-m', 'up'],
     ],
+  },
+
+  /* Právní stránky. Mají značky MG:*, ale dřív v téhle konfiguraci chyběly,
+     takže se jim patička nikdy nepřegenerovala a zůstávala pozadu. */
+  'ochrana-osobnich-udaju.html': {
+    navClass: '', navmClass: '', footerClass: '', footermClass: '',
+    home: 'index.html',
+    shrinkNav: true,
+    nav:  [['← Zpět na úvod', 'index.html', 'up']],
+    navm: [['← Zpět na úvod', 'index.html', 'up']],
+  },
+
+  'zasady-cookies.html': {
+    navClass: '', navmClass: '', footerClass: '', footermClass: '',
+    home: 'index.html',
+    shrinkNav: true,
+    nav:  [['← Zpět na úvod', 'index.html', 'up']],
+    navm: [['← Zpět na úvod', 'index.html', 'up']],
   },
 
 };

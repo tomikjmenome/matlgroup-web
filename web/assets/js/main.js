@@ -62,7 +62,7 @@
   });
 
   /* stránka přišla s #sekcí v URL: pokud sekce existuje (odkaz z jiné stránky, např.
-     Antikoroze.dc.html#poptavka), sroluj k ní; jinak hash zahoď a začni nahoře.
+     Pneuservis.dc.html#poptavka), sroluj k ní; jinak hash zahoď a začni nahoře.
      Tady je dorovnání nejdůležitější — při načtení je lišta ještě v plné výšce. */
   if(location.hash){
     var incoming = null;
@@ -216,10 +216,34 @@
   (function(){
     var sel = document.querySelector('[data-sluzba-select]');
     if(!sel) return;
-    var slug = new URLSearchParams(location.search).get('sluzba');
-    if(!slug) return;
-    var ok = [].some.call(sel.options, function(o){ return o.value === slug; });
-    if(ok) sel.value = slug;
+    var q = new URLSearchParams(location.search);
+    var slug = q.get('sluzba');
+    if(slug){
+      var ok = [].some.call(sel.options, function(o){ return o.value === slug; });
+      if(ok) sel.value = slug;
+    }
+
+    /* Příchod z kalkulačky přepravy: parametry odkud/kam/km/prepravnik/cena
+       se složí do zprávy, aby zákazník nemusel psát znovu, co už zadal.
+       Přepisuje se jen prázdné pole — rozepsaný text uživatele nikdy. */
+    var zprava = document.querySelector('[name="zprava"]');
+    var kam = q.get('kam');
+    if(!zprava || zprava.value.trim() || !kam) return;
+
+    var km = q.get('km'), cena = q.get('cena');
+
+    /* Šipka místo předložek schválně: „z Rajhradice do Praha" by bylo
+       gramaticky špatně a skloňovat názvy obcí ve frontendu nejde spolehlivě. */
+    var radky = [
+      'Poptávám přepravu vozidla na trase ' + (q.get('odkud') || 'Rajhradice') + ' → ' + kam + '.',
+      km ? 'Vzdálenost podle kalkulačky: ' + km + ' km.' : null,
+      q.get('prepravnik') ? 'Přepravník: ' + q.get('prepravnik') + '.' : null,
+      cena ? 'Orientační cena z webu: ' + String(cena).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Kč bez DPH.' : null,
+      '',
+      'Doplňte prosím vozidlo a termín:'
+    ].filter(function(r){ return r !== null; });   // prázdný řádek musí zůstat
+
+    zprava.value = radky.join('\n');
   })();
 
   /* --- poptávkový formulář bez backendu ---
