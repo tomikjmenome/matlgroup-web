@@ -66,7 +66,43 @@
       '</div>';
 
     vysledek.hidden = false;
+
+    /* pořadové číslo řádku → CSS si z něj spočítá prodlevu */
+    var radky = vysledek.querySelectorAll('.mg-kalk__rozpis li');
+    [].forEach.call(radky, function (li, i) { li.style.setProperty('--i', i); });
+    vysledek.style.setProperty('--radku', radky.length);
+
+    rozjedAnimaci();
+    odpocitej(vysledek.querySelector('.mg-kalk__castka-v'), cena.cena);
     odkazDoPoptavky(cena, trasa);
+  }
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Třídu je nutné sundat a po překreslení vrátit, jinak se animace
+     při druhém výpočtu neopakuje — prohlížeč ji považuje za doběhlou. */
+  function rozjedAnimaci() {
+    if (reduce) return;
+    vysledek.classList.remove('is-in');
+    void vysledek.offsetWidth;
+    vysledek.classList.add('is-in');
+  }
+
+  /* Cena nenaskočí, ale doběhne. Formátování drží kalkulacka.js, ať se
+     pevné mezery řeší na jednom místě. */
+  function odpocitej(el, cil) {
+    if (!el) return;
+    if (reduce) { el.textContent = K.format(cil); return; }
+
+    var trvani = 650, start = null;
+    function krok(cas) {
+      if (start === null) start = cas;
+      var t = Math.min((cas - start) / trvani, 1);
+      var e = 1 - Math.pow(1 - t, 3);           // zpomalení na konci
+      el.textContent = K.format(Math.round(cil * e));
+      if (t < 1) requestAnimationFrame(krok);
+    }
+    requestAnimationFrame(krok);
   }
 
   function hodinyMinuty(m) {

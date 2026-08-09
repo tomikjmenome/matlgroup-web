@@ -131,10 +131,10 @@
     <nav class="mg-crumbs" aria-label="Drobečková navigace" style="margin-bottom:20px;">
       <a href="index.html">Úvod</a><span>›</span><a href="index.html#sluzby-g">Služby</a><span>›</span><span style="color:#fff;">Přeprava vozidel</span>
     </nav>
-    <span class="mg-phero__kicker">SLUŽBA 05</span>
-    <h1 class="mg-phero__h1">Přeprava vozidel</h1>
-    <p class="mg-phero__lead">Krytým i otevřeným přepravníkem, pojištěno do 18 milionů korun. Za volantem sedí majitel firmy — o vaše auto se nestará nikdo cizí.</p>
-    <div class="mg-phero__cta">
+    <span class="mg-phero__kicker" data-heroline="">SLUŽBA 05</span>
+    <h1 class="mg-phero__h1" data-heroline="">Přeprava vozidel</h1>
+    <p class="mg-phero__lead" data-heroline="">Krytým i otevřeným přepravníkem, pojištěno do 18 milionů korun. Za volantem sedí majitel firmy — o vaše auto se nestará nikdo cizí.</p>
+    <div class="mg-phero__cta" data-heroline="">
       <a class="mg-btn mg-btn--red mg-btn--lg" href="#kalkulacka"><span>Spočítat cenu přepravy</span></a>
       <a class="mg-btn mg-btn--ghost mg-btn--lg" href="tel:+420732760085"><span>Zavolat 732 760 085</span></a>
     </div>
@@ -142,11 +142,15 @@
 </header>
 
 <!-- ===================== 2. CO PŘEVEZEME ===================== -->
-<section class="mg-sec mg-sec--dark">
+<!-- Pozadí sekcí se musí střídat. Hero je tmavé, takže tahle sekce je
+     světlá — dvě tmavé plochy pod sebou splynou v jeden blok a stránka
+     ztratí rytmus. Dlaždice .mg-more jsou tmavé samy o sobě, takže
+     kontrast tu zůstává i na bílém podkladu. -->
+<section class="mg-sec">
   <div class="mg-wrap" data-reveal="">
     <span class="mg-sec__label">CO PŘEVEZEME</span>
     <h2 class="mg-sec__h2" style="margin-bottom:26px;">Od ojetiny po veterána</h2>
-    <div class="mg-more mg-more--4">
+    <div class="mg-more mg-more--4" data-reveal-po="">
       <span class="mg-more__i">
         <span class="mg-more__n">01</span><span class="mg-more__h">Osobní vozy a SUV</span><span class="mg-more__a">POJÍZDNÉ I NEPOJÍZDNÉ</span>
       </span>
@@ -171,7 +175,7 @@
 </section>
 
 <!-- ===================== 3. KALKULAČKA ===================== -->
-<section class="mg-sec" id="kalkulacka">
+<section class="mg-sec mg-sec--alt" id="kalkulacka">
   <div class="mg-wrap" data-reveal="">
     <span class="mg-sec__label">ORIENTAČNÍ CENA</span>
     <h2 class="mg-sec__h2">Kolik bude přeprava stát?</h2>
@@ -254,11 +258,11 @@
 </section>
 
 <!-- ===================== 4. JAK TO PROBÍHÁ ===================== -->
-<section class="mg-sec mg-sec--alt" id="postup">
+<section class="mg-sec mg-sec--dark" id="postup">
   <div class="mg-wrap" data-reveal="">
     <span class="mg-sec__label">JAK TO PROBÍHÁ</span>
     <h2 class="mg-sec__h2">Od telefonu po předání</h2>
-    <div class="mg-prose">
+    <div class="mg-prose" data-reveal-po="">
       <p><strong>1. Ozvete se.</strong> Zavoláte nebo pošlete poptávku — potřebujeme vědět, co se veze, odkud, kam a v jakém je to stavu.</p>
       <p><strong>2. Potvrdíme cenu a termín.</strong> Podle trasy a typu přepravníku dostanete konkrétní částku. Až tehdy je nabídka závazná.</p>
       <p><strong>3. Naložíme.</strong> Nepojízdné vozidlo natáhneme navijákem. Vůz na přepravníku upevníme a zdokumentujeme jeho stav při nakládce.</p>
@@ -306,11 +310,12 @@
 </section>
 
 <!-- ===================== DALŠÍ SLUŽBY ===================== -->
-<section class="mg-sec mg-sec--dark" style="padding-top:56px;padding-bottom:64px;">
+<!-- světlá schválně: odděluje tmavé CTA od tmavé patičky -->
+<section class="mg-sec" style="padding-top:56px;padding-bottom:64px;">
   <div class="mg-wrap" data-reveal="">
     <span class="mg-sec__label">VŠECHNY SLUŽBY</span>
     <h2 class="mg-sec__h2" style="margin-bottom:26px;">Co pro vás ještě uděláme</h2>
-    <div class="mg-more">
+    <div class="mg-more" data-reveal-po="">
       <a class="mg-more__i" href="index.html#sluzby-g" aria-disabled="true">
         <span class="mg-more__n">01</span><span class="mg-more__h">Antikoroze</span><span class="mg-more__a">PŘIPRAVUJEME</span>
       </a>

@@ -371,6 +371,25 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .mg-kalk__zdroj{position:relative;z-index:2;margin:26px 0 0;font:400 12.5px/1.6 'Barlow',sans-serif;color:#5a5d61;}
 .mg-kalk__zdroj a{color:#8a8d90;text-decoration:underline;}
 
+/* ---- animace ----
+   Výsledek se nesmí jen objevit — je to jediné místo, kde stránka
+   odpovídá na akci uživatele, tak ať je ta odpověď vidět. */
+@keyframes mgPoIn{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:none;}}
+@keyframes mgKalkIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+@keyframes mgKalkRadek{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:none;}}
+@keyframes mgKalkPruh{from{transform:scaleY(0);}to{transform:scaleY(1);}}
+
+.mg-kalk__vysledek{position:relative;}
+/* červený pruh vlevo vyjede shora, ne že tam prostě je */
+.mg-kalk__vysledek.is-in{animation:mgKalkIn .5s cubic-bezier(.22,1,.36,1) both;}
+.mg-kalk__vysledek.is-in::after{content:'';position:absolute;left:-4px;top:0;bottom:0;width:4px;
+  background:#D2232E;transform-origin:top;animation:mgKalkPruh .5s cubic-bezier(.22,1,.36,1) both;}
+.mg-kalk__vysledek.is-in .mg-kalk__rozpis li{animation:mgKalkRadek .4s cubic-bezier(.22,1,.36,1) both;
+  animation-delay:calc(.22s + var(--i,0)*.06s);}
+.mg-kalk__vysledek.is-in .mg-kalk__disclaimer,
+.mg-kalk__vysledek.is-in .mg-kalk__akce{animation:mgKalkRadek .45s cubic-bezier(.22,1,.36,1) both;
+  animation-delay:calc(.3s + var(--radku,0)*.06s);}
+
 @media (max-width:1100px){
   .mg-kalk__in{grid-template-columns:1fr;gap:32px;}
 }
@@ -383,6 +402,9 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 }
 @media (prefers-reduced-motion:reduce){
   .mg-kalk[data-stav="hleda"] .mg-kalk__stav::after{animation:none;opacity:.8;}
+  .mg-kalk__vysledek.is-in,
+  .mg-kalk__vysledek.is-in::after,
+  .mg-kalk__vysledek.is-in *{animation:none !important;}
 }
 
 /* ---------- before / after posuvník ---------- */
