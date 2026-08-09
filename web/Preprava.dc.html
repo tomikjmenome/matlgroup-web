@@ -33,9 +33,10 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/loader.css">
 
-<!-- FAQPage schéma tu záměrně není: pro přepravu nemáme ověřené znění otázek
-     a odpovědí. Doplní se spolu s obsahem sekce FAQ, ne dřív — vymýšlet si
-     odpovědi za klienta by bylo horší než FAQ nemít.
+<!-- FAQPage schéma tu zatím není: sekce FAQ na stránce už je, ale její
+     odpovědi ještě neprošly klientem (viz TODO-OBSAH u sekce). Strukturovaná
+     data mají potvrzovat ověřené informace — až znění odsouhlasí, přidej sem
+     FAQPage se stejnými otázkami (vzor: Antikoroze.dc.html).
      Ceny v kalkulačce jsou orientační, proto tu NENÍ ani schéma Offer:
      strukturovaná data mají popisovat závazné ceny, což tyhle nejsou. -->
 <script type="application/ld+json">
@@ -91,6 +92,7 @@
     <a class="mg-nav__link mg-nav__link--up" href="index.html#sluzby-g">← Všechny služby</a>
     <a class="mg-nav__link" href="#postup">Jak to probíhá</a>
     <a class="mg-nav__link" href="#pojisteni">Pojištění</a>
+    <a class="mg-nav__link" href="#faq">Časté otázky</a>
     <a class="mg-nav__link" href="#kalkulacka">Kalkulačka</a>
     <a class="mg-nav__link" href="poptavka.html?sluzba=preprava-vozidel#formular">Poptávka</a>
     <a class="mg-btn mg-btn--dark" href="tel:+420732760085"><span>732 760 085</span></a>
@@ -110,6 +112,7 @@
       <div class="mg-navm__panel" data-mpanel="">
         <a class="mg-navm__link" href="#postup">Jak to probíhá</a>
         <a class="mg-navm__link" href="#pojisteni">Pojištění</a>
+        <a class="mg-navm__link" href="#faq">Časté otázky</a>
         <a class="mg-navm__link" href="#kalkulacka">Spočítat cenu</a>
         <a class="mg-navm__link" href="poptavka.html?sluzba=preprava-vozidel#formular">Poptávka</a>
         <a class="mg-navm__link" href="galerie.html">Galerie</a>
@@ -270,19 +273,76 @@
 <!-- /MG:POSTUP -->
 
 <!-- ===================== 4. POJIŠTĚNÍ ===================== -->
-<section class="mg-sec" id="pojisteni">
+<!-- šedá: mezi tmavým postupem a šedou kalkulačkou je ještě bílé FAQ -->
+<section class="mg-sec mg-sec--alt" id="pojisteni">
   <div class="mg-wrap" data-reveal="">
     <span class="mg-sec__label">POJIŠTĚNÍ A ODPOVĚDNOST</span>
     <h2 class="mg-sec__h2">Vaše auto je kryté do 18 milionů</h2>
     <div class="mg-prose">
       <p>Přeprava je <strong>pojištěná do 18 000 000 Kč</strong>. Neposíláme na cestu brigádníka — <strong>přepravu zajišťuje výhradně majitel firmy</strong>, takže za stav vozidla ručí ten, s kým jste se domluvili.</p>
+      <p>Vezete něco, co tuhle částku přesahuje? <strong>Dá se sjednat dopojištění na konkrétní přepravu</strong> — řekněte nám hodnotu vozu dopředu a domluvíme to před nakládkou.</p>
       <p>To je taky důvod, proč se termíny domlouvají dopředu: kapacita je jeden člověk a jeden přepravník, ne dispečink s deseti auty.</p>
       <!-- TODO-OBSAH: název pojišťovny a číslo pojistné smlouvy — pokud je
-           klient chce zveřejnit, výrazně to posílí důvěryhodnost. -->
+           klient chce zveřejnit, výrazně to posílí důvěryhodnost.
+           TODO-OBSAH: podmínky a orientační cena dopojištění (do jaké částky
+           se dá připojistit, kolik to stojí) — potvrdí klient. -->
     </div>
-    <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;">
-      <a class="mg-btn mg-btn--dark mg-btn--md" href="poptavka.html?sluzba=preprava-vozidel#formular"><span>Nezávazná poptávka</span></a>
-      <a class="mg-btn mg-btn--dark mg-btn--md" href="galerie.html?sluzba=preprava-vozidel"><span>Galerie realizací →</span></a>
+
+    <!-- TODO-FOTO: každý .img-slot nahradit
+         <img class="img-load" data-src="..." alt="..."> — do té doby drží
+         placeholder rozvržení, aby sekce nevypadala rozbitě. -->
+    <div class="mg-fotky" data-reveal-po="">
+      <div class="img-slot"><span class="img-slot__ph">Fotka — nakládka na přepravník</span></div>
+      <div class="img-slot"><span class="img-slot__ph">Fotka — krytý přepravník</span></div>
+      <div class="img-slot"><span class="img-slot__ph">Fotka — předání vozu</span></div>
+    </div>
+
+    <!-- stejný blok jako na antikorozi a na homepage (.g-cta z main.css) -->
+    <a class="g-cta" href="galerie.html?sluzba=preprava-vozidel" style="margin-top:26px;">
+      <span class="g-cta__bg"><span class="g-cta__accent"></span><span class="g-cta__tex"></span></span>
+      <span style="position:relative;display:flex;flex-direction:column;gap:8px;">
+        <span style="font:italic 900 34px/0.95 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff;">Tohle je jen zlomek naší práce</span>
+        <span style="font:400 16.5px 'Barlow',sans-serif;color:#9a9da1;">Každou přepravu dokumentujeme — <strong style="color:#fff;">fotky i videa dostanete na WhatsApp</strong>.</span>
+      </span>
+      <span class="g-cta__btn"><span>Projít celou galerii <span class="g-cta__arrow">→</span></span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ===================== 5. FAQ ===================== -->
+<section class="mg-sec" id="faq">
+  <div class="mg-wrap" data-reveal="">
+    <span class="mg-sec__label">ČASTÉ OTÁZKY</span>
+    <h2 class="mg-sec__h2">Na co se ptáte</h2>
+    <!-- TODO-OBSAH: znění odpovědí potvrdí klient. Otázky vycházejí z toho,
+         co u přepravy zákazníka reálně zajímá; nic tu není vymyšlené nad
+         rámec toho, co už na webu tvrdíme (pojištění, majitel veze osobně,
+         krytý i otevřený přepravník). -->
+    <div class="mg-faq">
+      <details>
+        <summary>Jak daleko jste ochotní jet?<span>+</span></summary>
+        <div class="mg-faq__a">Běžně po celé republice a do okolních států — Slovensko, Rakousko, Německo, Polsko. Delší trasy nevylučujeme, ale cenu u nich počítáme individuálně, ne podle tabulky.</div>
+      </details>
+      <details>
+        <summary>Převezete i nepojízdné nebo havarované auto?<span>+</span></summary>
+        <div class="mg-faq__a">Ano. Nepojízdný vůz natáhneme na přepravník navijákem. Řekněte nám dopředu, jestli se dá řídit, jestli točí kola a jestli má klíče — podle toho víme, co si vzít s sebou.</div>
+      </details>
+      <details>
+        <summary>Kdy zvolit krytý a kdy otevřený přepravník?<span>+</span></summary>
+        <div class="mg-faq__a">Otevřený stačí na běžný převoz ojetiny nebo nepojízdného auta a je levnější. Krytý dává smysl u veteránů, sportovních vozů, čerstvého laku a všude, kde nechcete riskovat kamínky, sůl a déšť — a kde vozidlo nemá být vidět.</div>
+      </details>
+      <details>
+        <summary>Co když se autu cestou něco stane?<span>+</span></summary>
+        <div class="mg-faq__a">Přeprava je pojištěná do 18 milionů korun. Stav vozidla dokumentujeme při nakládce, takže je vždy jasné, s čím auto na přepravník najelo. U dražších vozů se dá sjednat dopojištění.</div>
+      </details>
+      <details>
+        <summary>Jak rychle můžete vyjet?<span>+</span></summary>
+        <div class="mg-faq__a"><!-- TODO-OBSAH: potvrdit reálné lhůty a jestli firma dělá spěšné výjezdy -->Termín domlouváme dopředu — vozidlo veze majitel osobně a přepravník je jeden, takže „hned teď" slíbit nejde. Zavolejte a řekneme rovnou, kdy to reálně vychází.</div>
+      </details>
+      <details>
+        <summary>Musím být u nakládky osobně?<span>+</span></summary>
+        <div class="mg-faq__a">Nemusíte, pokud se domluvíme, kdo vozidlo předá a převezme a jak se dostaneme ke klíčům. Průběh vám hlásíme cestou, takže víte, kde auto je.</div>
+      </details>
     </div>
   </div>
 </section>

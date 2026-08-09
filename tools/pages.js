@@ -122,6 +122,7 @@ module.exports = {
       ['← Všechny služby', 'index.html#sluzby-g', 'up'],
       ['Jak to probíhá','#postup'],
       ['Pojištění',     '#pojisteni'],
+      ['Časté otázky',  '#faq'],
       ['Kalkulačka',    '#kalkulacka'],
       // #formular = rovnou na formulář, ne na začátek stránky
       ['Poptávka',      'poptavka.html?sluzba=preprava-vozidel#formular'],
@@ -129,6 +130,7 @@ module.exports = {
     navm: [
       ['Jak to probíhá', '#postup'],
       ['Pojištění',      '#pojisteni'],
+      ['Časté otázky',   '#faq'],
       ['Spočítat cenu',  '#kalkulacka'],
       ['Poptávka',       'poptavka.html?sluzba=preprava-vozidel#formular'],
       ['Galerie',        'galerie.html'],

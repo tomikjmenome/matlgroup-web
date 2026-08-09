@@ -318,6 +318,16 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .mg-check input{margin-top:3px;accent-color:#D2232E;width:17px;height:17px;flex:0 0 auto;}
 .mg-form__note{grid-column:1/-1;font:400 13.5px/1.6 'Barlow',sans-serif;color:#8a8d90;}
 
+/* ---------- pás fotek v sekci podstránky ----------
+   Placeholdery (.img-slot) drží rozvržení, dokud klient nedodá
+   fotodokumentaci — sekce tak nevypadá rozbitě ani prázdně.
+   Až fotky přijdou, stačí uvnitř .img-slot nahradit <span> za
+   <img class="img-load" data-src="…" alt="…">, nic dalšího se nemění. */
+.mg-fotky{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;}
+.mg-fotky .img-slot{aspect-ratio:4/3;}
+@media (max-width:860px){ .mg-fotky{grid-template-columns:1fr 1fr;gap:10px;} }
+@media (max-width:520px){ .mg-fotky{grid-template-columns:1fr;} }
+
 /* ============================================================
    KALKULAČKA PŘEPRAVY  (Preprava.dc.html)
    Tmavý panel v duchu .mg-cta — formulář vlevo, výsledek vpravo.
