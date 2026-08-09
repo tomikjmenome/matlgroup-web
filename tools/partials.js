@@ -84,10 +84,10 @@ function footer(p) {
     </div>
     <div class="mg-footer__col">
       <strong class="mg-footer__h">Služby</strong>
-      <a class="mg-footer__link" href="${U(p, 'Pneuservis.dc.html')}">Pneuservis</a>
+      <a class="mg-footer__link" href="${U(p, 'Antikoroze.dc.html')}">Antikorozní ochrana</a>
       <a class="mg-footer__link" href="${U(p, 'Preprava.dc.html')}">Přeprava vozidel</a>
-      <a class="mg-footer__link" href="${U(p, h + '#sluzby-g')}">Antikoroze · Nákup a prodej</a>
-      <a class="mg-footer__link" href="${U(p, h + '#sluzby-g')}">Detailing · Fólie a polepy</a>
+      <a class="mg-footer__link" href="${U(p, h + '#sluzby-g')}">Nákup a prodej · Detailing</a>
+      <a class="mg-footer__link" href="${U(p, h + '#sluzby-g')}">Fólie a polepy · Pneuservis</a>
     </div>
     <div class="mg-footer__col">
       <strong class="mg-footer__h">Kontakt</strong>
@@ -119,10 +119,10 @@ function footerm(p) {
     <div class="mg-footerm__cols">
       <div class="mg-footerm__col">
         <strong class="mg-footerm__h">Služby</strong>
-        <a class="mg-footerm__link" href="${U(p, 'Pneuservis.dc.html')}">Pneuservis</a>
+        <a class="mg-footerm__link" href="${U(p, 'Antikoroze.dc.html')}">Antikorozní ochrana</a>
         <a class="mg-footerm__link" href="${U(p, 'Preprava.dc.html')}">Přeprava vozidel</a>
-        <a class="mg-footerm__link" href="${U(p, h + '#sluzby-m')}">Antikoroze · Nákup a prodej</a>
-        <a class="mg-footerm__link" href="${U(p, h + '#sluzby-m')}">Detailing · Fólie a polepy</a>
+        <a class="mg-footerm__link" href="${U(p, h + '#sluzby-m')}">Nákup a prodej · Detailing</a>
+        <a class="mg-footerm__link" href="${U(p, h + '#sluzby-m')}">Fólie a polepy · Pneuservis</a>
       </div>
       <div class="mg-footerm__col">
         <strong class="mg-footerm__h">Kontakt</strong>

@@ -62,8 +62,7 @@ a na obsahu nezávislé. Vzhled je `.mg-slides` v `site.css`. Kroky bez fotky
 dostanou obřího ducha čísla kroku, takže sekce vypadá hotově i bez
 fotodokumentace od klienta.
 
-Živý příklad: `Preprava.dc.html`. Referenční je i smazaná verze antikoroze —
-`git show 5cc18fe^:web/Antikoroze.dc.html`.
+Živé příklady: `Antikoroze.dc.html` (5 kroků) a `Preprava.dc.html` (4 kroky).
 
 ### 1.2 Animace — jeden slovník pro celý web
 

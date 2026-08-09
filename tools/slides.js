@@ -85,7 +85,8 @@ function postup(cfg, base = '') {
   return `<section class="mg-sec${cfg.sekceClass ? ' ' + cfg.sekceClass : ''}"${cfg.kotva ? ` id="${cfg.kotva}"` : ''}>
   <div class="mg-wrap" data-reveal="">
     <span class="mg-sec__label">${esc(cfg.label || 'JAK TO PROBÍHÁ')}</span>
-    <h2 class="mg-sec__h2">${esc(cfg.h2)}</h2>
+    <h2 class="mg-sec__h2">${esc(cfg.h2)}</h2>${cfg.perex ? `
+    <div class="mg-prose" style="margin-bottom:40px;"><p>${esc(cfg.perex)}</p></div>` : ''}
     <div class="mg-slides" data-slides="" data-interval="${interval}" style="--kroku:${kroky.length};">
       <div class="mg-slides__stage">
 ${panely}

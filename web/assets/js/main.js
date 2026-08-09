@@ -62,7 +62,7 @@
   });
 
   /* stránka přišla s #sekcí v URL: pokud sekce existuje (odkaz z jiné stránky, např.
-     Pneuservis.dc.html#poptavka), sroluj k ní; jinak hash zahoď a začni nahoře.
+     Antikoroze.dc.html#poptavka), sroluj k ní; jinak hash zahoď a začni nahoře.
      Tady je dorovnání nejdůležitější — při načtení je lišta ještě v plné výšce. */
   if(location.hash){
     var incoming = null;

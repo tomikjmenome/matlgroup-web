@@ -35,8 +35,53 @@ module.exports = {
     ],
   },
 
-  /* Podstránka Antikoroze se 2026-08-09 smazala — udělá se znovu od začátku.
-     Až vznikne, přidej ji sem zpátky (a do tools/gallery.js → SLUZBA_URL). */
+  'Antikoroze.dc.html': {
+    navClass: ' mg-only-d',
+    navmClass: ' mg-only-m',
+    footerClass: ' mg-only-d',
+    footermClass: ' mg-only-m',
+    home: 'index.html',
+    shrinkNav: true,
+    /* pořadí kopíruje pořadí sekcí na stránce (CLAUDE.md §1.4) */
+    nav: [
+      ['← Všechny služby', 'index.html#sluzby-g', 'up'],
+      ['Postup',     '#postup'],
+      ['Naše práce', '#prace'],
+      ['Časté otázky', '#faq'],
+      ['Ceník',      '#cenik'],
+      ['Poptávka',   'poptavka.html?sluzba=antikoroze#formular'],
+    ],
+    navm: [
+      ['Postup',        '#postup'],
+      ['Naše práce',    '#prace'],
+      ['Časté otázky',  '#faq'],
+      ['Ceník',         '#cenik'],
+      ['Poptávka',      'poptavka.html?sluzba=antikoroze#formular'],
+      ['Galerie',       'galerie.html'],
+      ['← Všechny služby', 'index.html#sluzby-m', 'up'],
+    ],
+    /* sekce "jak to probíhá" — markup dělá tools/slides.js, tady jen obsah.
+       Texty pocházejí z původní ruční verze stránky, obsahově se nemění. */
+    postup: {
+      kotva: 'postup',
+      sekceClass: 'mg-sec--dark',
+      label: 'POSTUP',
+      h2: 'Jak to u nás probíhá',
+      perex: 'Pět kroků, žádný z nich se nepřeskakuje. Nejdelší je příprava — a právě na ní je poznat rozdíl mezi prací a nástřikem přes špínu.',
+      kroky: [
+        { h: 'Prohlídka a domluva', zalozka: 'Prohlídka',
+          t: 'Auto vyzvedneme na zvedáku a podíváme se, v jakém stavu podvozek reálně je. Řekneme rozsah, cenu a termín — bez toho nic neděláme.' },
+        { h: 'Očištění podvozku', zalozka: 'Očištění',
+          t: 'Tlaková voda, odmaštění, mechanické odstranění povrchové koroze. Podvozek musí být suchý a čistý, jinak vosk nedrží.' },
+        { h: 'Zakrytí a příprava', zalozka: 'Příprava',
+          t: 'Zalepíme brzdy, výfuk, senzory a všechno, kam vosk nepatří. Tahle část zabere nejvíc času a je na ní vidět, jestli se práce dělá pořádně.' },
+        { h: 'Nástřik vosku a dutin', zalozka: 'Nástřik',
+          t: 'Podvozek dostane vrstvu vosku, dutiny se plní sondou zevnitř — prahy, dveře, podélníky, nosníky.' },
+        { h: 'Kontrola a předání', zalozka: 'Předání',
+          t: 'Vosk necháme zatáhnout, auto zkontrolujeme a předáme s fotkami před a po. Fotky si necháváme i my — kvůli případné reklamaci.' },
+      ],
+    },
+  },
 
   'galerie.html': {
     navClass: ' mg-only-d',
@@ -109,29 +154,10 @@ module.exports = {
     },
   },
 
-  'Pneuservis.dc.html': {
-    navClass: ' mg-only-d',
-    navmClass: ' mg-only-m',
-    footerClass: ' mg-only-d',
-    footermClass: ' mg-only-m',
-    home: 'index.html',
-    shrinkNav: true,
-    nav: [
-      ['← Všechny služby', 'index.html#sluzby-g', 'up'],
-      ['Uskladnění', '#uskladneni'],
-      ['Ceník',      '#cenik'],
-      ['Termín',     '#termin'],
-      ['Poptávka',   'poptavka.html?sluzba=pneuservis'],
-    ],
-    navm: [
-      ['Uskladnění',    '#uskladneni'],
-      ['Ceník',         '#cenik'],
-      ['Objednání termínu', '#termin'],
-      ['Poptávka',      'poptavka.html?sluzba=pneuservis'],
-      ['Galerie',       'galerie.html'],
-      ['← Všechny služby', 'index.html#sluzby-m', 'up'],
-    ],
-  },
+  /* Podstránka Pneuservis se 2026-08-09 smazala — udělá se znovu od začátku.
+     Až vznikne, přidej ji sem zpátky (a do tools/gallery.js → SLUZBA_URL).
+     Ověřený ceník pneuservisu zůstává v matlgroup-web-plan.md §24.5,
+     původní verze stránky je v historii: git show 5f64a59:web/Pneuservis.dc.html */
 
   'poptavka.html': {
     navClass: ' mg-only-d',
