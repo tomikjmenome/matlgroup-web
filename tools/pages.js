@@ -86,6 +86,24 @@ module.exports = {
       ['Galerie',        'galerie.html'],
       ['← Všechny služby', 'index.html#sluzby-m', 'up'],
     ],
+    /* sekce "jak to probíhá" — markup generuje tools/slides.js,
+       tady se udržuje jenom obsah */
+    postup: {
+      kotva: 'postup',
+      sekceClass: 'mg-sec--dark',
+      label: 'JAK TO PROBÍHÁ',
+      h2: 'Od telefonu po předání',
+      kroky: [
+        { h: 'Ozvete se', zalozka: 'Poptávka',
+          t: 'Zavoláte nebo pošlete poptávku. Potřebujeme vědět, co se veze, odkud, kam a v jakém je to stavu.' },
+        { h: 'Potvrdíme cenu a termín', zalozka: 'Cena a termín',
+          t: 'Podle trasy a typu přepravníku dostanete konkrétní částku. Až tehdy je nabídka závazná — kalkulačka na webu je jen orientační.' },
+        { h: 'Naložíme', zalozka: 'Nakládka',
+          t: 'Nepojízdné vozidlo natáhneme navijákem. Vůz na přepravníku upevníme a zdokumentujeme jeho stav při nakládce.' },
+        { h: 'Předáme', zalozka: 'Předání',
+          t: 'Vozidlo předáme na dohodnutém místě. Průběh vám hlásíme cestou — nemusíte volat, kde jsme.' },
+      ],
+    },
   },
 
   'Pneuservis.dc.html': {

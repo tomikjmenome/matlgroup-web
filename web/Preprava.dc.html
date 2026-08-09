@@ -257,23 +257,99 @@
   </div>
 </section>
 
-<!-- ===================== 4. JAK TO PROBÍHÁ ===================== -->
+<!-- ===================== 4. JAK TO PROBÍHÁ =====================
+     Obsah kroků se needituje tady, ale v tools/pages.js → postup.
+     Markup vyrábí sdílená šablona tools/slides.js, ať každá podstránka
+     nemá vlastní variantu téhle sekce.
+     TODO-OBSAH: potvrdit s klientem skutečný postup, hlavně jestli se při
+     nakládce fotí stav vozidla. Do potvrzení tu nesmí být nic, co firma
+     reálně nedělá. -->
+<!-- MG:POSTUP -->
 <section class="mg-sec mg-sec--dark" id="postup">
   <div class="mg-wrap" data-reveal="">
     <span class="mg-sec__label">JAK TO PROBÍHÁ</span>
     <h2 class="mg-sec__h2">Od telefonu po předání</h2>
-    <div class="mg-prose" data-reveal-po="">
-      <p><strong>1. Ozvete se.</strong> Zavoláte nebo pošlete poptávku — potřebujeme vědět, co se veze, odkud, kam a v jakém je to stavu.</p>
-      <p><strong>2. Potvrdíme cenu a termín.</strong> Podle trasy a typu přepravníku dostanete konkrétní částku. Až tehdy je nabídka závazná.</p>
-      <p><strong>3. Naložíme.</strong> Nepojízdné vozidlo natáhneme navijákem. Vůz na přepravníku upevníme a zdokumentujeme jeho stav při nakládce.</p>
-      <p><strong>4. Předáme.</strong> Vozidlo předáme na dohodnutém místě. Průběh vám průběžně hlásíme — nemusíte volat, kde jsme.</p>
-      <!-- TODO-OBSAH: potvrdit s klientem skutečný postup, hlavně jestli se
-           při nakládce fotí stav vozidla a jestli zákazník dostává fotky
-           průběžně (u antikoroze fotodokumentace prokazatelně běží).
-           Do potvrzení tu nesmí být nic, co firma reálně nedělá. -->
+    <div class="mg-slides" data-slides="" data-interval="9000" style="--kroku:4;">
+      <div class="mg-slides__stage">
+        <div class="mg-slides__slide is-active" role="tabpanel" id="krok-panel-01" aria-labelledby="krok-tab-01">
+          <div class="mg-slides__media">
+            <!-- TODO-FOTO: doplnit fotku kroku, pak zmizí zástupné číslo -->
+            <span class="mg-slides__ph">01</span>
+          </div>
+          <div class="mg-slides__body">
+            <span class="mg-slides__kicker">KROK 01 / 04</span>
+            <h3 class="mg-slides__h">Ozvete se</h3>
+            <span class="mg-slides__rule"></span>
+            <p class="mg-slides__t">Zavoláte nebo pošlete poptávku. Potřebujeme vědět, co se veze, odkud, kam a v jakém je to stavu.</p>
+          </div>
+        </div>
+        <div class="mg-slides__slide" role="tabpanel" id="krok-panel-02" aria-labelledby="krok-tab-02">
+          <div class="mg-slides__media">
+            <!-- TODO-FOTO: doplnit fotku kroku, pak zmizí zástupné číslo -->
+            <span class="mg-slides__ph">02</span>
+          </div>
+          <div class="mg-slides__body">
+            <span class="mg-slides__kicker">KROK 02 / 04</span>
+            <h3 class="mg-slides__h">Potvrdíme cenu a termín</h3>
+            <span class="mg-slides__rule"></span>
+            <p class="mg-slides__t">Podle trasy a typu přepravníku dostanete konkrétní částku. Až tehdy je nabídka závazná — kalkulačka na webu je jen orientační.</p>
+          </div>
+        </div>
+        <div class="mg-slides__slide" role="tabpanel" id="krok-panel-03" aria-labelledby="krok-tab-03">
+          <div class="mg-slides__media">
+            <!-- TODO-FOTO: doplnit fotku kroku, pak zmizí zástupné číslo -->
+            <span class="mg-slides__ph">03</span>
+          </div>
+          <div class="mg-slides__body">
+            <span class="mg-slides__kicker">KROK 03 / 04</span>
+            <h3 class="mg-slides__h">Naložíme</h3>
+            <span class="mg-slides__rule"></span>
+            <p class="mg-slides__t">Nepojízdné vozidlo natáhneme navijákem. Vůz na přepravníku upevníme a zdokumentujeme jeho stav při nakládce.</p>
+          </div>
+        </div>
+        <div class="mg-slides__slide" role="tabpanel" id="krok-panel-04" aria-labelledby="krok-tab-04">
+          <div class="mg-slides__media">
+            <!-- TODO-FOTO: doplnit fotku kroku, pak zmizí zástupné číslo -->
+            <span class="mg-slides__ph">04</span>
+          </div>
+          <div class="mg-slides__body">
+            <span class="mg-slides__kicker">KROK 04 / 04</span>
+            <h3 class="mg-slides__h">Předáme</h3>
+            <span class="mg-slides__rule"></span>
+            <p class="mg-slides__t">Vozidlo předáme na dohodnutém místě. Průběh vám hlásíme cestou — nemusíte volat, kde jsme.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mg-slides__tabs" role="tablist" aria-label="Kroky postupu" style="--kroku:4;">
+        <button class="mg-slides__tab" type="button" role="tab" id="krok-tab-01"
+                aria-controls="krok-panel-01" aria-selected="true" tabindex="0">
+          <span class="mg-slides__tabn">01</span>
+          <span class="mg-slides__tabh">Poptávka</span>
+          <span class="mg-slides__bar"></span>
+        </button>
+        <button class="mg-slides__tab" type="button" role="tab" id="krok-tab-02"
+                aria-controls="krok-panel-02" aria-selected="false" tabindex="-1">
+          <span class="mg-slides__tabn">02</span>
+          <span class="mg-slides__tabh">Cena a termín</span>
+          <span class="mg-slides__bar"></span>
+        </button>
+        <button class="mg-slides__tab" type="button" role="tab" id="krok-tab-03"
+                aria-controls="krok-panel-03" aria-selected="false" tabindex="-1">
+          <span class="mg-slides__tabn">03</span>
+          <span class="mg-slides__tabh">Nakládka</span>
+          <span class="mg-slides__bar"></span>
+        </button>
+        <button class="mg-slides__tab" type="button" role="tab" id="krok-tab-04"
+                aria-controls="krok-panel-04" aria-selected="false" tabindex="-1">
+          <span class="mg-slides__tabn">04</span>
+          <span class="mg-slides__tabh">Předání</span>
+          <span class="mg-slides__bar"></span>
+        </button>
+      </div>
     </div>
   </div>
 </section>
+<!-- /MG:POSTUP -->
 
 <!-- ===================== 5. POJIŠTĚNÍ ===================== -->
 <section class="mg-sec" id="pojisteni">

@@ -211,7 +211,10 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 @keyframes mgSlideRule{from{transform:scaleX(0);}to{transform:scaleX(1);}}
 
 /* --- ovládací pruh pod jevištěm --- */
-.mg-slides__tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:#26292c;margin-top:2px;}
+/* Počet sloupců se řídí počtem kroků — generátor (tools/slides.js) nastaví
+   --kroku inline. Napevno zadaných 5 by u čtyřkrokového postupu nechalo
+   viset prázdné pole. */
+.mg-slides__tabs{display:grid;grid-template-columns:repeat(var(--kroku,5),1fr);gap:2px;background:#26292c;margin-top:2px;}
 .mg-slides__tab{position:relative;overflow:hidden;display:block;width:100%;text-align:left;cursor:pointer;
   background:#101113;color:#8a8d90;border:0;padding:20px 20px 24px;font:inherit;
   transition:background .3s ease,color .3s ease;}

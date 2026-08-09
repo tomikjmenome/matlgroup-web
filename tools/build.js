@@ -20,6 +20,7 @@ const WEB = path.join(ROOT, 'web');
 const pages = require('./pages.js');
 const partials = require('./partials.js');
 const gallery = require('./gallery.js');
+const slides = require('./slides.js');
 
 const check = process.argv.includes('--check');
 let changed = 0, problems = 0;
@@ -46,6 +47,8 @@ for (const [file, cfg] of Object.entries(pages)) {
      dokud web nepoužívá nic, co souhlas vyžaduje (AI-PLAN.md §5 bod 7). */
   const blocks = ['NAV', 'NAVM', 'FOOTER', 'FOOTERM'];
   if (cfg.galerie) blocks.push('GALERIE', 'FILTRY');
+  /* sekce "jak to probíhá" se generuje ze sdílené šablony — viz tools/slides.js */
+  if (cfg.postup) blocks.push('POSTUP');
 
   for (const block of blocks) {
     const re = new RegExp(`(<!-- MG:${block} -->)[\\s\\S]*?(<!-- /MG:${block} -->)`);
@@ -54,7 +57,9 @@ for (const [file, cfg] of Object.entries(pages)) {
       problems++;
       continue;
     }
-    const html = gal.blocks[block] !== undefined ? gal.blocks[block] : partials[block](cfg);
+    const html = block === 'POSTUP'
+      ? slides.postup(cfg.postup, cfg.base || '')
+      : (gal.blocks[block] !== undefined ? gal.blocks[block] : partials[block](cfg));
     // $ v generovaném HTML by se v replace() choval jako odkaz na skupinu
     after = after.replace(re, (_m, open, close) => `${open}\n${html}\n${close}`);
   }
