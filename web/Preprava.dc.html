@@ -89,10 +89,10 @@
   </a>
   <div class="mg-nav__links">
     <a class="mg-nav__link mg-nav__link--up" href="index.html#sluzby-g">← Všechny služby</a>
-    <a class="mg-nav__link" href="#kalkulacka">Kalkulačka</a>
     <a class="mg-nav__link" href="#postup">Jak to probíhá</a>
     <a class="mg-nav__link" href="#pojisteni">Pojištění</a>
-    <a class="mg-nav__link" href="poptavka.html?sluzba=preprava-vozidel">Poptávka</a>
+    <a class="mg-nav__link" href="#kalkulacka">Kalkulačka</a>
+    <a class="mg-nav__link" href="poptavka.html?sluzba=preprava-vozidel#formular">Poptávka</a>
     <a class="mg-btn mg-btn--dark" href="tel:+420732760085"><span>732 760 085</span></a>
   </div>
 </nav>
@@ -108,10 +108,10 @@
     <details data-mmenu="" style="position:static;">
       <summary class="mg-navm__burger" aria-label="Menu"><span></span><span></span><span></span></summary>
       <div class="mg-navm__panel" data-mpanel="">
-        <a class="mg-navm__link" href="#kalkulacka">Spočítat cenu</a>
         <a class="mg-navm__link" href="#postup">Jak to probíhá</a>
         <a class="mg-navm__link" href="#pojisteni">Pojištění</a>
-        <a class="mg-navm__link" href="poptavka.html?sluzba=preprava-vozidel">Poptávka</a>
+        <a class="mg-navm__link" href="#kalkulacka">Spočítat cenu</a>
+        <a class="mg-navm__link" href="poptavka.html?sluzba=preprava-vozidel#formular">Poptávka</a>
         <a class="mg-navm__link" href="galerie.html">Galerie</a>
         <a class="mg-navm__link mg-navm__link--up" href="index.html#sluzby-m">← Všechny služby</a>
         <div class="mg-navm__cta">
@@ -174,90 +174,8 @@
   </div>
 </section>
 
-<!-- ===================== 3. KALKULAČKA ===================== -->
-<section class="mg-sec mg-sec--alt" id="kalkulacka">
-  <div class="mg-wrap" data-reveal="">
-    <span class="mg-sec__label">ORIENTAČNÍ CENA</span>
-    <h2 class="mg-sec__h2">Kolik bude přeprava stát?</h2>
-    <div class="mg-prose" style="margin-bottom:26px;">
-      <p>Zadejte, odkud a kam se má vozidlo přepravit. Spočítáme <strong>skutečnou vzdálenost po silnici</strong>, ne vzdušnou čarou, a k ní orientační cenu. Trvá to pár vteřin a k ničemu vás to nezavazuje.</p>
-    </div>
 
-    <!-- Blok je bez JS skrytý — nemá smysl ukazovat formulář, který nespočítá.
-         Odkryje ho kalkulacka-ui.js hned po načtení. -->
-    <div class="mg-kalk" data-kalk="" data-stav="klid" hidden>
-      <div class="mg-kalk__accent"></div>
-      <div class="mg-kalk__tex"></div>
-      <div class="mg-kalk__in">
-
-        <div>
-          <h3 class="mg-kalk__h">Spočítat přepravu</h3>
-          <p class="mg-kalk__t">Stačí obec nebo adresa. Když necháte pole „odkud" prázdné, počítáme výjezd z naší dílny v Rajhradicích.</p>
-
-          <form class="mg-kalk__form" data-kalk-form="" novalidate>
-            <div class="mg-field">
-              <label for="kalk-odkud">Odkud</label>
-              <input id="kalk-odkud" name="odkud" type="text" autocomplete="off" placeholder="Rajhradice (dílna)">
-            </div>
-            <div class="mg-field">
-              <label for="kalk-kam">Kam</label>
-              <input id="kalk-kam" name="kam" type="text" autocomplete="off" placeholder="např. Praha">
-            </div>
-
-            <div class="mg-field mg-kalk__full">
-              <label for="kalk-prepravnik">Typ přepravníku</label>
-              <select id="kalk-prepravnik" name="prepravnik">
-                <option value="otevreny">Otevřený — běžná přeprava</option>
-                <option value="kryty">Krytý — veteráni, sportovní a dražší vozy</option>
-              </select>
-            </div>
-
-            <div class="mg-kalk__volby">
-              <label class="mg-check"><input type="checkbox" name="nepojizdne"> <span>Vozidlo je nepojízdné</span></label>
-              <label class="mg-check"><input type="checkbox" name="zpatecni"> <span>Zpáteční přeprava</span></label>
-              <label class="mg-check"><input type="checkbox" name="vikend"> <span>Víkend nebo svátek</span></label>
-            </div>
-
-            <!-- Záložní pole. Je vidět jen tehdy, když se nepodaří spojit
-                 s mapovou službou — jinak by uživatele zbytečně mátlo. -->
-            <div class="mg-kalk__rucne mg-kalk__full" data-kalk-rucne="" hidden>
-              <div class="mg-field">
-                <label for="kalk-km">Vzdálenost v kilometrech</label>
-                <input id="kalk-km" name="km" type="number" inputmode="numeric" min="1" max="3000" step="1" placeholder="např. 215">
-              </div>
-              <label class="mg-check" style="margin-top:10px;"><input type="checkbox" name="zahranici"> <span>Trasa vede do zahraničí</span></label>
-            </div>
-
-            <p class="mg-kalk__stav" data-kalk-stav="" role="status" aria-live="polite" hidden></p>
-
-            <div class="mg-kalk__full">
-              <button class="mg-btn mg-btn--red mg-btn--md" type="submit" data-kalk-submit=""><span>Spočítat cenu</span></button>
-            </div>
-          </form>
-        </div>
-
-        <div>
-          <div class="mg-kalk__vysledek" data-kalk-vysledek="" role="region" aria-label="Výsledek výpočtu" aria-live="polite" hidden></div>
-          <p class="mg-kalk__prazdno">Až zadáte trasu, objeví se tu orientační cena i s rozpisem — uvidíte, z čeho se skládá, ne jen výsledné číslo.</p>
-        </div>
-
-      </div>
-      <p class="mg-kalk__zdroj">Vzdálenost počítáme z dat <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> přes službu OSRM.</p>
-    </div>
-
-    <!-- TODO-OBSAH: sazby v kalkulačce (web/assets/js/kalkulacka.js → TARIF)
-         jsou ORIENTAČNÍ PLACEHOLDERY. Musí je potvrdit klient, než se web
-         spustí — jinak se zákazník chytne ceny, která neplatí. -->
-    <div class="mg-notice" style="margin-top:28px;">
-      <div>
-        <span class="mg-notice__h">Proč jen orientačně</span>
-        <p class="mg-notice__t">Cena přepravy závisí na stavu vozidla, termínu, možnosti naložit zpáteční vůz a průjezdnosti místa nakládky. Kalkulačka počítá s běžnou situací — konečnou cenu vždy potvrdíme telefonicky nebo v odpovědi na poptávku.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== 4. JAK TO PROBÍHÁ =====================
+<!-- ===================== 3. JAK TO PROBÍHÁ =====================
      Obsah kroků se needituje tady, ale v tools/pages.js → postup.
      Markup vyrábí sdílená šablona tools/slides.js, ať každá podstránka
      nemá vlastní variantu téhle sekce.
@@ -351,7 +269,7 @@
 </section>
 <!-- /MG:POSTUP -->
 
-<!-- ===================== 5. POJIŠTĚNÍ ===================== -->
+<!-- ===================== 4. POJIŠTĚNÍ ===================== -->
 <section class="mg-sec" id="pojisteni">
   <div class="mg-wrap" data-reveal="">
     <span class="mg-sec__label">POJIŠTĚNÍ A ODPOVĚDNOST</span>
@@ -363,12 +281,99 @@
            klient chce zveřejnit, výrazně to posílí důvěryhodnost. -->
     </div>
     <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;">
-      <a class="mg-btn mg-btn--dark mg-btn--md" href="poptavka.html?sluzba=preprava-vozidel"><span>Nezávazná poptávka</span></a>
+      <a class="mg-btn mg-btn--dark mg-btn--md" href="poptavka.html?sluzba=preprava-vozidel#formular"><span>Nezávazná poptávka</span></a>
       <a class="mg-btn mg-btn--dark mg-btn--md" href="galerie.html?sluzba=preprava-vozidel"><span>Galerie realizací →</span></a>
     </div>
   </div>
 </section>
 
+
+<!-- ===================== 5. KALKULAČKA =====================
+     Až na konci schválně: napřed se člověk dozví, co a jak umíme, a teprve
+     pak řeší cenu. Sousedí s CTA, takže z výsledku vede rovnou cesta
+     k poptávce. -->
+
+<section class="mg-sec mg-sec--alt" id="kalkulacka">
+  <div class="mg-wrap" data-reveal="">
+    <span class="mg-sec__label">ORIENTAČNÍ CENA</span>
+    <h2 class="mg-sec__h2">Kolik bude přeprava stát?</h2>
+    <div class="mg-prose" style="margin-bottom:26px;">
+      <p>Zadejte, odkud a kam se má vozidlo přepravit. Spočítáme <strong>skutečnou vzdálenost po silnici</strong>, ne vzdušnou čarou, a k ní orientační cenu. Trvá to pár vteřin a k ničemu vás to nezavazuje.</p>
+    </div>
+
+    <!-- Blok je bez JS skrytý — nemá smysl ukazovat formulář, který nespočítá.
+         Odkryje ho kalkulacka-ui.js hned po načtení. -->
+    <div class="mg-kalk" data-kalk="" data-stav="klid" hidden>
+      <div class="mg-kalk__accent"></div>
+      <div class="mg-kalk__tex"></div>
+      <div class="mg-kalk__in">
+
+        <div>
+          <h3 class="mg-kalk__h">Spočítat přepravu</h3>
+          <p class="mg-kalk__t">Stačí obec nebo adresa. Když necháte pole „odkud" prázdné, počítáme výjezd z naší dílny v Rajhradicích.</p>
+
+          <form class="mg-kalk__form" data-kalk-form="" novalidate>
+            <div class="mg-field">
+              <label for="kalk-odkud">Odkud</label>
+              <input id="kalk-odkud" name="odkud" type="text" autocomplete="off" placeholder="Rajhradice (dílna)">
+            </div>
+            <div class="mg-field">
+              <label for="kalk-kam">Kam</label>
+              <input id="kalk-kam" name="kam" type="text" autocomplete="off" placeholder="např. Praha">
+            </div>
+
+            <div class="mg-field mg-kalk__full">
+              <label for="kalk-prepravnik">Typ přepravníku</label>
+              <select id="kalk-prepravnik" name="prepravnik">
+                <option value="otevreny">Otevřený — běžná přeprava</option>
+                <option value="kryty">Krytý — veteráni, sportovní a dražší vozy</option>
+              </select>
+            </div>
+
+            <div class="mg-kalk__volby">
+              <label class="mg-check"><input type="checkbox" name="nepojizdne"> <span>Vozidlo je nepojízdné</span></label>
+              <label class="mg-check"><input type="checkbox" name="zpatecni"> <span>Zpáteční přeprava</span></label>
+              <label class="mg-check"><input type="checkbox" name="vikend"> <span>Víkend nebo svátek</span></label>
+            </div>
+
+            <!-- Záložní pole. Je vidět jen tehdy, když se nepodaří spojit
+                 s mapovou službou — jinak by uživatele zbytečně mátlo. -->
+            <div class="mg-kalk__rucne mg-kalk__full" data-kalk-rucne="" hidden>
+              <div class="mg-field">
+                <label for="kalk-km">Vzdálenost v kilometrech</label>
+                <input id="kalk-km" name="km" type="number" inputmode="numeric" min="1" max="3000" step="1" placeholder="např. 215">
+              </div>
+              <label class="mg-check" style="margin-top:10px;"><input type="checkbox" name="zahranici"> <span>Trasa vede do zahraničí</span></label>
+            </div>
+
+            <p class="mg-kalk__stav" data-kalk-stav="" role="status" aria-live="polite" hidden></p>
+
+            <div class="mg-kalk__full">
+              <button class="mg-btn mg-btn--red mg-btn--md" type="submit" data-kalk-submit=""><span>Spočítat cenu</span></button>
+            </div>
+          </form>
+        </div>
+
+        <div>
+          <div class="mg-kalk__vysledek" data-kalk-vysledek="" role="region" aria-label="Výsledek výpočtu" aria-live="polite" hidden></div>
+          <p class="mg-kalk__prazdno">Až zadáte trasu, objeví se tu orientační cena i s rozpisem — uvidíte, z čeho se skládá, ne jen výsledné číslo.</p>
+        </div>
+
+      </div>
+      <p class="mg-kalk__zdroj">Vzdálenost počítáme z dat <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> přes službu OSRM.</p>
+    </div>
+
+    <!-- TODO-OBSAH: sazby v kalkulačce (web/assets/js/kalkulacka.js → TARIF)
+         jsou ORIENTAČNÍ PLACEHOLDERY. Musí je potvrdit klient, než se web
+         spustí — jinak se zákazník chytne ceny, která neplatí. -->
+    <div class="mg-notice" style="margin-top:28px;">
+      <div>
+        <span class="mg-notice__h">Proč jen orientačně</span>
+        <p class="mg-notice__t">Cena přepravy závisí na stavu vozidla, termínu, možnosti naložit zpáteční vůz a průjezdnosti místa nakládky. Kalkulačka počítá s běžnou situací — konečnou cenu vždy potvrdíme telefonicky nebo v odpovědi na poptávku.</p>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- ===================== 6. CTA ===================== -->
 <section class="mg-cta" id="poptavka">
   <div class="mg-cta__accent"></div>
@@ -380,7 +385,7 @@
     </div>
     <div class="mg-cta__btns">
       <a class="mg-btn mg-btn--red mg-btn--lg" href="tel:+420732760085"><span>732 760 085</span></a>
-      <a class="mg-btn mg-btn--ghost mg-btn--lg" href="poptavka.html?sluzba=preprava-vozidel"><span>Napsat poptávku</span></a>
+      <a class="mg-btn mg-btn--ghost mg-btn--lg" href="poptavka.html?sluzba=preprava-vozidel#formular"><span>Napsat poptávku</span></a>
     </div>
   </div>
 </section>

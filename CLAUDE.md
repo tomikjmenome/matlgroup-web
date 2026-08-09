@@ -97,11 +97,7 @@ a stránka ztratí rytmus. Platí i pro dvojici hero + první sekce a pro
 CTA + patičku.
 
 K dispozici: `.mg-sec` (bílá) · `.mg-sec--alt` (#F7F7F5) · `.mg-sec--dark`
-(#101113). Osvědčené pořadí podstránky:
-
-```
-hero TMAVÉ → bílá → šedá → TMAVÁ → bílá → CTA TMAVÉ → bílá → patička TMAVÁ
-```
+(#101113).
 
 Poslední sekce před patičkou musí být světlá, jinak CTA, sekce a patička
 splynou do jedné černé plochy. `.mg-more` je tmavé samo o sobě, takže na
@@ -110,7 +106,33 @@ světlé sekci funguje jako kontrastní pruh.
 Kontrola: v konzoli projít `header, section, footer` a porovnat
 `backgroundColor` sousedů.
 
-### 1.4 Komponenty, které už existují
+### 1.4 Pořadí sekcí na podstránce služby
+
+Napřed **co a jak umíme**, teprve pak **cena**. Cenová sekce (ceník nebo
+kalkulačka) patří **na konec, hned vedle CTA s poptávkou** — návštěvník
+z výsledku pokračuje rovnou k poptávce, nemusí nikam scrollovat zpátky.
+Postup („jak to probíhá") naopak skoro nahoru, hned za úvodní přehled.
+
+Referenční pořadí, včetně pozadí (vzor: `Preprava.dc.html`):
+
+```
+1  hero                     TMAVÉ
+2  co umíme / co převezeme  bílá
+3  jak to probíhá           TMAVÁ   ← slideshow, viz 1.1
+4  důvěra (pojištění, …)    bílá
+5  ceník / kalkulačka       šedá
+6  CTA poptávka             TMAVÉ
+7  další služby             bílá    ← odděluje CTA od patičky
+   patička                  TMAVÁ
+```
+
+Položky v navigaci (`tools/pages.js`) drž **ve stejném pořadí jako sekce**.
+
+Odkazy na poptávku míří na `poptavka.html?sluzba=<slug>#formular` —
+`#formular` je podstatný, bez něj návštěvník přistane na začátku stránky
+a formulář musí hledat.
+
+### 1.5 Komponenty, které už existují
 
 Než něco napíšeš, mrkni do `site.css`: `mg-phero`, `mg-sec`, `mg-prose`,
 `mg-more` (+ `mg-more--4`), `mg-slides`, `mg-price`, `mg-faq`, `mg-cta`,

@@ -123,7 +123,10 @@
     d.set('prepravnik', hodnota('prepravnik') === 'kryty' ? 'krytý' : 'otevřený');
     d.set('cena', String(cena.cena));
 
-    a.setAttribute('href', 'poptavka.html?' + d.toString());
+    /* #formular: návštěvník má přistát rovnou na formuláři s předvyplněnou
+       trasou, ne na začátku stránky, kde by musel scrollovat a hledat ho.
+       Doskrolování obstará obsluha kotev v main.js. */
+    a.setAttribute('href', 'poptavka.html?' + d.toString() + '#formular');
   }
 
   /* ---------- čtení formuláře ---------- */

@@ -71,18 +71,21 @@ module.exports = {
     footermClass: ' mg-only-m',
     home: 'index.html',
     shrinkNav: true,
+    /* pořadí odpovídá pořadí sekcí na stránce: napřed co a jak umíme,
+       cena až nakonec vedle poptávky */
     nav: [
       ['← Všechny služby', 'index.html#sluzby-g', 'up'],
-      ['Kalkulačka',    '#kalkulacka'],
       ['Jak to probíhá','#postup'],
       ['Pojištění',     '#pojisteni'],
-      ['Poptávka',      'poptavka.html?sluzba=preprava-vozidel'],
+      ['Kalkulačka',    '#kalkulacka'],
+      // #formular = rovnou na formulář, ne na začátek stránky
+      ['Poptávka',      'poptavka.html?sluzba=preprava-vozidel#formular'],
     ],
     navm: [
-      ['Spočítat cenu',  '#kalkulacka'],
       ['Jak to probíhá', '#postup'],
       ['Pojištění',      '#pojisteni'],
-      ['Poptávka',       'poptavka.html?sluzba=preprava-vozidel'],
+      ['Spočítat cenu',  '#kalkulacka'],
+      ['Poptávka',       'poptavka.html?sluzba=preprava-vozidel#formular'],
       ['Galerie',        'galerie.html'],
       ['← Všechny služby', 'index.html#sluzby-m', 'up'],
     ],
