@@ -8,7 +8,9 @@ desktop.ini
 *.bak
 *.log
 
-# node (do budoucna)
+# node / Next.js
 node_modules/
 .next/
 dist/
+next-env.d.ts
+*.tsbuildinfo

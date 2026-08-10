@@ -1,7 +1,46 @@
 # MatlGroup — pokyny pro práci na webu
 
-Statický web v `web/`, žádný build systém kromě vlastních skriptů v `tools/`.
-Next.js scaffold z `AI-PLAN.md` se zatím nestaví.
+## 0. Kde se právě pracuje — ČTI JAKO PRVNÍ
+
+Web běží na **Next.js 16 (App Router, TypeScript)** v `src/`. Statická verze
+v `web/` a generátory v `tools/` jsou **doběhlá stará verze** — zůstávají
+jen pro srovnání, dokud se nový web neproklikne, a pak se smažou.
+
+**Novou práci dělej v `src/`, ne ve `web/`.**
+
+```
+npm run dev         # vývoj na portu 5500
+npm run build       # produkční build (output: standalone, viz AI-PLAN.md)
+npm run typecheck   # tsc --noEmit
+```
+
+Struktura:
+
+| Kde | Co |
+|---|---|
+| `src/app/` | stránky (routy odpovídají mapě přesměrování §22.2) |
+| `src/components/` | sdílené bloky — navigace, patička, postup, sekce podstránky |
+| `src/lib/sluzby.ts` | registr služeb — JEDINÝ zdroj pravdy o tom, co web nabízí |
+| `src/lib/galerie.ts` | datová vrstva galerie; při přechodu na databázi se mění jen ona |
+| `src/data/galerie.json` | obsah galerie (blokový model) |
+| `public/assets/` | CSS, JS a média — servírují se beze změny |
+
+Dvě věci, které se snadno rozbijí:
+
+- **Styly zůstávají v `public/assets/css` a linkují se v `layout.tsx`.**
+  Nepřepisovat do Tailwindu — design systém je hotový a odladěný. Tailwind
+  přijde až na admin panel.
+- **Původní `main.js` sahá přímo do DOMu** (reveal animace, slideshow, filtry
+  galerie). Musí se načítat přes `next/script` se `strategy="afterInteractive"`,
+  jinak rozbije hydrataci. A **nikdy neodstraňuj z DOMu uzel, který vyrenderoval
+  React** — přes stav ano, přes `el.remove()` ne; React pak spadne na
+  `NotFoundError` při prvním překreslení.
+
+---
+
+## 0.1 Stará statická verze (`web/` + `tools/`)
+
+Platí, jen dokud se `web/` nesmaže. Nové stránky sem nepřidávej.
 
 ```
 node tools/build.js          # vloží sdílené bloky do stránek — po KAŽDÉ úpravě tools/
@@ -177,3 +216,13 @@ z toho, že animace nefunguje — projeď ji přes Web Animations API
 
 Konvenční prefixy (`feat:`, `fix:`, `chore:`), commit po logických celcích,
 česky. Nasazení na `gh-pages` **jen na výslovné vyžádání** uživatele.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
