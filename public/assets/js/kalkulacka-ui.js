@@ -126,7 +126,7 @@
     /* #formular: návštěvník má přistát rovnou na formuláři s předvyplněnou
        trasou, ne na začátku stránky, kde by musel scrollovat a hledat ho.
        Doskrolování obstará obsluha kotev v main.js. */
-    a.setAttribute('href', 'poptavka.html?' + d.toString() + '#formular');
+    a.setAttribute('href', '/poptavka?' + d.toString() + '#formular');
   }
 
   /* ---------- čtení formuláře ---------- */

@@ -62,7 +62,7 @@
   });
 
   /* stránka přišla s #sekcí v URL: pokud sekce existuje (odkaz z jiné stránky, např.
-     Antikoroze.dc.html#poptavka), sroluj k ní; jinak hash zahoď a začni nahoře.
+     /sluzby/antikoroze#poptavka), sroluj k ní; jinak hash zahoď a začni nahoře.
      Tady je dorovnání nejdůležitější — při načtení je lišta ještě v plné výšce. */
   if(location.hash){
     var incoming = null;
@@ -598,7 +598,7 @@
       window.scrollTo({ top: Math.max(0, cil), behavior: 'instant' });
     }
 
-    /* filtry v adrese: galerie.html?sluzba=antikoroze&znacka=Škoda */
+    /* filtry v adrese: /galerie?sluzba=antikoroze&znacka=Škoda */
     function doUrl(){
       var s = stav();
       if(dotaz()) s.q = dotaz();
