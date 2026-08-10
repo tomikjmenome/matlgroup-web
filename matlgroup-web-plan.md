@@ -488,8 +488,14 @@ DE a EN verze · Kalkulačka přepravy · **Vizualizér polepů** · Newsletter 
 ### Fáze 3 — dle výsledků
 Blog · Vánoční a narozeninové poukazy · **Výpis vozů na prodej** (viz níže)
 
-> 🔴 **Zásadní otázka k vyjasnění s klientem:** u služby „Nákup a prodej" chybí **výpis aktuálně nabízených vozů** (značka, model, rok, km, cena, fotky, stav). Pokud firma reálně prodává auta, zákazníci to budou čekat. Je to samostatná entita v adminu a významně zvětšuje rozsah.
-> **Buď to do rozsahu patří a nacení se, nebo se musí ve smlouvě výslovně vyloučit.** Nechat to nedořešené znamená, že to klient bude čekat zadarmo.
+> ✅ **VYŘEŠENO 2026-08-10 — výpis vozů na prodej se NEDĚLÁ a je vyloučený z rozsahu.**
+> Majitel žádný sklad vozů nemá. Funguje to tak, že mu zákazník napíše, jaké auto hledá,
+> a on ho podle svých zkušeností najde a vyjedná cenu dolů. Výpis nabízených vozů by tedy
+> neměl co zobrazovat. Poptávkový formulář je pro tenhle model správný nástroj a stránka
+> `NakupProdej.dc.html` to tak už popisuje. Samostatná entita v adminu tím odpadá.
+>
+> *(Původní znění otázky: chybí výpis aktuálně nabízených vozů — značka, model, rok, km,
+> cena, fotky, stav. Buď se nacení, nebo se výslovně vyloučí.)*
 
 ---
 
