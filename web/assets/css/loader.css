@@ -39,6 +39,11 @@
   @keyframes mgPageOut{to{opacity:0;visibility:hidden}}
   /* JS sundává dřív — animace pojistky se musí vypnout, jinak by přebila přechod */
   .mg-pageload.is-done{animation:none;opacity:0;visibility:hidden;transition:opacity .45s ease;}
+  /* Opakovaná návštěva: atribut dopisuje skript v <head> ještě před prvním
+     vykreslením, takže překryv se vůbec neukáže a nic neproblikne. Řeší se to
+     na <html>, protože do uzlů, které vlastní React, se před hydratací sahat
+     nesmí — rozbilo by to hydrataci. */
+  html[data-mg-uvod="hotovo"] .mg-pageload{display:none;}
 
   /* --- načítání fotek: obrázek se odkryje až po stažení, loader mezitím běží --- */
   /* použití: <img class="img-load" data-src="cesta.jpg" alt="..."> uvnitř .img-slot */

@@ -150,7 +150,13 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 /* nadpis sekce (červená patka jako na homepage) */
 /* position:relative je nutné — bez něj se .mg-tex uvnitř sekce neukotví k sekci,
    ale k celé stránce, a textura se objeví jen v horním pruhu */
-.mg-sec{position:relative;overflow:hidden;padding:78px 48px;}
+/* overflow: ořezává .mg-tex, aby textura nepřetekla ze sekce.
+   `clip` musí být až za `hidden` a je to podstatný rozdíl: `hidden` vyrobí
+   scroll kontejner a tím ZABIJE position:sticky uvnitř sekce — filtrační
+   panel v galerii kvůli tomu neuměl zůstat na místě. `clip` ořezává stejně,
+   ale scroll kontejner nedělá. Starší prohlížeč `clip` nezná a nechá si
+   `hidden`, takže se nic nerozbije. NESLUČOVAT zpátky do jedné deklarace. */
+.mg-sec{position:relative;overflow:hidden;overflow:clip;padding:78px 48px;}
 .mg-sec--alt{background:#F7F7F5;}
 .mg-sec--dark{background:#101113;color:#fff;}
 .mg-sec__label{display:block;font:600 13px 'Barlow',sans-serif;letter-spacing:3px;color:#D2232E;margin-bottom:10px;}
@@ -589,7 +595,11 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 
 
 /* --- mřížka --- */
-.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+/* overflow-anchor:none — Chrome sám dorovnává scroll, když se mění výška
+   obsahu nad viewportem. Při filtrování dlaždice mizí a objevují se, takže
+   to dorovnávání přebíjelo náš posun na začátek výsledků a stránka skončila
+   jinde, než měla. Tady o kotvení nestojíme, filtr řídí pozici sám. */
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;overflow-anchor:none;}
 .g-item{position:relative;display:flex;flex-direction:column;background:#101113;box-shadow:0 0 0 1px #E4E4E1;overflow:hidden;}
 .g-item[hidden]{display:none;}
 .g-item__media{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;
@@ -666,7 +676,14 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .g-layout{display:grid;grid-template-columns:268px 1fr;gap:48px;align-items:start;}
 
 /* --- panel --- */
-.g-side{position:sticky;top:112px;}
+/* Lepkavý filtrační panel.
+   max-height je tu podstatná, ne kosmetická: sticky se smí posouvat jen uvnitř
+   své buňky mřížky, takže panel vyšší než okno se přilepí jen na pár desítek
+   pixelů a pak odjede s obsahem — vypadá to, jako by „skočil" a nechal nad
+   sebou prázdno. Když se vejde do okna, drží celou dobu.
+   Vlastní overflow na sticky prvku jeho lepkavost neruší. */
+.g-side{position:sticky;top:112px;max-height:calc(100vh - 136px);overflow-y:auto;
+  scrollbar-width:thin;overscroll-behavior:contain;}
 .g-side__body{display:flex;flex-direction:column;gap:30px;}
 .g-side__blok{display:flex;flex-direction:column;gap:12px;}
 .g-side__h{font:600 12px 'Barlow',sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#8a8d90;
@@ -737,7 +754,9 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 @media (max-width:900px){
   /* panel se sbalí pod tlačítko a mřížka dostane celou šířku */
   .g-layout{grid-template-columns:1fr;gap:0;}
-  .g-side{position:static;}
+  /* na mobilu se panel rozbaluje pod tlačítkem — omezení výšky z desktopu
+     by ho oříznulo a vyrobilo v něm druhý posuvník */
+  .g-side{position:static;max-height:none;overflow:visible;}
   .g-side__toggle{display:flex;}
   .g-side__body{display:none;padding-bottom:28px;}
   .g-side.is-open .g-side__body{display:flex;}

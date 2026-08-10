@@ -563,6 +563,39 @@
       }
       if(clearBtn) clearBtn.hidden = !q;
       prepocitejDlazdice();
+      pripniFiltrKDlazdicim();
+    }
+
+    /* Dlaždice si berou aktuální filtr s sebou do detailu.
+       Bez toho se filtr při otevření realizace tiše zahodil: návštěvník si
+       vybral třeba antikorozi, otevřel jednu práci, klikl na „Další" — a
+       přistál u pneuservisu. Detail si z adresy spočítá sousedy uvnitř výběru
+       a stejný filtr použije i pro návrat do galerie. */
+    function pripniFiltrKDlazdicim(){
+      var qs = location.search;   // doUrl() sem právě zapsal stav filtrů
+      items.forEach(function(el){
+        var zaklad = el.getAttribute('href').split('?')[0];
+        el.setAttribute('href', zaklad + qs);
+      });
+    }
+
+    /* Po zúžení filtru se výsledky posunou do záběru.
+       Bez toho zůstane odscrollovaný uživatel viset v místě, kde po zúžení
+       výběru žádné dlaždice nejsou — stránka se zkrátí, scroll se ořízne
+       a on kouká do prázdna nad patičkou. Volá se jen při ZMĚNĚ filtru,
+       ne při psaní do hledání (to by mu skákalo pod rukama) a ne při
+       „načíst další" (tam se přidává dolů, kde uživatel právě je). */
+    var mainEl = document.querySelector('.g-main');
+    function ukazVysledky(){
+      if(!mainEl) return;
+      var top = mainEl.getBoundingClientRect().top;
+      if(top >= 90) return;                       // výsledky jsou vidět, nehýbat
+      var cil = window.scrollY + top - 100;       // kousek pod zmenšenou lištou
+      /* Skok, ne plynulý posun. Během plynulého scrollu se dopočítávají
+         rozměry mizejících a objevujících se dlaždic a prohlížeč do toho
+         zasahuje vlastním dorovnáváním — výsledek pak skončí jinde.
+         Instant je tu i správnější pocitově: výsledky se mění naráz. */
+      window.scrollTo({ top: Math.max(0, cil), behavior: 'instant' });
     }
 
     /* filtry v adrese: galerie.html?sluzba=antikoroze&znacka=Škoda */
@@ -596,7 +629,7 @@
     }
 
     selects.forEach(function(sel){
-      sel.addEventListener('change', function(){ limit = KROK; doUrl(); vykresli(); });
+      sel.addEventListener('change', function(){ limit = KROK; doUrl(); vykresli(); ukazVysledky(); });
     });
     if(searchEl){
       var t = null;
@@ -618,7 +651,7 @@
           x.classList.toggle('is-on', on);
           x.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
-        limit = KROK; doUrl(); vykresli();
+        limit = KROK; doUrl(); vykresli(); ukazVysledky();
       });
     });
 
