@@ -21,6 +21,7 @@ const pages = require('./pages.js');
 const partials = require('./partials.js');
 const gallery = require('./gallery.js');
 const slides = require('./slides.js');
+const sluzby = require('./sluzby.js');
 
 const check = process.argv.includes('--check');
 let changed = 0, problems = 0;
@@ -45,10 +46,13 @@ for (const [file, cfg] of Object.entries(pages)) {
 
   /* COOKIES tu záměrně není — lišta se souhlasem se ze stránek odstranila,
      dokud web nepoužívá nic, co souhlas vyžaduje (AI-PLAN.md §5 bod 7). */
-  const blocks = ['NAV', 'NAVM', 'FOOTER', 'FOOTERM'];
+  const blocks = ['LOADER', 'NAV', 'NAVM', 'FOOTER', 'FOOTERM'];
   if (cfg.galerie) blocks.push('GALERIE', 'FILTRY');
   /* sekce "jak to probíhá" se generuje ze sdílené šablony — viz tools/slides.js */
   if (cfg.postup) blocks.push('POSTUP');
+  /* blok „další služby" — generuje se z registru v tools/sluzby.js, ať se
+     po vzniku nové podstránky nemusí přepisovat na všech ostatních */
+  if (cfg.sluzba) blocks.push('DALSI');
 
   for (const block of blocks) {
     const re = new RegExp(`(<!-- MG:${block} -->)[\\s\\S]*?(<!-- /MG:${block} -->)`);
@@ -59,7 +63,9 @@ for (const [file, cfg] of Object.entries(pages)) {
     }
     const html = block === 'POSTUP'
       ? slides.postup(cfg.postup, cfg.base || '')
-      : (gal.blocks[block] !== undefined ? gal.blocks[block] : partials[block](cfg));
+      : block === 'DALSI'
+        ? sluzby.dalsi(cfg.sluzba, cfg.base || '')
+        : (gal.blocks[block] !== undefined ? gal.blocks[block] : partials[block](cfg));
     // $ v generovaném HTML by se v replace() choval jako odkaz na skupinu
     after = after.replace(re, (_m, open, close) => `${open}\n${html}\n${close}`);
   }

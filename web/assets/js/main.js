@@ -454,7 +454,7 @@
     var grid = document.querySelector('[data-gallery-grid]');
     if(!grid) return;
 
-    var KROK    = 12;                                   // kolik dlaždic přibude naráz
+    var KROK    = 24;                                   // kolik dlaždic přibude naráz
     var items   = [].slice.call(grid.querySelectorAll('.g-item'));
     var selects = [].slice.call(document.querySelectorAll('[data-filter]'));
     var searchEl= document.querySelector('[data-gallery-search]');

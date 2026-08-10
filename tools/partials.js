@@ -28,6 +28,57 @@ const social = (extra = '') => `<div class="mg-soc${extra}">
       <a href="https://wa.me/420732760085" target="_blank" rel="noopener" aria-label="WhatsApp">${SVG.wa}</a>
     </div>`;
 
+/* ---------- úvodní překryv s piktogramem ----------
+   Piktogram pochází z design-assets/Matlgroup-piktogram-animated.svg —
+   obrys se nakreslí tahem a pak se vyplní. Časování je oproti originálu
+   zkrácené (2,6 s → 1,05 s): tohle není ukázka animace, ale mezikrok,
+   přes který se návštěvník potřebuje dostat na obsah.
+
+   SVG je vložené přímo v HTML, ne přes <img> — jinak by kreslení nešlo
+   ovládat z CSS a stránky v podadresáři by musely řešit cestu k souboru.
+
+   Skrývání má tři pojistky, aby překryv nikdy netrval věčně:
+     1. JS ho sundá, jakmile je stránka načtená (a po minimální době,
+        aby animace neproblikla)
+     2. CSS ho odklidí i bez JS
+     3. sessionStorage zajistí, že se přehraje jen jednou za návštěvu —
+        jinak by čekání skákalo na každém prokliku mezi službami */
+const PIKTOGRAM_D = 'M129.36,116.96h-22.21s13.26-45.16,13.26-45.16l-38.26,35.86-9.6,9.34-18.05-.03,7.8-58.18-11.25,11.27-22.59,23.1-21.4,21.77c-.53.54-1.98,2.05-1.98,2.05l-5.07-.03v-24.18s6.8-7.05,6.8-7.05l25.21-25.61,37.33-37.81L91.38,0l-13.1,87.91,11.88-11.27,14.5-13.95,14.24-13.7,10.41-9.93,10.16-9.77,18.04-.12';
+
+function loader() {
+  return `<div class="mg-pageload" data-pageload="" role="presentation" aria-hidden="true">
+  <svg class="mg-pageload__m" viewBox="0 0 157.52 117" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <path class="mg-pageload__p" pathLength="1" d="${PIKTOGRAM_D}"></path>
+  </svg>
+</div>
+<script>
+(function(){
+  var el = document.currentScript.previousElementSibling;
+  if(!el || !el.hasAttribute('data-pageload')) return;
+  /* podruhé v téže návštěvě se překryv vůbec neukáže */
+  try{
+    if(sessionStorage.getItem('mg-uvod')){ el.remove(); return; }
+    sessionStorage.setItem('mg-uvod','1');
+  }catch(e){}
+  var klid = false;
+  try{ klid = matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  var MIN = klid ? 200 : 1150;         // ať se stihne dokreslit a vyplnit
+  var start = Date.now();
+  function pryc(){
+    setTimeout(function(){
+      el.classList.add('is-done');
+      setTimeout(function(){ if(el.parentNode) el.remove(); }, 500);
+    }, Math.max(0, MIN - (Date.now() - start)));
+  }
+  /* Čeká se na DOM, ne na 'load'. Fotky se stahují líně (img-load), takže
+     'load' přijde klidně o dvě vteřiny později a překryv by zbytečně
+     přesluhoval — obsah je přitom dávno připravený. */
+  if(document.readyState !== 'loading') pryc();
+  else document.addEventListener('DOMContentLoaded', pryc);
+})();
+</script>`;
+}
+
 /* ---------- nav desktop ---------- */
 function nav(p) {
   const links = p.nav.map(([text, href, mod]) =>
@@ -141,4 +192,4 @@ function footerm(p) {
 }
 
 
-module.exports = { NAV: nav, NAVM: navm, FOOTER: footer, FOOTERM: footerm };
+module.exports = { NAV: nav, NAVM: navm, FOOTER: footer, FOOTERM: footerm, LOADER: loader };

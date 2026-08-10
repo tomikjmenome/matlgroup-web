@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pneuservis Rajhradice u Brna — přezutí, vyvážení, uskladnění | Matl Automotive Group</title>
+<meta name="description" content="Pneuservis v Rajhradicích u Brna. Přezutí a vyvážení od 250 Kč za kolo, opravy defektů, mytí a impregnace i uskladnění pneumatik přes sezónu.">
+<meta name="theme-color" content="#101113">
+<link rel="canonical" href="https://tomikjmenome.github.io/matlgroup-web/Pneuservis.dc.html">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Matl Automotive Group">
+<meta property="og:url" content="https://tomikjmenome.github.io/matlgroup-web/Pneuservis.dc.html">
+<meta property="og:title" content="Pneuservis — přezutí, vyvážení a uskladnění">
+<meta property="og:description" content="Přezutí a vyvážení od 250 Kč za kolo, opravy defektů i uskladnění pneumatik. Rajhradice u Brna.">
+<meta property="og:image" content="https://tomikjmenome.github.io/matlgroup-web/assets/media/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pneuservis — Matl Automotive Group">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pneuservis — přezutí, vyvážení a uskladnění">
+<meta name="twitter:description" content="Přezutí a vyvážení od 250 Kč za kolo, opravy defektů i uskladnění pneumatik. Rajhradice u Brna.">
+<meta name="twitter:image" content="https://tomikjmenome.github.io/matlgroup-web/assets/media/og-image.jpg">
+
+<link rel="icon" href="assets/media/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/media/favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/media/favicon-512.png">
+<link rel="apple-touch-icon" href="assets/media/favicon-512.png">
+
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/loader.css">
+
+<!-- FAQPage schéma tu zatím není: odpovědi vycházejí z ověřeného ceníku,
+     ale znění ještě neprošlo klientem. Až ho odsouhlasí, přidej sem FAQPage
+     se stejnými otázkami (vzor: Antikoroze.dc.html).
+     Schéma Offer tu záměrně není — ceník je bez DPH a bez znalosti rozměru
+     kola z něj nevzniká závazná nabídka pro konkrétní vůz. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Úvod","item":"https://tomikjmenome.github.io/matlgroup-web/"},
+        {"@type":"ListItem","position":2,"name":"Služby","item":"https://tomikjmenome.github.io/matlgroup-web/#sluzby-g"},
+        {"@type":"ListItem","position":3,"name":"Pneuservis","item":"https://tomikjmenome.github.io/matlgroup-web/Pneuservis.dc.html"}
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Pneuservis",
+      "serviceType": "Přezutí, vyvážení, opravy a uskladnění pneumatik",
+      "areaServed": {"@type":"Country","name":"Česko"},
+      "provider": {
+        "@type": "AutoRepair",
+        "name": "Matl Automotive Group",
+        "telephone": "+420732760085",
+        "email": "info@matlgroup.cz",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Opatovická 8",
+          "addressLocality": "Rajhradice",
+          "postalCode": "664 61",
+          "addressCountry": "CZ"
+        }
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ===================== ÚVODNÍ PŘEKRYV =====================
+     Generuje tools/partials.js — nic mezi značky nepiš.
+     Piktogram se nakreslí tahem, jen jednou za návštěvu. -->
+<!-- MG:LOADER -->
+<div class="mg-pageload" data-pageload="" role="presentation" aria-hidden="true">
+  <svg class="mg-pageload__m" viewBox="0 0 157.52 117" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <path class="mg-pageload__p" pathLength="1" d="M129.36,116.96h-22.21s13.26-45.16,13.26-45.16l-38.26,35.86-9.6,9.34-18.05-.03,7.8-58.18-11.25,11.27-22.59,23.1-21.4,21.77c-.53.54-1.98,2.05-1.98,2.05l-5.07-.03v-24.18s6.8-7.05,6.8-7.05l25.21-25.61,37.33-37.81L91.38,0l-13.1,87.91,11.88-11.27,14.5-13.95,14.24-13.7,10.41-9.93,10.16-9.77,18.04-.12"></path>
+  </svg>
+</div>
+<script>
+(function(){
+  var el = document.currentScript.previousElementSibling;
+  if(!el || !el.hasAttribute('data-pageload')) return;
+  /* podruhé v téže návštěvě se překryv vůbec neukáže */
+  try{
+    if(sessionStorage.getItem('mg-uvod')){ el.remove(); return; }
+    sessionStorage.setItem('mg-uvod','1');
+  }catch(e){}
+  var klid = false;
+  try{ klid = matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  var MIN = klid ? 200 : 1150;         // ať se stihne dokreslit a vyplnit
+  var start = Date.now();
+  function pryc(){
+    setTimeout(function(){
+      el.classList.add('is-done');
+      setTimeout(function(){ if(el.parentNode) el.remove(); }, 500);
+    }, Math.max(0, MIN - (Date.now() - start)));
+  }
+  /* Čeká se na DOM, ne na 'load'. Fotky se stahují líně (img-load), takže
+     'load' přijde klidně o dvě vteřiny později a překryv by zbytečně
+     přesluhoval — obsah je přitom dávno připravený. */
+  if(document.readyState !== 'loading') pryc();
+  else document.addEventListener('DOMContentLoaded', pryc);
+})();
+</script>
+<!-- /MG:LOADER -->
+
+<!-- ===================== NAV ===================== -->
+<!-- MG:NAV -->
+<nav class="mg-nav mg-only-d" data-shrinknav="">
+  <a class="mg-nav__brand" href="index.html" aria-label="Matl Automotive Group — úvodní stránka">
+    <img class="mg-nav__logo" src="assets/media/748b7f3b-4647-4deb-a417-37d1e6d5c639.png" alt="Matl Automotive Group">
+    <span class="mg-nav__sub"><br></span>
+  </a>
+  <div class="mg-nav__links">
+    <a class="mg-nav__link mg-nav__link--up" href="index.html#sluzby-g">← Všechny služby</a>
+    <a class="mg-nav__link" href="#postup">Jak to probíhá</a>
+    <a class="mg-nav__link" href="#uskladneni">Uskladnění</a>
+    <a class="mg-nav__link" href="#faq">Časté otázky</a>
+    <a class="mg-nav__link" href="#cenik">Ceník</a>
+    <a class="mg-nav__link" href="poptavka.html?sluzba=pneuservis#formular">Poptávka</a>
+    <a class="mg-btn mg-btn--dark" href="tel:+420732760085"><span>732 760 085</span></a>
+  </div>
+</nav>
+<!-- /MG:NAV -->
+
+<!-- MG:NAVM -->
+<nav class="mg-navm mg-only-m">
+  <a class="mg-navm__brand" href="index.html" aria-label="Matl Automotive Group — úvodní stránka">
+    <img class="mg-navm__logo" src="assets/media/748b7f3b-4647-4deb-a417-37d1e6d5c639.png" alt="Matl Automotive Group">
+  </a>
+  <div class="mg-navm__actions">
+    <a class="mg-navm__call" href="tel:+420732760085" aria-label="Zavolat"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.25 1z"></path></svg></a>
+    <details data-mmenu="" style="position:static;">
+      <summary class="mg-navm__burger" aria-label="Menu"><span></span><span></span><span></span></summary>
+      <div class="mg-navm__panel" data-mpanel="">
+        <a class="mg-navm__link" href="#postup">Jak to probíhá</a>
+        <a class="mg-navm__link" href="#uskladneni">Uskladnění</a>
+        <a class="mg-navm__link" href="#faq">Časté otázky</a>
+        <a class="mg-navm__link" href="#cenik">Ceník</a>
+        <a class="mg-navm__link" href="poptavka.html?sluzba=pneuservis#formular">Poptávka</a>
+        <a class="mg-navm__link" href="galerie.html">Galerie</a>
+        <a class="mg-navm__link mg-navm__link--up" href="index.html#sluzby-m">← Všechny služby</a>
+        <div class="mg-navm__cta">
+          <a class="mg-btn mg-btn--dark mg-btn--block" href="tel:+420732760085"><span>Zavolat 732 760 085</span></a>
+        </div>
+      </div>
+    </details>
+  </div>
+</nav>
+<!-- /MG:NAVM -->
+
+<!-- ===================== 1. HERO ===================== -->
+<header class="mg-phero">
+  <div class="mg-tex"></div>
+  <div class="mg-phero__accent"></div>
+  <div class="mg-phero__in mg-wrap">
+    <nav class="mg-crumbs" aria-label="Drobečková navigace" style="margin-bottom:20px;">
+      <a href="index.html">Úvod</a><span>›</span><a href="index.html#sluzby-g">Služby</a><span>›</span><span style="color:#fff;">Pneuservis</span>
+    </nav>
+    <span class="mg-phero__kicker" data-heroline="">SLUŽBA 06</span>
+    <h1 class="mg-phero__h1" data-heroline="">Pneuservis</h1>
+    <p class="mg-phero__lead" data-heroline="">Přezutí, vyvážení, opravy defektů i uskladnění přes sezónu. Jezdí se na objednání — a než bude hotovo, usadíme vás ke kávě.</p>
+    <div class="mg-phero__cta" data-heroline="">
+      <a class="mg-btn mg-btn--red mg-btn--lg" href="#cenik"><span>Prohlédnout ceník</span></a>
+      <a class="mg-btn mg-btn--ghost mg-btn--lg" href="tel:+420732760085"><span>Zavolat 732 760 085</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== 2. CO ZVLÁDNEME =====================
+     bílá: hero je tmavý, takže tahle sekce musí být světlá (CLAUDE.md §1.3) -->
+<section class="mg-sec">
+  <div class="mg-wrap" data-reveal="">
+    <span class="mg-sec__label">CO U NÁS ZVLÁDNETE</span>
+    <h2 class="mg-sec__h2" style="margin-bottom:26px;">Kola od začátku do konce</h2>
+    <div class="mg-more mg-more--4" data-reveal-po="">
+      <span class="mg-more__i">
+        <span class="mg-more__n">01</span><span class="mg-more__h">Přezutí a vyvážení</span><span class="mg-more__a">OCEL · ALU 15–24"</span>
+      </span>
+      <span class="mg-more__i">
+        <span class="mg-more__n">02</span><span class="mg-more__h">Opravy defektů</span><span class="mg-more__a">HŘÍBEK · ZÁPLATA</span>
+      </span>
+      <span class="mg-more__i">
+        <span class="mg-more__n">03</span><span class="mg-more__h">Mytí a impregnace</span><span class="mg-more__a">KOLA I DISKY</span>
+      </span>
+      <span class="mg-more__i">
+        <span class="mg-more__n">04</span><span class="mg-more__h">Uskladnění</span><span class="mg-more__a">SADA NA SEZÓNU</span>
+      </span>
+    </div>
+    <div class="mg-prose" style="margin-top:28px;max-width:820px;">
+      <p>Zvládneme osobní vozy, SUV i <strong>dodávky do 3,5 tuny</strong> — od ocelových disků po alu kola do 24 palců. Součástí přezutí jednoho kola je <strong>ventil a závaží 30 g</strong>, takže se vám na faktuře neobjeví položky, o kterých jste nevěděli.</p>
+      <p>Vybavení: hydraulický zvedák, pneumatický utahovák, komfortní zouvačka s pomocným ramenem, komfortní vyvažovačka a tlakové dělo. Zouvačka s ramenem je důvod, proč od nás odjedou alu disky bez šrámů.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3. JAK TO PROBÍHÁ =====================
+     Sdílená šablona (CLAUDE.md §1.1) — obsah je v tools/pages.js,
+     markup generuje tools/slides.js. Nic mezi značky nepiš. -->
+<!-- MG:POSTUP -->
+<section class="mg-sec mg-sec--dark" id="postup">
+  <div class="mg-wrap" data-reveal="">
+    <span class="mg-sec__label">JAK TO PROBÍHÁ</span>
+    <h2 class="mg-sec__h2">Přezutí bez čekání ve frontě</h2>
+    <div class="mg-prose" style="margin-bottom:40px;"><p>Jezdí se na objednání, ne na pořadník. U čekání dostanete kávu a zázemí s toaletou je samozřejmost.</p></div>
+    <div class="mg-slides" data-slides="" data-interval="9000" style="--kroku:5;">
+      <div class="mg-slides__stage">
+        <div class="mg-slides__slide is-active" role="tabpanel" id="krok-panel-01" aria-labelledby="krok-tab-01">
+          <div class="mg-slides__media">
+            <!-- TODO-FOTO: doplnit fotku kroku, pak zmizí zástupné číslo -->
+            <span class="mg-slides__ph">01</span>
+          </div>
+          <div class="mg-slides__body">
+            <span class="mg-slides__kicker">KROK 01 / 05</span>
+            <h3 class="mg-slides__h">Objednáte se</h3>
+            <span class="mg-slides__rule"></span>
+            <p class="mg-slides__t">Zavoláte a domluvíme čas. V sezoně se termíny plní rychle, takže čím dřív, tím líp.</p>
+          </div>
+        </div>
+        <div class="mg-slides__slide" role="tabpanel" id="krok-panel-02" aria-labelledby="krok-tab-02">
+          <div class="mg-slides__media">
+            <!-- TODO-FOTO: doplnit fotku kroku, pak zmizí zástupné číslo -->
+            <span class="mg-slides__ph">02</span>
+          </div>
+          <div class="mg-slides__body">
+            <span class="mg-slides__kicker">KROK 02 / 05</span>
+            <h3 class="mg-slides__h">Demontáž a kontrola</h3>
+            <span class="mg-slides__rule"></span>
+            <p class="mg-slides__t">Kola sundáme a zkontrolujeme hloubku dezénu, opotřebení a stav ventilu. Když je pneumatika na hraně, řekneme to dřív, než ji nazujeme zpátky.</p>
+          </div>
+        </div>
+        <div class="mg-slides__slide" role="tabpanel" id="krok-panel-03" aria-labelledby="krok-tab-03">
+          <div class="mg-slides__media">
+            <!-- TODO-FOTO: doplnit fotku kroku, pak zmizí zástupné číslo -->
+            <span class="mg-slides__ph">03</span>
+          </div>
+          <div class="mg-slides__body">
+            <span class="mg-slides__kicker">KROK 03 / 05</span>
+            <h3 class="mg-slides__h">Přezutí a vyvážení</h3>
+            <span class="mg-slides__rule"></span>
+            <p class="mg-slides__t">Zouváme komfortní zouvačkou s pomocným ramenem, takže disk zůstane bez šrámů. Součástí přezutí jednoho kola je ventil a závaží 30 g.</p>
+          </div>
+        </div>
+        <div class="mg-slides__slide" role="tabpanel" id="krok-panel-04" aria-labelledby="krok-tab-04">
+          <div class="mg-slides__media">
+            <!-- TODO-FOTO: doplnit fotku kroku, pak zmizí zástupné číslo -->
+            <span class="mg-slides__ph">04</span>
+          </div>
+          <div class="mg-slides__body">
+            <span class="mg-slides__kicker">KROK 04 / 05</span>
+            <h3 class="mg-slides__h">Montáž a dotažení</h3>
+            <span class="mg-slides__rule"></span>
+            <p class="mg-slides__t">Kola nasadíme zpět a dotáhneme. Sundané pneumatiky můžeme rovnou umýt a naimpregnovat.</p>
+          </div>
+        </div>
+        <div class="mg-slides__slide" role="tabpanel" id="krok-panel-05" aria-labelledby="krok-tab-05">
+          <div class="mg-slides__media">
+            <!-- TODO-FOTO: doplnit fotku kroku, pak zmizí zástupné číslo -->
+            <span class="mg-slides__ph">05</span>
+          </div>
+          <div class="mg-slides__body">
+            <span class="mg-slides__kicker">KROK 05 / 05</span>
+            <h3 class="mg-slides__h">Uskladnění nebo předání</h3>
+            <span class="mg-slides__rule"></span>
+            <p class="mg-slides__t">Buď si sadu odvezete, nebo ji necháte u nás — omytou, dohuštěnou a uloženou ve stálé teplotě mimo dosah slunce.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mg-slides__tabs" role="tablist" aria-label="Kroky postupu" style="--kroku:5;">
+        <button class="mg-slides__tab" type="button" role="tab" id="krok-tab-01"
+                aria-controls="krok-panel-01" aria-selected="true" tabindex="0">
+          <span class="mg-slides__tabn">01</span>
+          <span class="mg-slides__tabh">Objednání</span>
+          <span class="mg-slides__bar"></span>
+        </button>
+        <button class="mg-slides__tab" type="button" role="tab" id="krok-tab-02"
+                aria-controls="krok-panel-02" aria-selected="false" tabindex="-1">
+          <span class="mg-slides__tabn">02</span>
+          <span class="mg-slides__tabh">Kontrola</span>
+          <span class="mg-slides__bar"></span>
+        </button>
+        <button class="mg-slides__tab" type="button" role="tab" id="krok-tab-03"
+                aria-controls="krok-panel-03" aria-selected="false" tabindex="-1">
+          <span class="mg-slides__tabn">03</span>
+          <span class="mg-slides__tabh">Přezutí</span>
+          <span class="mg-slides__bar"></span>
+        </button>
+        <button class="mg-slides__tab" type="button" role="tab" id="krok-tab-04"
+                aria-controls="krok-panel-04" aria-selected="false" tabindex="-1">
+          <span class="mg-slides__tabn">04</span>
+          <span class="mg-slides__tabh">Montáž</span>
+          <span class="mg-slides__bar"></span>
+        </button>
+        <button class="mg-slides__tab" type="button" role="tab" id="krok-tab-05"
+                aria-controls="krok-panel-05" aria-selected="false" tabindex="-1">
+          <span class="mg-slides__tabn">05</span>
+          <span class="mg-slides__tabh">Předání</span>
+          <span class="mg-slides__bar"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /MG:POSTUP -->
+
+<!-- ===================== 4. USKLADNĚNÍ ===================== -->
+<section class="mg-sec mg-sec--alt" id="uskladneni">
+  <div class="mg-wrap" data-reveal="">
+    <span class="mg-sec__label">USKLADNĚNÍ PNEUMATIK</span>
+    <h2 class="mg-sec__h2">Sada u nás přečká sezónu líp než na balkoně</h2>
+    <div class="mg-prose">
+      <p>Než sadu uložíme, <strong>pečlivě omyjeme pneumatiku i disk</strong>, dohustíme ji a projdeme kompletní kontrolou — hloubka dezénu, opotřebení a stav ventilu. Díky tomu na jaře víte, jestli má smysl pneumatiky ještě nazouvat, nebo je čas na nové.</p>
+      <p>Skladujeme <strong>ve stálé teplotě a mimo dosah slunečního záření</strong>. To je celý rozdíl mezi pneumatikou, která vydrží svoje roky, a pneumatikou, které vyschne směs v garáži u okna.</p>
+      <p>Při dodání nové pneumatiky pneuservisem je <strong>likvidace staré zdarma</strong>. U pneumatik, které si přivezete vlastní, je manipulační poplatek 100 Kč za kus.</p>
+    </div>
+
+    <!-- TODO-FOTO: uvnitř .img-slot nahradit celý .mg-loader za
+         <img class="img-load" data-src="..." alt="..."> — do té doby drží
+         placeholder rozvržení. Podle plánu §26 nemá pneuservis ani jednu fotku. -->
+    <div class="mg-fotky mg-fotky--2" data-reveal-po="">
+      <div class="img-slot">
+        <div class="mg-loader">
+          <div class="mg-loader__grid"></div>
+          <div class="mg-loader__scan"></div>
+          <div class="mg-loader__tag">Fotka — zouvačka a vyvažovačka</div>
+          <div class="mg-logo" style="--logo:url('assets/media/e50ef4c6-83f6-4ae4-a96a-efd81e74224e.png')">
+            <img src="assets/media/e50ef4c6-83f6-4ae4-a96a-efd81e74224e.png" alt="Matl Automotive Group">
+            <div class="mg-logo__shine"></div>
+          </div>
+        </div>
+      </div>
+      <div class="img-slot">
+        <div class="mg-loader">
+          <div class="mg-loader__grid"></div>
+          <div class="mg-loader__scan"></div>
+          <div class="mg-loader__tag">Fotka — sklad pneumatik</div>
+          <div class="mg-logo" style="--logo:url('assets/media/e50ef4c6-83f6-4ae4-a96a-efd81e74224e.png')">
+            <img src="assets/media/e50ef4c6-83f6-4ae4-a96a-efd81e74224e.png" alt="Matl Automotive Group">
+            <div class="mg-logo__shine"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a class="g-cta" href="galerie.html?sluzba=pneuservis" style="margin-top:26px;">
+      <span class="g-cta__bg"><span class="g-cta__accent"></span><span class="g-cta__tex"></span></span>
+      <span style="position:relative;display:flex;flex-direction:column;gap:8px;">
+        <span style="font:italic 900 34px/0.95 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff;">Podívejte se na naši práci</span>
+        <span style="font:400 16.5px 'Barlow',sans-serif;color:#9a9da1;">Realizace z dílny — <strong style="color:#fff;">fotky před a po</strong>.</span>
+      </span>
+      <span class="g-cta__btn"><span>Projít celou galerii <span class="g-cta__arrow">→</span></span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ===================== 5. FAQ ===================== -->
+<section class="mg-sec" id="faq">
+  <div class="mg-wrap" data-reveal="">
+    <span class="mg-sec__label">ČASTÉ OTÁZKY</span>
+    <h2 class="mg-sec__h2">Na co se ptáte nejčastěji</h2>
+    <!-- TODO-OBSAH: znění odpovědí potvrdí klient. Fakta pocházejí
+         z ověřeného ceníku (plán §24.5), formulace jsou naše. -->
+    <div class="mg-faq">
+      <details class="mg-faq__i">
+        <summary class="mg-faq__q">Co je v ceně přezutí jednoho kola?</summary>
+        <div class="mg-faq__a">Demontáž a montáž, vyvážení, jeden nový ventil a dvě závaží po 30 gramech. U kompletního servisu jednoho kola je to částka v posledním sloupci ceníku — nic dalšího se k ní nepřičítá.</div>
+      </details>
+      <details class="mg-faq__i">
+        <summary class="mg-faq__q">Můžu přijet s vlastními pneumatikami?</summary>
+        <div class="mg-faq__a">Můžete. Počítejte s manipulačním poplatkem 100 Kč za kus. Když pneumatiky dodáváme my, likvidaci starých máte zdarma.</div>
+      </details>
+      <details class="mg-faq__i">
+        <summary class="mg-faq__q">Jde opravit defekt, nebo se musí kupovat nová?</summary>
+        <div class="mg-faq__a">Záleží, kde a jak velké poškození je. Běžný defekt bezdušové pneumatiky opravíme za 140–240 Kč, na větší díry máme opravné hříbky a univerzální záplaty. Když je poškození v boku pneumatiky, opravovat se nesmí — a řekneme to rovnou.</div>
+      </details>
+      <details class="mg-faq__i">
+        <summary class="mg-faq__q">Poškodíte mi alu disky?</summary>
+        <div class="mg-faq__a">Proto zouváme komfortní zouvačkou s pomocným ramenem — disk se při zouvání neopírá o patku, jak to dělají starší stroje. U leštěných a lakovaných disků na to dáváme extra pozor.</div>
+      </details>
+      <details class="mg-faq__i">
+        <summary class="mg-faq__q">Máte snímače tlaku TPMS?</summary>
+        <div class="mg-faq__a">Ano, snímač tlaku vyjde na 600 Kč. Jestli má vaše auto TPMS, řekněte to při objednání — ať máme snímač připravený a nemusíte jezdit dvakrát.</div>
+      </details>
+      <details class="mg-faq__i">
+        <summary class="mg-faq__q">Jak dlouho se čeká?</summary>
+        <div class="mg-faq__a"><!-- TODO-OBSAH: potvrdit reálné termíny v sezoně a jestli se dělá bez objednání -->Jezdí se na objednání, ne na pořadník, takže se nestojí ve frontě. V sezoně se termíny plní rychle — zavolejte a řekneme, kdy to reálně vychází. U čekání dostanete kávu a zázemí s toaletou je samozřejmost.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6. CENÍK =====================
+     Cena až za tím, co a jak umíme (CLAUDE.md §1.4), hned vedle CTA. -->
+<section class="mg-sec mg-sec--alt" id="cenik">
+  <div class="mg-wrap" data-reveal="">
+    <span class="mg-sec__label">CENÍK</span>
+    <h2 class="mg-sec__h2">Ceny přezutí a servisu</h2>
+
+    <p class="mg-price-hint">Tabulku posunete prstem do strany →</p>
+    <div class="mg-price-scroll">
+      <table class="mg-price">
+        <caption>PŘEZUTÍ A VYVÁŽENÍ — CENY ZA JEDNO KOLO, BEZ DPH</caption>
+        <thead>
+          <tr>
+            <th scope="col">Kategorie</th>
+            <th scope="col">Dem./mont. na osu</th>
+            <th scope="col">Dem./mont. na disk</th>
+            <th scope="col">Vyvážení</th>
+            <th scope="col">Kompletní servis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Ocelové disky</td><td>70 Kč</td><td>90 Kč</td><td>90 Kč</td><td class="mg-price__val">250 Kč</td></tr>
+          <tr><td>Alu 15–16"</td><td>80 Kč</td><td>100 Kč</td><td>100 Kč</td><td class="mg-price__val">280 Kč</td></tr>
+          <tr><td>Alu 17–18"</td><td>90 Kč</td><td>110 Kč</td><td>110 Kč</td><td class="mg-price__val">310 Kč</td></tr>
+          <tr><td>Alu 19–21"</td><td>110 Kč</td><td>130 Kč</td><td>120 Kč</td><td class="mg-price__val">360 Kč</td></tr>
+          <tr><td>Alu 22–24"</td><td>130 Kč</td><td>150 Kč</td><td>130 Kč</td><td class="mg-price__val">410 Kč</td></tr>
+          <tr><td>SUV do 18"</td><td>110 Kč</td><td>130 Kč</td><td>120 Kč</td><td class="mg-price__val">360 Kč</td></tr>
+          <tr><td>SUV od 19"</td><td>130 Kč</td><td>185 Kč</td><td>150 Kč</td><td class="mg-price__val">465 Kč</td></tr>
+          <tr><td>Dodávky do 3,5 t</td><td>90 Kč</td><td>130 Kč</td><td>110 Kč</td><td class="mg-price__val">330 Kč</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mg-price__note">Součástí přezutí jednoho kola je <strong>1× ventil a 2× závaží 30 g</strong>. Při dodání nové pneumatiky pneuservisem je likvidace staré zdarma; u vlastních pneumatik zákazníka je manipulační poplatek <strong>100 Kč/ks</strong>.</p>
+
+    <div class="mg-price-duo" style="margin-top:38px;">
+      <div>
+        <table class="mg-price">
+          <caption>OPRAVY A MATERIÁL — BEZ DPH</caption>
+          <thead>
+            <tr><th scope="col">Položka</th><th scope="col">Cena</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Oprava defektu bezdušové pneu</td><td class="mg-price__val">140–240 Kč</td></tr>
+            <tr><td>Opravný hříbek 6/8/10 mm</td><td class="mg-price__val">135–230 Kč</td></tr>
+            <tr><td>Univerzální záplata</td><td class="mg-price__val">250–450 Kč</td></tr>
+            <tr><td>Nalepovací závaží pozink</td><td class="mg-price__val">2 Kč/g</td></tr>
+            <tr><td>Nalepovací závaží barevné</td><td class="mg-price__val">3 Kč/g</td></tr>
+            <tr><td>Naklepávací závaží</td><td class="mg-price__val">1,50 Kč/g</td></tr>
+            <tr><td>TPMS snímač tlaku</td><td class="mg-price__val">600 Kč</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <table class="mg-price">
+          <caption>PŘÍPLATKOVÉ SLUŽBY — BEZ DPH</caption>
+          <thead>
+            <tr><th scope="col">Služba</th><th scope="col">Ocel + pneu</th><th scope="col">Alu + pneu</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mytí</td><td>1 000 Kč</td><td class="mg-price__val">2 000 Kč</td></tr>
+            <tr><td>Impregnace</td><td>500 Kč</td><td class="mg-price__val">500 Kč</td></tr>
+            <tr><td>Uskladnění sada / sezóna</td><td>2 000 Kč</td><td class="mg-price__val">od 2 000 Kč</td></tr>
+          </tbody>
+        </table>
+        <p class="mg-price__note">Pytel na kolo: do 16" 20 Kč/ks · do 20" 30 Kč/ks · do 24" 40 Kč/ks</p>
+      </div>
+    </div>
+
+    <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;">
+      <a class="mg-btn mg-btn--dark mg-btn--md" href="poptavka.html?sluzba=pneuservis#formular"><span>Objednat termín</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7. CTA ===================== -->
+<section class="mg-cta" id="poptavka">
+  <div class="mg-cta__accent"></div>
+  <div class="mg-cta__tex"></div>
+  <div class="mg-cta__in mg-wrap">
+    <div>
+      <h2 class="mg-cta__h">Přezouváte?</h2>
+      <p class="mg-cta__t">Řekněte nám rozměr kol a jestli máte TPMS — připravíme si materiál dopředu. Nejrychlejší je zavolat, jednáte přímo s majitelem.</p>
+    </div>
+    <div class="mg-cta__btns">
+      <a class="mg-btn mg-btn--red mg-btn--lg" href="poptavka.html?sluzba=pneuservis#formular"><span>Objednat termín</span></a>
+      <a class="mg-btn mg-btn--ghost mg-btn--lg" href="tel:+420732760085"><span>Zavolat 732 760 085</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DALŠÍ SLUŽBY =====================
+     Generuje tools/sluzby.js — nic mezi značky nepiš, build to přepíše.
+     Světlá sekce schválně: odděluje tmavé CTA od tmavé patičky. -->
+<!-- MG:DALSI -->
+<section class="mg-sec" style="padding-top:56px;padding-bottom:64px;">
+  <div class="mg-wrap" data-reveal="">
+    <span class="mg-sec__label">VŠECHNY SLUŽBY</span>
+    <h2 class="mg-sec__h2" style="margin-bottom:26px;">Co pro vás ještě uděláme</h2>
+    <div class="mg-more" data-reveal-po="">
+      <a class="mg-more__i" href="Antikoroze.dc.html">
+        <span class="mg-more__n">01</span><span class="mg-more__h">Antikoroze</span><span class="mg-more__a">ZOBRAZIT →</span>
+      </a>
+      <a class="mg-more__i" href="NakupProdej.dc.html">
+        <span class="mg-more__n">02</span><span class="mg-more__h">Nákup a prodej</span><span class="mg-more__a">ZOBRAZIT →</span>
+      </a>
+      <a class="mg-more__i" href="Cisteni.dc.html">
+        <span class="mg-more__n">03</span><span class="mg-more__h">Čištění a detailing</span><span class="mg-more__a">ZOBRAZIT →</span>
+      </a>
+      <a class="mg-more__i" href="Folie.dc.html">
+        <span class="mg-more__n">04</span><span class="mg-more__h">Fólie a polepy</span><span class="mg-more__a">ZOBRAZIT →</span>
+      </a>
+      <a class="mg-more__i" href="Preprava.dc.html">
+        <span class="mg-more__n">05</span><span class="mg-more__h">Přeprava vozidel</span><span class="mg-more__a">ZOBRAZIT →</span>
+      </a>
+      <span class="mg-more__i mg-more__i--current" aria-current="page">
+        <span class="mg-more__n">06</span><span class="mg-more__h">Pneuservis</span><span class="mg-more__a">PRÁVĚ ČTETE</span>
+      </span>
+    </div>
+  </div>
+</section>
+<!-- /MG:DALSI -->
+
+<!-- ===================== PATIČKA ===================== -->
+<!-- MG:FOOTER -->
+<footer class="mg-footer mg-only-d">
+  <div class="mg-footer__grid">
+    <div class="mg-footer__col" style="gap:10px;">
+      <img class="mg-footer__logo" src="assets/media/e50ef4c6-83f6-4ae4-a96a-efd81e74224e.png" alt="Matl Automotive Group">
+      <span class="mg-footer__tag">Jedna skupina, tři firmy pod jednou střechou:<br>Sežeňkáru.cz · Ochranné vosky · Matl Group</span>
+    </div>
+    <div class="mg-footer__col">
+      <strong class="mg-footer__h">Služby</strong>
+      <a class="mg-footer__link" href="Antikoroze.dc.html">Antikorozní ochrana</a>
+      <a class="mg-footer__link" href="Preprava.dc.html">Přeprava vozidel</a>
+      <a class="mg-footer__link" href="index.html#sluzby-g">Nákup a prodej · Detailing</a>
+      <a class="mg-footer__link" href="index.html#sluzby-g">Fólie a polepy · Pneuservis</a>
+    </div>
+    <div class="mg-footer__col">
+      <strong class="mg-footer__h">Kontakt</strong>
+      <a class="mg-footer__link mg-footer__link--strong" href="tel:+420732760085">732 760 085</a>
+      <a class="mg-footer__link" href="mailto:info@matlgroup.cz">info@matlgroup.cz</a>
+      <span class="mg-footer__txt">Opatovická 8, Rajhradice</span>
+      <span class="mg-footer__txt">Po–Pá 8:00–17:00</span>
+    </div>
+    <div class="mg-footer__col">
+      <strong class="mg-footer__h">Sledujte nás</strong>
+      <div class="mg-soc">
+      <a href="https://www.instagram.com/matl.group/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"></circle></svg></a>
+      <a href="https://www.facebook.com/sezenkarucz/?locale=cs_CZ" target="_blank" rel="noopener" aria-label="Facebook"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.2h2.4l.36-2.8H13.5V9.2c0-.81.23-1.36 1.39-1.36h1.48V5.35c-.26-.03-1.14-.11-2.16-.11-2.14 0-3.61 1.31-3.61 3.71v2.05H8.2v2.8h2.4V21h2.9z"></path></svg></a>
+      <a href="https://wa.me/420732760085" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.55 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12 2zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.06.8.82-2.99-.2-.31A8.14 8.14 0 1 1 12 20.1zm4.46-6.07c-.24-.12-1.44-.71-1.66-.79s-.39-.12-.55.12-.63.79-.77.95-.28.18-.53.06a6.65 6.65 0 0 1-1.96-1.21 7.35 7.35 0 0 1-1.35-1.68c-.14-.24 0-.37.11-.5s.24-.28.37-.42a1.68 1.68 0 0 0 .24-.41.45.45 0 0 0 0-.43c-.06-.12-.55-1.32-.75-1.81s-.4-.42-.55-.42h-.47a.9.9 0 0 0-.65.3 2.72 2.72 0 0 0-.85 2 4.72 4.72 0 0 0 1 2.52 10.85 10.85 0 0 0 4.15 3.67 14 14 0 0 0 1.39.51 3.35 3.35 0 0 0 1.53.1 2.5 2.5 0 0 0 1.64-1.16 2 2 0 0 0 .14-1.16c-.06-.1-.22-.16-.46-.28z"></path></svg></a>
+    </div>
+    </div>
+  </div>
+  <div class="mg-footer__bottom">
+    <span>© 2026 Matl Group s.r.o. · IČO/DIČ všech subjektů (DOPLNIT) · <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a> · <a href="zasady-cookies.html">Zásady cookies</a></span>
+  </div>
+</footer>
+<!-- /MG:FOOTER -->
+
+<!-- MG:FOOTERM -->
+<footer class="mg-footerm mg-only-m">
+  <div class="mg-footerm__wrap">
+    <div class="mg-footerm__col" style="gap:6px;">
+      <img class="mg-footerm__logo" src="assets/media/e50ef4c6-83f6-4ae4-a96a-efd81e74224e.png" alt="Matl Automotive Group">
+      <span class="mg-footerm__tag">Jedna skupina, tři firmy pod jednou střechou:<br>Sežeňkáru.cz · Ochranné vosky · Matl Group</span>
+    </div>
+    <div class="mg-footerm__cols">
+      <div class="mg-footerm__col">
+        <strong class="mg-footerm__h">Služby</strong>
+        <a class="mg-footerm__link" href="Antikoroze.dc.html">Antikorozní ochrana</a>
+        <a class="mg-footerm__link" href="Preprava.dc.html">Přeprava vozidel</a>
+        <a class="mg-footerm__link" href="index.html#sluzby-m">Nákup a prodej · Detailing</a>
+        <a class="mg-footerm__link" href="index.html#sluzby-m">Fólie a polepy · Pneuservis</a>
+      </div>
+      <div class="mg-footerm__col">
+        <strong class="mg-footerm__h">Kontakt</strong>
+        <a class="mg-footerm__link mg-footerm__link--strong" href="tel:+420732760085">732 760 085</a>
+        <a class="mg-footerm__link" href="mailto:info@matlgroup.cz">info@matlgroup.cz</a>
+        <span class="mg-footerm__txt">Opatovická 8, Rajhradice</span>
+        <span class="mg-footerm__txt">Po–Pá 8:00–17:00</span>
+      </div>
+    </div>
+    <div class="mg-soc mg-soc--m">
+      <a href="https://www.instagram.com/matl.group/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"></circle></svg></a>
+      <a href="https://www.facebook.com/sezenkarucz/?locale=cs_CZ" target="_blank" rel="noopener" aria-label="Facebook"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.2h2.4l.36-2.8H13.5V9.2c0-.81.23-1.36 1.39-1.36h1.48V5.35c-.26-.03-1.14-.11-2.16-.11-2.14 0-3.61 1.31-3.61 3.71v2.05H8.2v2.8h2.4V21h2.9z"></path></svg></a>
+      <a href="https://wa.me/420732760085" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.55 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12 2zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.06.8.82-2.99-.2-.31A8.14 8.14 0 1 1 12 20.1zm4.46-6.07c-.24-.12-1.44-.71-1.66-.79s-.39-.12-.55.12-.63.79-.77.95-.28.18-.53.06a6.65 6.65 0 0 1-1.96-1.21 7.35 7.35 0 0 1-1.35-1.68c-.14-.24 0-.37.11-.5s.24-.28.37-.42a1.68 1.68 0 0 0 .24-.41.45.45 0 0 0 0-.43c-.06-.12-.55-1.32-.75-1.81s-.4-.42-.55-.42h-.47a.9.9 0 0 0-.65.3 2.72 2.72 0 0 0-.85 2 4.72 4.72 0 0 0 1 2.52 10.85 10.85 0 0 0 4.15 3.67 14 14 0 0 0 1.39.51 3.35 3.35 0 0 0 1.53.1 2.5 2.5 0 0 0 1.64-1.16 2 2 0 0 0 .14-1.16c-.06-.1-.22-.16-.46-.28z"></path></svg></a>
+    </div>
+    <div class="mg-footerm__bottom">
+      <span>© 2026 Matl Group s.r.o. · <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a> · <a href="zasady-cookies.html">Zásady cookies</a></span>
+    </div>
+  </div>
+</footer>
+<!-- /MG:FOOTERM -->
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

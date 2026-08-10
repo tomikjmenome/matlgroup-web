@@ -79,6 +79,43 @@
 </head>
 <body>
 
+<!-- ===================== ÚVODNÍ PŘEKRYV =====================
+     Generuje tools/partials.js — nic mezi značky nepiš.
+     Piktogram se nakreslí tahem, jen jednou za návštěvu. -->
+<!-- MG:LOADER -->
+<div class="mg-pageload" data-pageload="" role="presentation" aria-hidden="true">
+  <svg class="mg-pageload__m" viewBox="0 0 157.52 117" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <path class="mg-pageload__p" pathLength="1" d="M129.36,116.96h-22.21s13.26-45.16,13.26-45.16l-38.26,35.86-9.6,9.34-18.05-.03,7.8-58.18-11.25,11.27-22.59,23.1-21.4,21.77c-.53.54-1.98,2.05-1.98,2.05l-5.07-.03v-24.18s6.8-7.05,6.8-7.05l25.21-25.61,37.33-37.81L91.38,0l-13.1,87.91,11.88-11.27,14.5-13.95,14.24-13.7,10.41-9.93,10.16-9.77,18.04-.12"></path>
+  </svg>
+</div>
+<script>
+(function(){
+  var el = document.currentScript.previousElementSibling;
+  if(!el || !el.hasAttribute('data-pageload')) return;
+  /* podruhé v téže návštěvě se překryv vůbec neukáže */
+  try{
+    if(sessionStorage.getItem('mg-uvod')){ el.remove(); return; }
+    sessionStorage.setItem('mg-uvod','1');
+  }catch(e){}
+  var klid = false;
+  try{ klid = matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  var MIN = klid ? 200 : 1150;         // ať se stihne dokreslit a vyplnit
+  var start = Date.now();
+  function pryc(){
+    setTimeout(function(){
+      el.classList.add('is-done');
+      setTimeout(function(){ if(el.parentNode) el.remove(); }, 500);
+    }, Math.max(0, MIN - (Date.now() - start)));
+  }
+  /* Čeká se na DOM, ne na 'load'. Fotky se stahují líně (img-load), takže
+     'load' přijde klidně o dvě vteřiny později a překryv by zbytečně
+     přesluhoval — obsah je přitom dávno připravený. */
+  if(document.readyState !== 'loading') pryc();
+  else document.addEventListener('DOMContentLoaded', pryc);
+})();
+</script>
+<!-- /MG:LOADER -->
+
 <!-- ===================== NAV ===================== -->
 <!-- MG:NAV -->
 <nav class="mg-nav mg-only-d" data-shrinknav="">
@@ -390,7 +427,9 @@
 </section>
 
 <!-- ===================== DALŠÍ SLUŽBY =====================
-     světlá schválně: odděluje tmavé CTA od tmavé patičky -->
+     Generuje tools/sluzby.js — nic mezi značky nepiš, build to přepíše.
+     Světlá sekce schválně: odděluje tmavé CTA od tmavé patičky. -->
+<!-- MG:DALSI -->
 <section class="mg-sec" style="padding-top:56px;padding-bottom:64px;">
   <div class="mg-wrap" data-reveal="">
     <span class="mg-sec__label">VŠECHNY SLUŽBY</span>
@@ -399,25 +438,25 @@
       <span class="mg-more__i mg-more__i--current" aria-current="page">
         <span class="mg-more__n">01</span><span class="mg-more__h">Antikoroze</span><span class="mg-more__a">PRÁVĚ ČTETE</span>
       </span>
-      <!-- TODO: odemknout, jakmile příslušná podstránka vznikne -->
-      <a class="mg-more__i" href="index.html#sluzby-g" aria-disabled="true">
-        <span class="mg-more__n">02</span><span class="mg-more__h">Nákup a prodej</span><span class="mg-more__a">PŘIPRAVUJEME</span>
+      <a class="mg-more__i" href="NakupProdej.dc.html">
+        <span class="mg-more__n">02</span><span class="mg-more__h">Nákup a prodej</span><span class="mg-more__a">ZOBRAZIT →</span>
       </a>
-      <a class="mg-more__i" href="index.html#sluzby-g" aria-disabled="true">
-        <span class="mg-more__n">03</span><span class="mg-more__h">Čištění a detailing</span><span class="mg-more__a">PŘIPRAVUJEME</span>
+      <a class="mg-more__i" href="Cisteni.dc.html">
+        <span class="mg-more__n">03</span><span class="mg-more__h">Čištění a detailing</span><span class="mg-more__a">ZOBRAZIT →</span>
       </a>
-      <a class="mg-more__i" href="index.html#sluzby-g" aria-disabled="true">
-        <span class="mg-more__n">04</span><span class="mg-more__h">Folie a polepy</span><span class="mg-more__a">PŘIPRAVUJEME</span>
+      <a class="mg-more__i" href="Folie.dc.html">
+        <span class="mg-more__n">04</span><span class="mg-more__h">Fólie a polepy</span><span class="mg-more__a">ZOBRAZIT →</span>
       </a>
       <a class="mg-more__i" href="Preprava.dc.html">
         <span class="mg-more__n">05</span><span class="mg-more__h">Přeprava vozidel</span><span class="mg-more__a">ZOBRAZIT →</span>
       </a>
-      <a class="mg-more__i" href="index.html#sluzby-g" aria-disabled="true">
-        <span class="mg-more__n">06</span><span class="mg-more__h">Pneuservis</span><span class="mg-more__a">PŘIPRAVUJEME</span>
+      <a class="mg-more__i" href="Pneuservis.dc.html">
+        <span class="mg-more__n">06</span><span class="mg-more__h">Pneuservis</span><span class="mg-more__a">ZOBRAZIT →</span>
       </a>
     </div>
   </div>
 </section>
+<!-- /MG:DALSI -->
 
 <!-- ===================== PATIČKA ===================== -->
 <!-- MG:FOOTER -->

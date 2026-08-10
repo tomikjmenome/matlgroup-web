@@ -27,13 +27,12 @@ const SLUZBY = {
 };
 
 /* podstránka služby, pokud už existuje (jinak se odkazuje na rozcestník) */
-const SLUZBA_URL = {
-  'antikoroze':       'Antikoroze.dc.html',
-  'preprava-vozidel': 'Preprava.dc.html'
-  // až vznikne podstránka další služby, přidej ji sem (např.
-  // 'pneuservis': 'Pneuservis.dc.html') — do té doby odkaz míří
-  // na rozcestník služeb, ať nevzniká odkaz na neexistující stránku
-};
+/* Odvozeno z registru v tools/sluzby.js, ať se seznam neudržuje dvakrát.
+   Služba bez hotové stránky se sem nedostane a odkaz míří na rozcestník,
+   takže nikdy nevznikne odkaz na neexistující soubor. */
+const SLUZBA_URL = Object.fromEntries(
+  require('./sluzby.js').SLUZBY.filter(s => s.file).map(s => [s.slug, s.file])
+);
 
 const esc = s => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -60,16 +59,33 @@ const detailCfg = {
   ]
 };
 
-function hlavni(r){ return (r.media || []).find(m => m.role === 'hlavni') || null; }
-function role(r, name){ return (r.media || []).find(m => m.role === name) || null; }
+/* ---------- obsah realizace ----------
+   Tělo stránky je pole bloků, které se vykreslí v pořadí ze souboru —
+   text a fotky se tak dají prostřídat. Náhled (dlaždice, začátek detailu,
+   sociální sítě) je samostatné pole `nahled`, ať se nemusí hledat v obsahu. */
+const BLOKY = ['text', 'foto', 'fotky', 'ba'];
+
+function nahled(r){ return r.nahled && r.nahled.src ? r.nahled : null; }
+function obsah(r){ return Array.isArray(r.obsah) ? r.obsah : []; }
+
+/* všechny fotky realizace včetně náhledu — pro štítek „N fotek" na dlaždici */
+function fotky(r){
+  const out = nahled(r) ? [r.nahled] : [];
+  obsah(r).forEach(b => {
+    if(b.typ === 'foto' && b.src) out.push(b);
+    else if(b.typ === 'fotky') (b.polozky || []).forEach(p => out.push(p));
+    else if(b.typ === 'ba'){ if(b.before) out.push(b.before); if(b.after) out.push(b.after); }
+  });
+  return out;
+}
 
 /* ---------- dlaždice do mřížky ---------- */
 function rokPridani(r){ return r.datum ? String(r.datum).slice(0, 4) : ''; }
-function pocetFotek(r){ return (r.media || []).length; }
+function pocetFotek(r){ return fotky(r).length; }
 
 function tile(r){
-  const m = hlavni(r);
-  const nahled = m
+  const m = nahled(r);
+  const nahledHtml = m
     ? `<img class="img-load g-item__img" data-src="${esc(m.src)}" alt="${esc(m.alt)}" width="800" height="600">`
     : `<span class="g-item__ph" aria-hidden="true">${esc((SLUZBY[r.sluzba] || '?').charAt(0))}</span>`;
 
@@ -83,7 +99,7 @@ function tile(r){
            data-sluzba="${esc(r.sluzba)}" data-znacka="${esc(r.znacka || '')}"
            data-pridano="${esc(rokPridani(r))}" data-datum="${esc(r.datum || '')}"
            data-featured="${r.featured ? '1' : '0'}" data-hledat="${esc(hledat)}">
-          <span class="g-item__media">${nahled}</span>
+          <span class="g-item__media">${nahledHtml}</span>
           ${r.demo ? '<span class="g-item__demo">UKÁZKA</span>' : ''}
           ${n > 1 ? `<span class="g-item__fotky">${n} fotek</span>` : ''}
           <span class="g-item__info">
@@ -153,10 +169,62 @@ ${roky.map(r => opt(r, r)).join('\n')}
       </div>`;
 }
 
+/* ---------- vykreslení jednoho bloku obsahu ----------
+   Skládá se výhradně z komponent, které už v site.css jsou (mg-prose,
+   mg-ba, img-slot) — nový blok nesmí zavádět vlastní vzhled. */
+function popisek(b){
+  return b.popisek ? `\n      <p class="g-blok__popisek">${esc(b.popisek)}</p>` : '';
+}
+
+function foto(x, trida){
+  return `<div class="img-slot ${trida}"><img class="img-load" data-src="${BASE}${esc(x.src)}" alt="${esc(x.alt)}" style="width:100%;height:100%;object-fit:cover;"></div>`;
+}
+
+function blok(b){
+  if(b.typ === 'text'){
+    /* prázdný řádek dělí odstavce — ať jde napsat delší vyprávění bez HTML */
+    const odstavce = String(b.t || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+    return `    <div class="g-blok g-blok--text">
+${b.h ? `      <h2 class="g-blok__h">${esc(b.h)}</h2>\n` : ''}      <div class="mg-prose">
+${odstavce.map(p => `        <p>${esc(p)}</p>`).join('\n')}
+      </div>
+    </div>`;
+  }
+
+  if(b.typ === 'foto'){
+    return `    <div class="g-blok">
+      ${foto(b, 'g-blok__foto')}${popisek(b)}
+    </div>`;
+  }
+
+  if(b.typ === 'fotky'){
+    const p = (b.polozky || []);
+    return `    <div class="g-blok">
+      <div class="g-detail__fotky">
+${p.map(x => `        ${foto(x, '')}`).join('\n')}
+      </div>${popisek(b)}
+    </div>`;
+  }
+
+  if(b.typ === 'ba'){
+    return `    <div class="g-blok">
+      <div class="mg-ba" data-ba="" style="--pos:50%;">
+        <div class="mg-ba__layer"><img src="${BASE}${esc(b.before.src)}" alt="${esc(b.before.alt)}"></div>
+        <div class="mg-ba__layer mg-ba__after"><img src="${BASE}${esc(b.after.src)}" alt="${esc(b.after.alt)}"></div>
+        <span class="mg-ba__tag mg-ba__tag--l"><span>PŘED</span></span>
+        <span class="mg-ba__tag mg-ba__tag--r"><span>PO</span></span>
+        <input class="mg-ba__range" type="range" min="0" max="100" value="50" aria-label="Posuvník porovnání před a po">
+        <div class="mg-ba__handle"></div>
+      </div>${popisek(b)}
+    </div>`;
+  }
+
+  return '';
+}
+
 /* ---------- stránka detailu ---------- */
 function detailPage(r, prev, next){
-  const m = hlavni(r);
-  const before = role(r, 'before'), after = role(r, 'after');
+  const m = nahled(r);
   const sluzbaNazev = SLUZBY[r.sluzba] || r.sluzba;
   const sluzbaHref = SLUZBA_URL[r.sluzba] || 'index.html#sluzby-g';
   const url = `${SITE}/galerie/${r.slug}/`;
@@ -171,23 +239,9 @@ function detailPage(r, prev, next){
     ['Datum realizace', r.datum ? new Date(r.datum).toLocaleDateString('cs-CZ') : null]
   ].filter(([, v]) => v);
 
-  /* before/after posuvník jen když jsou obě fotky */
-  const baBlok = (before && after) ? `
-    <div class="mg-ba" data-ba="" style="--pos:50%;">
-      <div class="mg-ba__layer"><img src="${BASE}${esc(before.src)}" alt="${esc(before.alt)}"></div>
-      <div class="mg-ba__layer mg-ba__after"><img src="${BASE}${esc(after.src)}" alt="${esc(after.alt)}"></div>
-      <span class="mg-ba__tag mg-ba__tag--l"><span>PŘED</span></span>
-      <span class="mg-ba__tag mg-ba__tag--r"><span>PO</span></span>
-      <input class="mg-ba__range" type="range" min="0" max="100" value="50" aria-label="Posuvník porovnání před a po">
-      <div class="mg-ba__handle"></div>
-    </div>` : '';
-
-  /* ostatní fotky (mimo hlavní a dvojici před/po) */
-  const dalsi = (r.media || []).filter(x => x !== m && x !== before && x !== after);
-  const dalsiBlok = dalsi.length ? `
-    <div class="g-detail__fotky">
-${dalsi.map(x => `      <div class="img-slot"><img class="img-load" data-src="${BASE}${esc(x.src)}" alt="${esc(x.alt)}" style="width:100%;height:100%;object-fit:cover;"></div>`).join('\n')}
-    </div>` : '';
+  /* tělo stránky — bloky v pořadí ze souboru */
+  const blokyHtml = obsah(r).map(blok).filter(Boolean).join('\n\n');
+  const obsahBlok = blokyHtml ? `\n    <div class="g-detail__obsah">\n${blokyHtml}\n    </div>` : '';
 
   const sousedi = [
     prev ? `<a class="g-detail__nav g-detail__nav--prev" href="../${esc(prev.slug)}/"><span>← Předchozí</span><strong>${esc(prev.titulek)}</strong></a>` : '<span></span>',
@@ -237,6 +291,8 @@ ${JSON.stringify(ld, null, 2)}
 </head>
 <body>
 
+${partials.LOADER()}
+
 ${partials.NAV(detailCfg)}
 
 ${partials.NAVM(detailCfg)}
@@ -258,8 +314,6 @@ ${partials.NAVM(detailCfg)}
     ${r.demo ? '<div class="mg-notice"><div><span class="mg-notice__h">Ukázkový záznam</span><p class="mg-notice__t">Tahle realizace je zatím jen ukázka, aby bylo vidět, jak bude galerie fungovat. Skutečné zakázky a fotky sem doplníme.</p></div></div>' : ''}
     ${m ? `<div class="g-detail__hlavni img-slot"><img class="img-load" data-src="${BASE}${esc(m.src)}" alt="${esc(m.alt)}" style="width:100%;height:100%;object-fit:cover;"></div>`
         : '<div class="mg-empty"><span class="mg-empty__tex"></span><span class="mg-empty__h">Fotky připravujeme</span><p class="mg-empty__t">K téhle realizaci zatím fotodokumentaci nemáme.</p></div>'}
-${baBlok}
-${dalsiBlok}
 
     <div class="g-detail__pod">
       <div class="g-detail__text">
@@ -271,6 +325,7 @@ ${dalsiBlok}
 ${fakta.map(([k, v]) => `        <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n')}
       </dl>
     </div>
+${obsahBlok}
 
     <div class="g-detail__sousedi">
       ${sousedi}
@@ -303,7 +358,24 @@ function build(webDir, { check = false } = {}){
     if(seen.has(r.slug)) problems.push(`duplicitní slug: ${r.slug}`);
     seen.add(r.slug);
     if(!SLUZBY[r.sluzba]) problems.push(`neznámá služba "${r.sluzba}" u ${r.slug}`);
-    (r.media || []).forEach(m => { if(!m.alt) problems.push(`chybí alt u fotky v ${r.slug}`); });
+    if(r.media) problems.push(`${r.slug}: "media" už neexistuje — náhled patří do "nahled", zbytek do "obsah"`);
+
+    /* alt u každé fotky, ať se na web nedostane obrázek bez popisu */
+    fotky(r).forEach(f => {
+      if(!f.src) problems.push(`fotka bez src v ${r.slug}`);
+      if(!f.alt) problems.push(`chybí alt u fotky v ${r.slug}`);
+    });
+
+    obsah(r).forEach((b, i) => {
+      const kde = `${r.slug}, blok ${i + 1}`;
+      if(!BLOKY.includes(b.typ)){
+        problems.push(`${kde}: neznámý typ "${b.typ}" (povolené: ${BLOKY.join(', ')})`);
+        return;
+      }
+      if(b.typ === 'text' && !String(b.t || '').trim()) problems.push(`${kde}: prázdný text`);
+      if(b.typ === 'fotky' && !(b.polozky || []).length) problems.push(`${kde}: žádné fotky v "polozky"`);
+      if(b.typ === 'ba' && !(b.before && b.after)) problems.push(`${kde}: porovnání potřebuje "before" i "after"`);
+    });
   });
 
   const written = [];

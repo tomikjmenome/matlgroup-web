@@ -156,6 +156,9 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .mg-sec__label{display:block;font:600 13px 'Barlow',sans-serif;letter-spacing:3px;color:#D2232E;margin-bottom:10px;}
 .mg-sec__h2{font:italic 900 56px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.5px;margin:0 0 34px;}
 .mg-sec--dark .mg-sec__h2{color:#fff;}
+/* mezinadpis uvnitř sekce — o stupeň níž než h2, stejná rodina i sklon */
+.mg-sec__h3{font:italic 800 30px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#101113;margin:0 0 16px;}
+.mg-sec--dark .mg-sec__h3{color:#fff;}
 
 /* běžný text */
 .mg-prose p{font:400 17.5px/1.75 'Barlow',sans-serif;color:#3d4045;margin:0 0 18px;}
@@ -286,6 +289,43 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .mg-price tr:hover .mg-price__val--ask{color:#D2232E;}
 .mg-price__note{font:400 14px/1.6 'Barlow',sans-serif;color:#8a8d90;margin-top:14px;}
 
+/* ---------- balíčky vedle sebe ----------
+   Unikátní prvek stránky čištění (plán §4). Karta ukazuje obě ceny zvlášť —
+   interiér a exteriér jsou dva samostatné ceníky a nesčítají se. */
+.mg-baliky{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#E4E4E1;margin-top:26px;}
+.mg-balik{position:relative;display:flex;flex-direction:column;background:#fff;padding:30px 28px 28px;}
+.mg-balik::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:#D2232E;
+  transform:scaleX(0);transform-origin:left;transition:transform .3s ease;}
+.mg-balik:hover::before{transform:scaleX(1);}
+.mg-balik--top{background:#101113;}
+.mg-balik--top::before{transform:scaleX(1);}
+.mg-balik__stitek{position:absolute;top:0;right:0;font:600 11px 'Barlow',sans-serif;letter-spacing:1.5px;
+  text-transform:uppercase;color:#fff;background:#D2232E;padding:6px 12px;}
+.mg-balik__n{font:italic 900 30px/1 'Barlow Condensed',sans-serif;color:#c9ccd0;}
+.mg-balik--top .mg-balik__n{color:#4a4e53;}
+.mg-balik__h{font:italic 800 30px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px;
+  color:#101113;margin:6px 0 4px;}
+.mg-balik--top .mg-balik__h{color:#fff;}
+.mg-balik__t{font:400 15px/1.55 'Barlow',sans-serif;color:#8a8d90;margin:0 0 20px;}
+.mg-balik__ceny{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-top:1px solid #E4E4E1;border-bottom:1px solid #E4E4E1;}
+.mg-balik--top .mg-balik__ceny{border-color:#2b2e31;}
+.mg-balik__radek{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+.mg-balik__kde{font:600 12px 'Barlow',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#8a8d90;}
+.mg-balik__cena{font:italic 800 24px 'Barlow Condensed',sans-serif;color:#101113;white-space:nowrap;}
+.mg-balik--top .mg-balik__cena{color:#fff;}
+.mg-balik__co{list-style:none;margin:18px 0 22px;padding:0;display:flex;flex-direction:column;gap:9px;}
+.mg-balik__co li{position:relative;padding-left:20px;font:400 15px/1.5 'Barlow',sans-serif;color:#3d4045;}
+.mg-balik--top .mg-balik__co li{color:#c3c6c9;}
+.mg-balik__co li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;
+  background:#D2232E;transform:skewX(-8deg);}
+.mg-balik__btn{margin-top:auto;}
+
+@media (max-width:1100px){ .mg-baliky{grid-template-columns:1fr;} }
+@media (max-width:860px){
+  .mg-balik{padding:26px 22px 24px;}
+  .mg-balik__h{font-size:26px;}
+}
+
 /* FAQ (obecné, mimo #faq-g / #faq-m) */
 .mg-faq{max-width:none;}
 .mg-faq details{border-bottom:1px solid #E4E4E1;interpolate-size:allow-keywords;}
@@ -325,8 +365,11 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
    <img class="img-load" data-src="…" alt="…">, nic dalšího se nemění. */
 .mg-fotky{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;}
 .mg-fotky .img-slot{aspect-ratio:4/3;}
+/* dvě fotky vedle sebe — ať se dvojice neroztáhne do třetinové mřížky */
+.mg-fotky--2{grid-template-columns:repeat(2,1fr);}
+.mg-fotky--2 .img-slot{aspect-ratio:16/10;}
 @media (max-width:860px){ .mg-fotky{grid-template-columns:1fr 1fr;gap:10px;} }
-@media (max-width:520px){ .mg-fotky{grid-template-columns:1fr;} }
+@media (max-width:520px){ .mg-fotky,.mg-fotky--2{grid-template-columns:1fr;} }
 
 /* ============================================================
    KALKULAČKA PŘEPRAVY  (Preprava.dc.html)
@@ -529,6 +572,7 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
   .mg-phero__accent{display:none;}
   .mg-sec{padding:46px 20px;}
   .mg-sec__h2{font-size:36px;margin-bottom:24px;}
+  .mg-sec__h3{font-size:24px;}
   .mg-prose p{font-size:16.5px;}
   .mg-cta{padding:44px 20px;}
   .mg-cta__h{font-size:34px;}
@@ -577,6 +621,17 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .g-detail__fakta div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #E4E4E1;}
 .g-detail__fakta dt{font:600 13px 'Barlow',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#8a8d90;}
 .g-detail__fakta dd{margin:0;font:600 15.5px 'Barlow',sans-serif;color:#101113;text-align:right;}
+/* tělo realizace — bloky textu a fotek v pořadí z galerie.json */
+.g-detail__obsah{margin-top:52px;}
+.g-blok+.g-blok{margin-top:44px;}
+.g-blok--text{max-width:760px;}
+.g-blok__h{font:italic 800 30px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;
+  letter-spacing:.5px;color:#101113;margin:0 0 16px;}
+.g-blok__foto{aspect-ratio:16/9;width:100%;}
+.g-blok__popisek{font:400 14.5px/1.6 'Barlow',sans-serif;color:#8a8d90;margin:12px 0 0;
+  padding-left:14px;border-left:2px solid #D2232E;}
+.g-blok .mg-prose p:last-child{margin-bottom:0;}
+
 .g-detail__sousedi{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:52px;background:#E4E4E1;}
 .g-detail__nav{display:flex;flex-direction:column;gap:5px;background:#F7F7F5;padding:22px 24px;transition:background .3s ease;}
 .g-detail__nav:hover{background:#101113;}
@@ -592,6 +647,10 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 @media (max-width:860px){
   .g-item__h{font-size:15px;}
   .g-detail__hlavni{aspect-ratio:4/3;}
+  .g-blok__foto{aspect-ratio:4/3;}
+  .g-blok__h{font-size:25px;}
+  .g-detail__obsah{margin-top:38px;}
+  .g-blok+.g-blok{margin-top:32px;}
   .g-detail__fotky{grid-template-columns:1fr;}
   .g-detail__sousedi{grid-template-columns:1fr;}
   .g-detail__nav--next{text-align:left;}
