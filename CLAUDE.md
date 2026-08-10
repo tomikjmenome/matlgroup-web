@@ -2,11 +2,11 @@
 
 ## 0. Kde se právě pracuje — ČTI JAKO PRVNÍ
 
-Web běží na **Next.js 16 (App Router, TypeScript)** v `src/`. Statická verze
-v `web/` a generátory v `tools/` jsou **doběhlá stará verze** — zůstávají
-jen pro srovnání, dokud se nový web neproklikne, a pak se smažou.
+Web běží na **Next.js 16 (App Router, TypeScript)** v `src/`.
 
-**Novou práci dělej v `src/`, ne ve `web/`.**
+Původní statická verze (`web/`) a její generátory (`tools/`) byly po migraci
+smazány. Když potřebuješ nahlédnout, jak něco vypadalo dřív, je to v historii:
+`git show 5184478:web/index.html`
 
 ```
 npm run dev         # vývoj na portu 5500
@@ -38,21 +38,22 @@ Dvě věci, které se snadno rozbijí:
 
 ---
 
-## 0.1 Stará statická verze (`web/` + `tools/`)
-
-Platí, jen dokud se `web/` nesmaže. Nové stránky sem nepřidávej.
+## 0.1 Testy
 
 ```
-node tools/build.js          # vloží sdílené bloky do stránek — po KAŽDÉ úpravě tools/
-node tools/check-links.js    # žádný interní odkaz ani kotva nesmí mířit do prázdna
-node tools/test-kalkulacka.js
-node tools/test-trasa.js     # živé API, potřebuje síť
+npm test           # kalkulačka přepravy — čistá logika, bez sítě
+npm run test:trasa # živé API mapové služby, potřebuje síť
 ```
 
-> `node tools/build.js --check` na Windows hlásí falešné poplachy — soubory
-> v pracovní kopii mají CRLF, generátor zapisuje LF, takže bajtové porovnání
-> selže i u nezměněného obsahu. Používej `node tools/build.js` a pak prázdný
-> `git diff`.
+Testy kalkulačky přežily úklid po migraci schválně: skript
+`public/assets/js/kalkulacka.js` běží dál a je to jediné místo na webu, kde se
+počítají peníze. Když do něj saháš, pusť `npm test`.
+
+Odkazy se už nekontrolují skriptem (`check-links.js` patřil ke statické verzi).
+Next hlídá neexistující routy sám při buildu, ale odkazy skládané v JS za běhu
+nekontroluje nikdo — přesně tam se po migraci schoval odkaz z kalkulačky do
+poptávky, který mířil na starou adresu. Když měníš adresy, projdi i `.js`
+v `public/assets/js/`.
 
 ---
 
@@ -65,43 +66,39 @@ chybí, rozšiř sdílenou komponentu — ať se změna propíše všude.
 ### 1.1 Sekce „jak to probíhá" = VŽDY slideshow
 
 Každá podstránka služby má sekci s postupem. **Nikdy se nepíše jako odstavce
-ani jako vlastní markup.** Používá se sdílená šablona `tools/slides.js`.
+ani jako vlastní markup.** Používá se komponenta `src/components/Postup.tsx`.
 
-Postup:
+Na stránce se jen předá obsah:
 
-1. do `tools/pages.js` k dané stránce přidej klíč `postup`:
+```tsx
+const postup: PostupData = {
+  kotva: 'postup',
+  sekceClass: 'mg-sec--dark',   // podle střídání pozadí, viz 1.3
+  label: 'JAK TO PROBÍHÁ',
+  h2: 'Od telefonu po předání',
+  interval: 9000,               // volitelné, výchozí 9000 ms
+  kroky: [
+    { h: 'Ozvete se', zalozka: 'Poptávka', t: '…' },
+    { h: 'Naložíme',  zalozka: 'Nakládka', t: '…',
+      foto: '/assets/media/xy.jpg', alt: 'Nakládka vozidla' },
+  ],
+};
 
-   ```js
-   postup: {
-     kotva: 'postup',
-     sekceClass: 'mg-sec--dark',      // podle střídání pozadí, viz 1.3
-     label: 'JAK TO PROBÍHÁ',
-     h2: 'Od telefonu po předání',
-     interval: 9000,                   // volitelné
-     kroky: [
-       { h: 'Ozvete se', zalozka: 'Poptávka', t: '…' },
-       { h: 'Naložíme',  zalozka: 'Nakládka', t: '…',
-         foto: 'assets/media/xy.jpg', alt: 'Nakládka vozidla' },
-     ],
-   }
-   ```
-
-2. do stránky vlož jen značky — nic mezi ně nepiš, build to přepíše:
-
-   ```html
-   <!-- MG:POSTUP -->
-   <!-- /MG:POSTUP -->
-   ```
-
-3. spusť `node tools/build.js`
+<Postup data={postup} />
+```
 
 Chování (překlikávání, autoplay po doscrollování, pauza pod kurzorem, swipe,
-klávesnice, ARIA) obsluhuje `[data-slides]` v `assets/js/main.js` — je obecné
-a na obsahu nezávislé. Vzhled je `.mg-slides` v `site.css`. Kroky bez fotky
-dostanou obřího ducha čísla kroku, takže sekce vypadá hotově i bez
+klávesnice, ARIA) obsluhuje `[data-slides]` v `public/assets/js/main.js` — je
+obecné a na obsahu nezávislé. Vzhled je `.mg-slides` v `site.css`. Kroky bez
+fotky dostanou obřího ducha čísla kroku, takže sekce vypadá hotově i bez
 fotodokumentace od klienta.
 
-Živé příklady: `Antikoroze.dc.html` (5 kroků) a `Preprava.dc.html` (4 kroky).
+Živé příklady: `src/app/sluzby/antikoroze/page.tsx` (5 kroků)
+a `src/app/sluzby/preprava-vozidel/page.tsx` (4 kroky).
+
+Podobně existují i ostatní opakující se bloky podstránky — `Hero`, `Dlazdice`,
+`GalerieCta`, `Faq`, `CtaPoptavka`, `CenikNaDotaz` v `src/components/Sekce.tsx`
+a `DalsiSluzby` v `Postup.tsx`. Než něco napíšeš znovu, mrkni tam.
 
 ### 1.2 Animace — jeden slovník pro celý web
 
@@ -151,7 +148,7 @@ kalkulačka) patří **na konec, hned vedle CTA s poptávkou** — návštěvní
 z výsledku pokračuje rovnou k poptávce, nemusí nikam scrollovat zpátky.
 Postup („jak to probíhá") naopak skoro nahoru, hned za úvodní přehled.
 
-Referenční pořadí, včetně pozadí (vzor: `Preprava.dc.html`):
+Referenční pořadí, včetně pozadí (vzor: `src/app/sluzby/preprava-vozidel/page.tsx`):
 
 ```
 1  hero                     TMAVÉ
@@ -164,7 +161,8 @@ Referenční pořadí, včetně pozadí (vzor: `Preprava.dc.html`):
    patička                  TMAVÁ
 ```
 
-Položky v navigaci (`tools/pages.js`) drž **ve stejném pořadí jako sekce**.
+Položky v navigaci drž **ve stejném pořadí jako sekce** — skládá je `navSluzby()`
+v `src/components/Stranka.tsx`.
 
 Odkazy na poptávku míří na `poptavka.html?sluzba=<slug>#formular` —
 `#formular` je podstatný, bez něj návštěvník přistane na začátku stránky

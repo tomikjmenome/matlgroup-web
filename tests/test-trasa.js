@@ -10,7 +10,7 @@
    test to napíše a skončí kódem 2 (odlišeno od skutečné chyby = 1).
    ============================================================ */
 
-const K = require('../web/assets/js/kalkulacka.js');
+const K = require('../public/assets/js/kalkulacka.js');
 
 let ok = 0, fail = 0, nedostupne = 0;
 

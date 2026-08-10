@@ -4,7 +4,7 @@
    Bez závislostí — spusť:  node tools/test-kalkulacka.js
    ============================================================ */
 
-const K = require('../web/assets/js/kalkulacka.js');
+const K = require('../public/assets/js/kalkulacka.js');
 const T = K.TARIF;
 
 let ok = 0, fail = 0;

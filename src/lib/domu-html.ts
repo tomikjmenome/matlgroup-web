@@ -1,6 +1,11 @@
 /* ============================================================
-   Obsah homepage — vygenerováno z web/index.html.
-   NEEDITUJ RUČNĚ. Zdroj: scratchpad/domu.js
+   Obsah homepage.
+
+   POZOR: tenhle soubor VZNIKL vygenerováním z web/index.html, ale ta složka
+   už v repu není (smazána při úklidu po migraci). Generátor tedy znovu
+   spustit nejde a TOHLE JE TEĎ ZDROJ PRAVDY — upravovat se smí, jen je to
+   jeden dlouhý řetězec HTML, takže s opatrností. Předchozí podobu najdeš
+   v historii: git show 5184478:web/index.html
 
    Proč HTML a ne JSX: homepage pochází z design bundlu a je celá psaná
    inline styly (na rozdíl od podstránek, které stojí na site.css).
