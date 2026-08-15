@@ -144,49 +144,32 @@
   stroke-linejoin: round;
 }
 
-/* Zavírání víčka: celé oko se svisle stlačí kolem své osy. Origin musí být
-   střed oka ve viewBoxu (12 12), ne procenta — SVG by je počítalo z obálky
-   tvaru, takže by víčko sjelo mimo. */
+/* Víčko je obdélník v masce, který v otevřeném stavu leží nad viewBoxem
+   (y = -24), takže nic nezakrývá. Při zavření sjede dolů a nechá z oka jen
+   spodní oblouk. Posun je v uživatelských jednotkách SVG, ne v pixelech
+   obrazovky — proto 13,4 a ne nějaká hodnota podle velikosti ikony. */
 .mga-oko__vicko {
-  transform-origin: 12px 12px;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mga-oko__zornice {
-  transform-origin: 12px 12px;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-}
-
-/* Škrtnutí se nakreslí tahem — délka dráhy je přes pathLength="1" vždy 1,
-   takže se nemusí dopočítávat z geometrie. */
-.mga-oko__skrt {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Zavřený stav (heslo skryté) je výchozí — nahoře je popsané kreslení,
-   tady se jen říká, jak vypadá otevřené oko. */
-.mga-oko.je-videt .mga-oko__skrt {
-  /* schované za svým koncem, tj. „odkreslené" zpátky */
-  stroke-dashoffset: 1;
-}
-
-/* Přivřít, ne zavřít úplně. Při scaleY pod ~0,3 zbyde z oka vodorovná čárka
-   a z ikony je jen škrtnutí — oko musí zůstat poznat. */
 .mga-oko:not(.je-videt) .mga-oko__vicko {
-  transform: scaleY(0.55);
+  transform: translateY(13.4px);
+}
+
+/* Zornička mizí dřív, než ji víčko dojede přikrýt — jinak by se schovávala
+   po kouscích a bylo by vidět, jak ji hrana masky ukrajuje. */
+.mga-oko__zornice {
+  transition: opacity 0.18s ease;
 }
 
 .mga-oko:not(.je-videt) .mga-oko__zornice {
-  transform: scale(0.62);
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mga-oko,
   .mga-oko__vicko,
-  .mga-oko__zornice,
-  .mga-oko__skrt {
+  .mga-oko__zornice {
     transition: none;
   }
 }
