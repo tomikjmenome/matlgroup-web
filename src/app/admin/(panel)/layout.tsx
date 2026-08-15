@@ -6,7 +6,7 @@ import { odhlas } from '../akce';
    a zároveň nic neslibuje odkaz, který nikam nevede. */
 const SEKCE = [
   { href: '/admin', text: 'Přehled', hotovo: true },
-  { href: '/admin/galerie', text: 'Galerie', hotovo: false },
+  { href: '/admin/galerie', text: 'Galerie', hotovo: true },
   { href: '/admin/poptavky', text: 'Poptávky', hotovo: false },
   { href: '/admin/ceniky', text: 'Ceníky a FAQ', hotovo: false },
 ] as const;

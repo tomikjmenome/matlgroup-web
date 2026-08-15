@@ -336,6 +336,222 @@
   margin-bottom: 6px;
 }
 
+/* ---------- hlavička stránky s tlačítkem vpravo ---------- */
+
+.mga__hlava {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.mga__hlava .mga__lead {
+  margin-bottom: 0;
+}
+
+/* ---------- tabulka ---------- */
+
+.mga-tab {
+  background: #fff;
+  border: 1px solid #e6e6e2;
+  border-radius: 4px;
+  /* Tabulka se na úzkém okně posouvá uvnitř sebe, ne celou stránkou —
+     jinak by na telefonu ujížděl i boční pruh. */
+  overflow-x: auto;
+}
+
+.mga-tab table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.mga-tab th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a8d90;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e6e6e2;
+  white-space: nowrap;
+}
+
+.mga-tab td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0ec;
+  vertical-align: middle;
+}
+
+.mga-tab tr:last-child td {
+  border-bottom: 0;
+}
+
+.mga-tab__foto {
+  width: 72px;
+}
+
+.mga-tab__foto img {
+  width: 56px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.mga-tab__bezfoto {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 42px;
+  background: #f0f0ec;
+  border-radius: 2px;
+  color: #b0b3b6;
+}
+
+.mga-tab__odkaz {
+  display: block;
+  color: #101113;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mga-tab__odkaz:hover {
+  color: #D2232E;
+}
+
+.mga-tab__slug {
+  display: block;
+  font-size: 12px;
+  color: #8a8d90;
+}
+
+.mga-znak {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 2px;
+  background: #f0f0ec;
+  color: #5a5c60;
+  white-space: nowrap;
+}
+
+.mga-znak--ok {
+  background: #eaf5ec;
+  color: #2f6b3c;
+}
+
+.mga-znak--skryto {
+  background: #fdecee;
+  color: #8d1620;
+}
+
+/* ---------- formulář realizace ---------- */
+
+.mga-form {
+  background: #fff;
+  border: 1px solid #e6e6e2;
+  border-radius: 4px;
+  padding: 24px;
+  max-width: 860px;
+}
+
+.mga-napoveda {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #8a8d90;
+}
+
+.mga-form__akce {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+/* stávající náhled nad formulářem */
+.mga-nahled {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid #e6e6e2;
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 20px;
+  max-width: 860px;
+}
+
+.mga-nahled img {
+  width: 140px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.mga-nahled__popis {
+  display: block;
+  font-size: 14px;
+  color: #5a5c60;
+  margin-bottom: 8px;
+}
+
+/* ---------- mazání ---------- */
+
+.mga-nebezpeci {
+  margin-top: 28px;
+  max-width: 860px;
+}
+
+.mga-smazat {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  color: #8d1620;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.mga-smazat:hover {
+  color: #D2232E;
+}
+
+.mga-smazat__potvrz {
+  background: #fdecee;
+  border-left: 3px solid #D2232E;
+  border-radius: 3px;
+  padding: 16px 18px;
+}
+
+.mga-smazat__potvrz p {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  color: #8d1620;
+}
+
+.mga-smazat__tlacitka {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mga-tab__odkaz,
+  .mga-smazat {
+    transition: none;
+  }
+}
+
 /* ---------- hlášky ---------- */
 
 .mga-chyba {
