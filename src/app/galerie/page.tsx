@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Stranka from '@/components/Stranka';
 import { FIRMA } from '@/lib/sluzby';
 import {
-  REALIZACE,
+  nactiRealizace,
   SLUZBY_NAZVY,
   nabidkyFiltru,
   rokPridani,
@@ -17,6 +17,15 @@ import {
    vidí i bez JS. Filtrování, hledání, řazení a „načíst další" obsluhuje
    [data-gallery-grid] v main.js nad hotovým HTML; markup a data-atributy
    proto musí zůstat přesně takhle. */
+
+/* Galerie se NESMÍ předgenerovat při buildu.
+   Dva důvody, oba praktické:
+   1. Obsah spravuje klient v adminu — předgenerovaná stránka by ho ukazovala
+      až po dalším buildu, takže by úprava „nefungovala".
+   2. Build v Dockeru běží bez databáze. Předgenerování by se do ní pokusilo
+      sáhnout a image by se nepostavil.
+   Až bude admin hotový, jde tohle vyměnit za cache + revalidatePath po uložení. */
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Galerie realizací — antikoroze, detailing, přeprava',
@@ -43,8 +52,9 @@ const NAV_M = [
   { text: '← Zpět na úvod', href: '/', nahoru: true },
 ];
 
-export default function Galerie() {
-  const { sluzby, znacky, roky } = nabidkyFiltru();
+export default async function Galerie() {
+  const realizace = await nactiRealizace();
+  const { sluzby, znacky, roky } = await nabidkyFiltru();
 
   return (
     <Stranka odkazy={NAV} odkazyMobil={NAV_M}>
@@ -181,7 +191,7 @@ export default function Galerie() {
             </div>
 
             <div className="g-grid" data-gallery-grid="">
-              {REALIZACE.map((r) => {
+              {realizace.map((r) => {
                 const n = fotky(r).length;
                 const meta = [r.znacka, r.rok].filter(Boolean).join(' · ');
                 return (

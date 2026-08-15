@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SLUZBY, sluzbaUrl } from '@/lib/sluzby';
-import { REALIZACE } from '@/lib/galerie';
+import { nactiRealizace } from '@/lib/galerie';
 
 /* Sitemapa se generuje z registru služeb a z dat galerie, ne ručně.
    Statická verze měla sitemap.xml psanou rukou a už při čtyřech nových
@@ -10,7 +10,11 @@ import { REALIZACE } from '@/lib/galerie';
    dočasné adrese, je v sitemapě jen orientační. */
 const ZAKLAD = 'https://matlgroup.cz';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+/* Sitemapa sahá do databáze kvůli galerii, takže se nesmí předgenerovat —
+   build v Dockeru běží bez databáze a spadl by na ní. */
+export const dynamic = 'force-dynamic';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const dnes = new Date();
 
   const hlavni: MetadataRoute.Sitemap = [
@@ -28,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  const realizace: MetadataRoute.Sitemap = REALIZACE.map((r) => ({
+  const realizace: MetadataRoute.Sitemap = (await nactiRealizace()).map((r) => ({
     url: `${ZAKLAD}/galerie/${r.slug}`,
     lastModified: r.datum ? new Date(r.datum) : dnes,
     changeFrequency: 'yearly',

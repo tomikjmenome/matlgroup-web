@@ -4,11 +4,10 @@ import Stranka from '@/components/Stranka';
 import SousediRealizace from '@/components/SousediRealizace';
 import { sluzbaUrl, najdiSluzbu } from '@/lib/sluzby';
 import {
-  REALIZACE,
   SLUZBY_NAZVY,
   najdiRealizaci,
   sousedi,
-  REJSTRIK,
+  rejstrik,
   cestaFotky,
   type Blok,
   type Realizace,
@@ -21,9 +20,10 @@ import {
    už v site.css jsou (mg-prose, mg-ba, img-slot) — nový blok nesmí zavádět
    vlastní vzhled (CLAUDE.md §1). */
 
-export function generateStaticParams() {
-  return REALIZACE.map((r) => ({ slug: r.slug }));
-}
+/* Stejně jako výpis galerie se detail nepředgenerovává — viz komentář
+   v src/app/galerie/page.tsx. `generateStaticParams` tu proto není:
+   při force-dynamic by se stejně nepoužilo a jen by mátlo. */
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
@@ -31,7 +31,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const r = najdiRealizaci(slug);
+  const r = await najdiRealizaci(slug);
   if (!r) return {};
 
   const sluzbaNazev = SLUZBY_NAZVY[r.sluzba] ?? r.sluzba;
@@ -172,7 +172,7 @@ function Fakta({ r }: { r: Realizace }) {
 
 export default async function DetailRealizace({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const r = najdiRealizaci(slug);
+  const r = await najdiRealizaci(slug);
   if (!r) notFound();
 
   const sluzbaNazev = SLUZBY_NAZVY[r.sluzba] ?? r.sluzba;
@@ -181,7 +181,8 @@ export default async function DetailRealizace({ params }: { params: Promise<{ sl
   const popis =
     r.popis ??
     `${sluzbaNazev} — realizace v dílně Matl Automotive Group v Rajhradicích u Brna.`;
-  const { predchozi, dalsi } = sousedi(r.slug);
+  const { predchozi, dalsi } = await sousedi(r.slug);
+  const polozkyRejstriku = await rejstrik();
 
   const nav = [
     { text: '← Zpět do galerie', href: '/galerie', nahoru: true },
@@ -271,7 +272,7 @@ export default async function DetailRealizace({ params }: { params: Promise<{ sl
           {/* sousedé respektují filtr, se kterým návštěvník do detailu přišel */}
           <SousediRealizace
             slug={r.slug}
-            rejstrik={REJSTRIK}
+            rejstrik={polozkyRejstriku}
             vychoziPredchozi={
               predchozi ? { slug: predchozi.slug, titulek: predchozi.titulek } : null
             }

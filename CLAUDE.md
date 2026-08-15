@@ -21,20 +21,47 @@ Struktura:
 | `src/app/` | stránky (routy odpovídají mapě přesměrování §22.2) |
 | `src/components/` | sdílené bloky — navigace, patička, postup, sekce podstránky |
 | `src/lib/sluzby.ts` | registr služeb — JEDINÝ zdroj pravdy o tom, co web nabízí |
-| `src/lib/galerie.ts` | datová vrstva galerie; při přechodu na databázi se mění jen ona |
-| `src/data/galerie.json` | obsah galerie (blokový model) |
+| `src/lib/galerie.ts` | datová vrstva galerie — **čte z databáze**, funkce jsou asynchronní |
+| `src/data/galerie.json` | už NENÍ zdroj pravdy, slouží jen jako podklad pro `npm run db:seed` |
+| `src/db/` | schéma, migrace a seed (Postgres + Drizzle) |
+| `src/app/admin/` | admin panel — přihlášení a rozcestník |
 | `public/assets/` | CSS, JS a média — servírují se beze změny |
 
 Dvě věci, které se snadno rozbijí:
 
 - **Styly zůstávají v `public/assets/css` a linkují se v `layout.tsx`.**
-  Nepřepisovat do Tailwindu — design systém je hotový a odladěný. Tailwind
-  přijde až na admin panel.
+  Nepřepisovat do Tailwindu — design systém je hotový a odladěný. **Tailwind
+  se nepřidává ani na admin panel**, i když s ním `AI-PLAN.md` počítal: admin
+  bere `.mg-form` a `.mg-btn` ze `site.css` a `src/app/admin/admin.css` řeší
+  jen rozvržení. Druhý styling by vzhled rozdvojil.
 - **Původní `main.js` sahá přímo do DOMu** (reveal animace, slideshow, filtry
   galerie). Musí se načítat přes `next/script` se `strategy="afterInteractive"`,
   jinak rozbije hydrataci. A **nikdy neodstraňuj z DOMu uzel, který vyrenderoval
   React** — přes stav ano, přes `el.remove()` ne; React pak spadne na
   `NotFoundError` při prvním překreslení.
+
+---
+
+## 0.05 Databáze
+
+Postgres 17 běží **nativně** (služba `postgresql-x64-17`), ne v Dockeru —
+Docker Desktop se na tomhle stroji nerozběhl. `docker-compose.yml` v repu
+zůstává pro pozdější nasazení na VPS.
+
+```
+npm run db:migrate   # spustí migrace z src/db/migrations
+npm run db:seed      # naplní služby, značky, galerii a admin účet
+npm run db:studio    # prohlížeč dat
+```
+
+`psql.exe` je v `C:\Program Files\PostgreSQL\17\bin\`, v PATH není.
+Připojení a přihlášení do adminu drží `.env` (v `.gitignore`).
+
+**Stránky, které sahají do databáze, nesmí být předgenerované.** `/galerie`,
+`/galerie/[slug]` a `sitemap.xml` mají proto `export const dynamic =
+'force-dynamic'`. Bez toho by se obsah zmrazil při buildu (úprava v adminu by
+se na webu neprojevila) a build v Dockeru by spadl, protože při něm databáze
+neběží. Ověřuj to buildem — v přehledu routů musí být `ƒ`, ne `○` nebo `●`.
 
 ---
 
