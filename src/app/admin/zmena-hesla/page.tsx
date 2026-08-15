@@ -15,6 +15,8 @@ export default async function ZmenaHesla() {
 
   return (
     <main className="mga-login">
+      <span className="mga-login__akcent" aria-hidden="true" />
+
       <div className="mga-login__karta">
         <h1 className="mga-login__h">{prvni ? 'Nastavte si vlastní heslo' : 'Změna hesla'}</h1>
         <p className="mga-login__lead">

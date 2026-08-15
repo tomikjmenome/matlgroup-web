@@ -11,6 +11,8 @@
 /* ---------- přihlašovací obrazovka ---------- */
 
 .mga-login {
+  position: relative;
+  overflow: hidden;
   min-height: 100dvh;
   display: grid;
   place-items: center;
@@ -18,7 +20,50 @@
   background: #101113;
 }
 
+/* Nasvícení. Světlo dopadá zleva shora, protilehlý roh se propadá do stínu —
+   plochá černá vypadala jako vypnutý monitor. Dva radiální přechody stačí,
+   obrázek by se sem tahal zbytečně. */
+.mga-login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(130% 100% at 8% -10%, rgba(255, 255, 255, 0.11), transparent 58%),
+    radial-gradient(110% 90% at 100% 110%, rgba(0, 0, 0, 0.6), transparent 62%);
+  pointer-events: none;
+}
+
+/* Textura webu — stejné šikmé proužky jako .mg-cta__tex a .mg-kalk__tex
+   v site.css. Musí zůstat nad nasvícením, jinak ji přechody přeperou. */
+.mga-login::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.025) 0 2px,
+    transparent 2px 26px
+  );
+  pointer-events: none;
+}
+
+/* Červený klín ze tmavých sekcí webu. Samostatný prvek, ne pseudoprvek —
+   ty jsou obsazené a na webu je to taky vlastní uzel (.mg-cta__accent). */
+.mga-login__akcent {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  background: linear-gradient(#D2232E, #8f141c);
+  transform: skewX(-18deg) translateX(150px);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
 .mga-login__karta {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 420px;
   background: #fff;
@@ -46,6 +91,104 @@
   text-align: center;
   font-size: 15px;
   color: #5a5c60;
+}
+
+/* ---------- pole s heslem a přepínačem viditelnosti ---------- */
+
+.mga-heslo {
+  position: relative;
+  display: flex;
+}
+
+.mga-heslo input {
+  flex: 1;
+  min-width: 0;
+  /* místo pro oko — bez toho by dlouhé heslo zmizelo pod tlačítkem */
+  padding-right: 48px;
+}
+
+.mga-oko {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  /* dotykový cíl 44 px podle CLAUDE.md §4, i když ikona je menší */
+  width: 46px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: #8a8d90;
+  transition: color 0.3s ease;
+}
+
+.mga-oko:hover,
+.mga-oko:focus-visible {
+  color: #101113;
+}
+
+.mga-oko:focus-visible {
+  outline: 2px solid #D2232E;
+  outline-offset: -4px;
+}
+
+.mga-oko svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Zavírání víčka: celé oko se svisle stlačí kolem své osy. Origin musí být
+   střed oka ve viewBoxu (12 12), ne procenta — SVG by je počítalo z obálky
+   tvaru, takže by víčko sjelo mimo. */
+.mga-oko__vicko {
+  transform-origin: 12px 12px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mga-oko__zornice {
+  transform-origin: 12px 12px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+/* Škrtnutí se nakreslí tahem — délka dráhy je přes pathLength="1" vždy 1,
+   takže se nemusí dopočítávat z geometrie. */
+.mga-oko__skrt {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Zavřený stav (heslo skryté) je výchozí — nahoře je popsané kreslení,
+   tady se jen říká, jak vypadá otevřené oko. */
+.mga-oko.je-videt .mga-oko__skrt {
+  /* schované za svým koncem, tj. „odkreslené" zpátky */
+  stroke-dashoffset: 1;
+}
+
+/* Přivřít, ne zavřít úplně. Při scaleY pod ~0,3 zbyde z oka vodorovná čárka
+   a z ikony je jen škrtnutí — oko musí zůstat poznat. */
+.mga-oko:not(.je-videt) .mga-oko__vicko {
+  transform: scaleY(0.55);
+}
+
+.mga-oko:not(.je-videt) .mga-oko__zornice {
+  transform: scale(0.62);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mga-oko,
+  .mga-oko__vicko,
+  .mga-oko__zornice,
+  .mga-oko__skrt {
+    transition: none;
+  }
 }
 
 /* ---------- rozvržení adminu ---------- */

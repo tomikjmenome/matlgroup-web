@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react';
 
+import PoleHeslo from '../PoleHeslo';
 import { zmenHeslo, type StavFormulare } from '../akce';
 
 const VYCHOZI: StavFormulare = {};
@@ -17,41 +18,27 @@ export default function ZmenaHeslaFormular() {
         </p>
       )}
 
-      <div className="mg-field mg-form__row--full">
-        <label htmlFor="h-stare">Stávající heslo</label>
-        <input
-          id="h-stare"
-          name="stare"
-          type="password"
-          autoComplete="current-password"
-          required
-          autoFocus
-        />
-      </div>
-
-      <div className="mg-field mg-form__row--full">
-        <label htmlFor="h-nove">Nové heslo</label>
-        <input
-          id="h-nove"
-          name="nove"
-          type="password"
-          autoComplete="new-password"
-          minLength={12}
-          required
-        />
-      </div>
-
-      <div className="mg-field mg-form__row--full">
-        <label htmlFor="h-znovu">Nové heslo ještě jednou</label>
-        <input
-          id="h-znovu"
-          name="znovu"
-          type="password"
-          autoComplete="new-password"
-          minLength={12}
-          required
-        />
-      </div>
+      <PoleHeslo
+        id="h-stare"
+        name="stare"
+        popisek="Stávající heslo"
+        autoComplete="current-password"
+        autoFocus
+      />
+      <PoleHeslo
+        id="h-nove"
+        name="nove"
+        popisek="Nové heslo"
+        autoComplete="new-password"
+        minLength={12}
+      />
+      <PoleHeslo
+        id="h-znovu"
+        name="znovu"
+        popisek="Nové heslo ještě jednou"
+        autoComplete="new-password"
+        minLength={12}
+      />
 
       <button
         className="mg-btn mg-btn--red mg-btn--block mg-form__row--full"

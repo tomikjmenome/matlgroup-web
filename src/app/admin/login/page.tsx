@@ -19,6 +19,8 @@ export default async function Prihlaseni({
 
   return (
     <main className="mga-login">
+      <span className="mga-login__akcent" aria-hidden="true" />
+
       <div className="mga-login__karta">
         {/* eslint-disable-next-line @next/next/no-img-element --
             piktogram je SVG z /public, next/image by ho jen zbytečně

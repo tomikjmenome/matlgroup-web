@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from 'react';
 
+import PoleHeslo from '../PoleHeslo';
 import { prihlas, type StavFormulare } from '../akce';
 
 const VYCHOZI: StavFormulare = {};
@@ -40,16 +41,7 @@ export default function PrihlasovaciFormular({ dal }: { dal?: string }) {
         />
       </div>
 
-      <div className="mg-field mg-form__row--full">
-        <label htmlFor="a-heslo">Heslo</label>
-        <input
-          id="a-heslo"
-          name="heslo"
-          type="password"
-          autoComplete="current-password"
-          required
-        />
-      </div>
+      <PoleHeslo id="a-heslo" name="heslo" popisek="Heslo" autoComplete="current-password" />
 
       {/* Tlačítko musí být přímý potomek .mg-form (grid) — zabalené do <div>
           by se roztáhl jen ten obal a mg-btn--block by neměl co vyplnit. */}
