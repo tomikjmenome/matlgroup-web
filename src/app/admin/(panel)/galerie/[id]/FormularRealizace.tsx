@@ -51,8 +51,10 @@ export default function FormularRealizace({ hodnoty, sluzby, znacky }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reagujeme na novou chybu, ne na jméno souboru
   }, [stav]);
 
+  /* Formulář schválně nemá encType: u server akce ho React nastaví sám
+     a ruční hodnotu jen přepíše s varováním v konzoli. */
   return (
-    <form className="mg-form mga-form" action={akce} encType="multipart/form-data">
+    <form className="mg-form mga-form" action={akce}>
       {stav.chyba && (
         <p className="mga-chyba mg-form__row--full" role="alert" aria-live="polite">
           {stav.chyba}

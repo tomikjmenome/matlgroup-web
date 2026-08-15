@@ -502,6 +502,154 @@
   margin-bottom: 8px;
 }
 
+/* ---------- editor bloků obsahu ---------- */
+
+.mga-obsah {
+  margin-top: 36px;
+  max-width: 860px;
+}
+
+.mga__h2 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.mga-obsah__prazdno {
+  background: #fff;
+  border: 1px dashed #d8d8d4;
+  border-radius: 4px;
+  padding: 20px;
+  margin: 0 0 16px;
+  font-size: 14.5px;
+  color: #5a5c60;
+  max-width: 860px;
+}
+
+.mga-obsah__seznam {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mga-blok {
+  background: #fff;
+  border: 1px solid #e6e6e2;
+  border-radius: 4px;
+  padding: 18px;
+}
+
+.mga-blok__hlava {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.mga-blok__ovladani {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mga-sipka {
+  /* 32 px byla trefa jen myší a i tak se míjela. Na dotyku platí ≥ 44 px
+     (CLAUDE.md §4), na notebooku stačí o něco méně. */
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: #f0f0ec;
+  border: 0;
+  border-radius: 3px;
+  font-size: 15px;
+  color: #101113;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.mga-sipka:hover:not(:disabled) {
+  background: #101113;
+  color: #fff;
+}
+
+.mga-sipka:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Formuláře uvnitř bloku nedědí mřížku .mg-form — každý má vlastní
+   jednosloupcové rozvržení, aby se pole nerozpadla na půlky. */
+.mga-blok__form,
+.mga-blok__fotka {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.mga-blok__form .mg-field,
+.mga-blok__fotka .mg-field {
+  width: 100%;
+}
+
+.mga-blok__fotka {
+  border-top: 1px solid #f0f0ec;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+
+.mga-blok__fotky {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.mga-blok__fotky img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.mga-blok__fotka-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.mga-blok__alt {
+  font-size: 13px;
+  color: #5a5c60;
+  line-height: 1.45;
+}
+
+.mga-obsah__pridat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.mga-obsah__pridat > span {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a8d90;
+  margin-right: 4px;
+}
+
 /* ---------- mazání ---------- */
 
 .mga-nebezpeci {
@@ -606,6 +754,11 @@
 
   .mga__obsah {
     padding: 24px 16px;
+  }
+
+  .mga-sipka {
+    width: 44px;
+    height: 44px;
   }
 }
 

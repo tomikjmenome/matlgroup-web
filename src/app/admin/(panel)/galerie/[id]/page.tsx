@@ -2,13 +2,51 @@ import { asc, eq } from 'drizzle-orm';
 import { notFound } from 'next/navigation';
 
 import { db } from '@/db';
-import { media, realizace, sluzby, znacky } from '@/db/schema';
+import { blokMedia, bloky, media, realizace, sluzby, znacky } from '@/db/schema';
 import { vyzadujPrihlaseni } from '@/lib/dal';
 import { cestaFotky } from '@/lib/galerie';
 import { SLUZBY } from '@/lib/sluzby';
+import EditorBloku, { type BlokProEditor } from './EditorBloku';
 import FormularRealizace, { type HodnotyRealizace } from './FormularRealizace';
 import SmazatRealizaci from './SmazatRealizaci';
 import { odeberNahled } from '../akce';
+
+/** Bloky obsahu i s fotkami. Join rozmnoží blok na řádek za každou fotku,
+ *  tak se skládají zpátky — stejně jako ve veřejné vrstvě galerie. */
+async function nactiBloky(realizaceId: number): Promise<BlokProEditor[]> {
+  const radky = await db
+    .select({
+      id: bloky.id,
+      typ: bloky.typ,
+      h: bloky.h,
+      t: bloky.t,
+      popisek: bloky.popisek,
+      mediaId: media.id,
+      cesta: media.cesta,
+      alt: media.altText,
+      role: blokMedia.role,
+    })
+    .from(bloky)
+    .leftJoin(blokMedia, eq(blokMedia.blokId, bloky.id))
+    .leftJoin(media, eq(media.id, blokMedia.mediaId))
+    .where(eq(bloky.realizaceId, realizaceId))
+    .orderBy(asc(bloky.poradi), asc(blokMedia.poradi));
+
+  const podleId = new Map<number, BlokProEditor>();
+
+  for (const r of radky) {
+    let blok = podleId.get(r.id);
+    if (!blok) {
+      blok = { id: r.id, typ: r.typ, h: r.h, t: r.t, popisek: r.popisek, fotky: [] };
+      podleId.set(r.id, blok);
+    }
+    if (r.mediaId && r.cesta) {
+      blok.fotky.push({ mediaId: r.mediaId, cesta: r.cesta, alt: r.alt ?? '', role: r.role });
+    }
+  }
+
+  return [...podleId.values()];
+}
 
 export const metadata = { title: 'Realizace' };
 
@@ -52,6 +90,11 @@ export default async function UpravaRealizace({ params }: { params: Promise<{ id
           sluzby={nabidkaSluzeb}
           znacky={nabidkaZnacek}
         />
+        {/* Bloky potřebují id realizace, takže je nemá smysl nabízet dřív,
+            než záznam vznikne. */}
+        <p className="mga-obsah__prazdno">
+          Text a fotky do těla realizace se dají přidat hned po uložení.
+        </p>
       </>
     );
   }
@@ -132,6 +175,8 @@ export default async function UpravaRealizace({ params }: { params: Promise<{ id
       )}
 
       <FormularRealizace hodnoty={hodnoty} sluzby={nabidkaSluzeb} znacky={nabidkaZnacek} />
+
+      <EditorBloku realizaceId={r.id} bloky={await nactiBloky(r.id)} />
 
       <div className="mga-nebezpeci">
         <SmazatRealizaci id={r.id} titulek={r.titulek} />
