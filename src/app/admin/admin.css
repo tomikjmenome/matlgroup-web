@@ -1,0 +1,275 @@
+/* Admin panel — vlastní rozvržení, ale slovník webu.
+
+   Barvy a tvarosloví se drží site.css (červená #D2232E, tmavá #101113,
+   světlá plocha #F7F7F5), formulářové prvky se berou rovnou odtamtud
+   (.mg-form, .mg-field, .mg-btn) — admin nemá být další design.
+
+   Tailwind tu schválně není. AI-PLAN.md ho pro admin plánoval, jenže
+   veřejný web od něj nakonec upustil a design systém je celý v site.css;
+   přidávat kvůli pár obrazovkám druhý styling by rozdvojilo vzhled. */
+
+/* ---------- přihlašovací obrazovka ---------- */
+
+.mga-login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  background: #101113;
+}
+
+.mga-login__karta {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 4px;
+  padding: 40px 32px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.mga-login__znacka {
+  display: block;
+  margin: 0 auto 24px;
+  width: 56px;
+  height: auto;
+}
+
+.mga-login__h {
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 0 0 6px;
+  text-align: center;
+}
+
+.mga-login__lead {
+  margin: 0 0 28px;
+  text-align: center;
+  font-size: 15px;
+  color: #5a5c60;
+}
+
+/* ---------- rozvržení adminu ---------- */
+
+.mga {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  background: #F7F7F5;
+}
+
+.mga__bok {
+  background: #101113;
+  color: #fff;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.mga__znacka {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.mga__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mga__odkaz {
+  display: block;
+  padding: 11px 12px;
+  border-radius: 3px;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 15px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.mga__odkaz:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.mga__odkaz[aria-current='page'] {
+  background: #D2232E;
+  color: #fff;
+}
+
+/* Sekce, které se teprve stavějí. Vypsané jsou schválně — na demu je vidět,
+   co panel umět bude, a nevypadá to jako by odkaz byl rozbitý. */
+.mga__odkaz--chysta {
+  color: rgba(255, 255, 255, 0.38);
+  cursor: default;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.mga__odkaz--chysta span {
+  /* bez nowrap se „PŘIPRAVUJE SE" zalomí a odrážka u delšího názvu
+     (Ceníky a FAQ) se rozsype do dvou řádků */
+  white-space: nowrap;
+  flex: none;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  padding: 2px 6px;
+}
+
+.mga__pata {
+  margin-top: auto;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mga__pata strong {
+  display: block;
+  color: #fff;
+  font-size: 14px;
+}
+
+.mga__odhlasit {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.mga__odhlasit:hover {
+  color: #D2232E;
+}
+
+.mga__obsah {
+  padding: 40px;
+  min-width: 0;
+}
+
+.mga__h1 {
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 0 0 8px;
+}
+
+.mga__lead {
+  margin: 0 0 32px;
+  color: #5a5c60;
+  max-width: 60ch;
+}
+
+/* ---------- karty na rozcestníku ---------- */
+
+.mga__karty {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.mga__karta {
+  background: #fff;
+  border: 1px solid #e6e6e2;
+  border-radius: 4px;
+  padding: 22px;
+}
+
+.mga__karta h2 {
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+
+.mga__karta p {
+  margin: 0;
+  font-size: 14px;
+  color: #5a5c60;
+}
+
+.mga__cislo {
+  display: block;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+/* ---------- hlášky ---------- */
+
+.mga-chyba {
+  background: #fdecee;
+  border-left: 3px solid #D2232E;
+  color: #8d1620;
+  padding: 12px 14px;
+  border-radius: 3px;
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+
+.mga-info {
+  background: #fff;
+  border-left: 3px solid #101113;
+  padding: 12px 14px;
+  border-radius: 3px;
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+
+/* ---------- mobil ----------
+   Panel se obsluhuje hlavně z notebooku, ale na telefonu nesmí být rozsypaný:
+   boční pruh se překlopí nad obsah a odkazy jedou vedle sebe. */
+
+@media (max-width: 800px) {
+  .mga {
+    grid-template-columns: 1fr;
+  }
+
+  .mga__bok {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .mga__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .mga__pata {
+    margin-top: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .mga__obsah {
+    padding: 24px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mga__odkaz,
+  .mga__odhlasit {
+    transition: none;
+  }
+}
