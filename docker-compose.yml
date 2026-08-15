@@ -1,0 +1,58 @@
+# MatlGroup — Docker compose
+#
+# Dva způsoby, jak to pustit:
+#
+#   VÝVOJ (doporučeno na notebooku)
+#     docker compose up -d db     # jen databáze v kontejneru
+#     npm run dev                 # web na hostu, port 5500, hot reload
+#
+#   JAKO NA PRODUKCI (pro ukázku klientovi)
+#     docker compose up --build   # web i databáze v kontejnerech
+#
+# Ve druhém případě si služba `web` přepíše DATABASE_URL na hostname `db`,
+# protože `localhost` z .env by uvnitř kontejneru mířil na kontejner sám.
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-matlgroup}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Chybí POSTGRES_PASSWORD v .env}
+      POSTGRES_DB: ${POSTGRES_DB:-matlgroup}
+      # Bez tohohle by se české řazení (ř, š, č) chovalo podle C locale
+      # a značky aut by se v adminu řadily špatně.
+      POSTGRES_INITDB_ARGS: '--locale=cs_CZ.UTF-8 --encoding=UTF8'
+    ports:
+      # Vystaveno na host, aby šel `npm run dev` a drizzle-kit z notebooku.
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # `web` nesmí startovat dřív, než databáze opravdu přijímá dotazy —
+      # jinak první migrace spadne na "connection refused".
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-matlgroup} -d ${POSTGRES_DB:-matlgroup}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-matlgroup}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-matlgroup}
+      SESSION_SECRET: ${SESSION_SECRET:?Chybí SESSION_SECRET v .env}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:5500}
+      NODE_ENV: production
+    ports:
+      - '5500:5500'
+    volumes:
+      # Nahrané fotky musí přežít rebuild image — proto volume, ne kopie.
+      - uploads:/app/public/uploads
+
+volumes:
+  pgdata:
+  uploads:

@@ -1,0 +1,34 @@
+# POZOR: node_modules tu MUSÍ zůstat.
+# Dockerfile kopíruje linuxové node_modules ze stage `deps` a teprve pak
+# dělá `COPY . .`. Bez tohoto řádku by je přepsaly moduly postavené na
+# Windows a nativní sharp / @node-rs/argon2 by v kontejneru nenaběhly.
+node_modules
+.next
+dist
+
+.git
+.gitignore
+.env
+.env.local
+.env*.local
+
+# tajné ani nahraná média do image nepatří — volume je připojí za běhu
+public/uploads
+
+# dokumentace a vývojové nástroje
+*.md
+!README.md
+tests
+design
+assets
+
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.bak
+*.tsbuildinfo
