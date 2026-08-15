@@ -22,7 +22,10 @@ import { media } from '@/db/schema';
    nemají co dělat.
    ============================================================ */
 
-/** 12 MB — fotka z mobilu se vejde, ale někdo omylem nenahraje video. */
+/* 12 MB — fotka z mobilu se vejde, ale někdo omylem nenahraje video.
+   Hodnota se sdílí s kontrolou v prohlížeči; strop `serverActions.bodySizeLimit`
+   v next.config.ts musí být VYŠŠÍ, jinak by velký soubor shodil rámec dřív,
+   než se sem dostane a vrátí českou hlášku. */
 const MAX_BAJTU = 12 * 1024 * 1024;
 
 /** Nad tuhle šířku se fotka zmenší. Na web se víc stejně nikdy nevykreslí. */

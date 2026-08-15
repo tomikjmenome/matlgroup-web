@@ -1,6 +1,8 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useRef, useState } from 'react';
+
+import { zkontrolujVelikost } from '../limit-fotky';
 
 import {
   odeberFotku,
@@ -111,6 +113,21 @@ function TextyBloku({ blok }: { blok: BlokProEditor }) {
 function PridatFotku({ blok }: { blok: BlokProEditor }) {
   const [stav, akce, ceka] = useActionState(pridejFotku, VYCHOZI);
   const [nazevSouboru, setNazevSouboru] = useState('');
+  const [chybaSouboru, setChybaSouboru] = useState<string | null>(null);
+  const souborRef = useRef<HTMLInputElement>(null);
+
+  /* Stejná kontrola jako u hlavní fotky — viz ../limit-fotky.ts. */
+  function vyberSouboru(soubor: File | undefined) {
+    const chyba = zkontrolujVelikost(soubor);
+    setChybaSouboru(chyba);
+
+    if (chyba) {
+      if (souborRef.current) souborRef.current.value = '';
+      setNazevSouboru('');
+      return;
+    }
+    setNazevSouboru(soubor?.name ?? '');
+  }
 
   const jeBa = blok.typ === 'ba';
   const jeJedna = blok.typ === 'foto';
@@ -122,9 +139,9 @@ function PridatFotku({ blok }: { blok: BlokProEditor }) {
     <form className="mga-blok__fotka" action={akce}>
       <input type="hidden" name="blokId" value={blok.id} />
 
-      {stav.chyba && (
+      {(stav.chyba || chybaSouboru) && (
         <p className="mga-chyba" role="alert" aria-live="polite">
-          {stav.chyba}
+          {chybaSouboru ?? stav.chyba}
         </p>
       )}
 
@@ -136,9 +153,10 @@ function PridatFotku({ blok }: { blok: BlokProEditor }) {
           id={`f-${blok.id}`}
           name="fotka"
           type="file"
+          ref={souborRef}
           accept="image/jpeg,image/png,image/webp"
           required
-          onChange={(e) => setNazevSouboru(e.target.files?.[0]?.name ?? '')}
+          onChange={(e) => vyberSouboru(e.target.files?.[0])}
         />
       </div>
 

@@ -35,6 +35,22 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
 
+  experimental: {
+    serverActions: {
+      /* Fotky do galerie se nahrávají server akcí a ta má výchozí strop
+         těla 1 MB — fotka z mobilu se do něj nevejde a upload spadl na
+         „Body exceeded 1 MB limit" dřív, než se k němu vůbec dostala
+         kontrola v src/lib/storage.ts.
+
+         Hodnota musí být VYŠŠÍ než limit v storage.ts (12 MB), protože se do
+         těla počítají i hranice multipartu a ostatní pole formuláře —
+         dokumentace doporučuje nechat 10–20 kB rezervy. Aby uživatel dostal
+         českou hlášku místo pádu, musí odmítnout velkou fotku storage.ts,
+         ne tenhle strop. */
+      bodySizeLimit: '13mb',
+    },
+  },
+
   async redirects() {
     return stareWeby.map(([source, destination]) => ({
       source,

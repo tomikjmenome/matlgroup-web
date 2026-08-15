@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from 'react';
 
 import { ulozRealizaci, type StavFormulare } from '../akce';
+import { MAX_MB_FOTKY, zkontrolujVelikost } from '../limit-fotky';
 
 const VYCHOZI: StavFormulare = {};
 
@@ -43,6 +44,22 @@ export default function FormularRealizace({ hodnoty, sluzby, znacky }: Props) {
   const souborRef = useRef<HTMLInputElement>(null);
   const [nazevSouboru, setNazevSouboru] = useState('');
   const [fotkaZmizela, setFotkaZmizela] = useState(false);
+  const [chybaSouboru, setChybaSouboru] = useState<string | null>(null);
+
+  /* Velikost se hlídá už při výběru. Bez toho by se deset megabajtů poslalo
+     na server jen proto, aby je odmítl — a nad stropem server akce by se
+     místo české hlášky ukázala anglická hláška rámce. */
+  function vyberSouboru(soubor: File | undefined) {
+    const chyba = zkontrolujVelikost(soubor);
+    setChybaSouboru(chyba);
+
+    if (chyba) {
+      if (souborRef.current) souborRef.current.value = '';
+      setNazevSouboru('');
+      return;
+    }
+    setNazevSouboru(soubor?.name ?? '');
+  }
 
   useEffect(() => {
     if (!stav.chyba) return;
@@ -191,11 +208,16 @@ export default function FormularRealizace({ hodnoty, sluzby, znacky }: Props) {
           type="file"
           ref={souborRef}
           accept="image/jpeg,image/png,image/webp"
-          onChange={(e) => setNazevSouboru(e.target.files?.[0]?.name ?? '')}
+          onChange={(e) => vyberSouboru(e.target.files?.[0])}
         />
+        {chybaSouboru && (
+          <span className="mga-chyba" role="alert" aria-live="polite">
+            {chybaSouboru}
+          </span>
+        )}
         <span className="mga-napoveda">
-          JPEG, PNG nebo WebP do 12 MB. Fotka se automaticky zmenší a odstraní se z ní
-          údaje o místě pořízení.
+          JPEG, PNG nebo WebP do {MAX_MB_FOTKY} MB. Fotka se automaticky zmenší a
+          odstraní se z ní údaje o místě pořízení.
           {nazevSouboru && <strong> Vybráno: {nazevSouboru}</strong>}
         </span>
       </div>
