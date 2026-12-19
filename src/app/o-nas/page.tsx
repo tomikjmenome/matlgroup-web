@@ -57,7 +57,7 @@ export default function ONas() {
           </h1>
           <p className="mg-phero__lead">
             Jsme rodinná dílna v Rajhradicích u Brna. Když nám svěříte auto, jednáte vždy napřímo
-            s majitelem — a než bude hotovo, usadíme vás ke kávě.
+            s majitelem.
           </p>
         </div>
       </header>

@@ -202,7 +202,7 @@ export default function Antikoroze() {
                 Tohle je jen zlomek naší práce
               </span>
               <span style={{ font: "400 16.5px 'Barlow',sans-serif", color: '#9a9da1' }}>
-                Přes <strong style={{ color: '#fff' }}>1500 zdokumentovaných zakázek</strong> —
+                Přes <strong style={{ color: '#fff' }}>X zdokumentovaných zakázek</strong> —
                 fotky i videa z každé realizace.
               </span>
             </span>

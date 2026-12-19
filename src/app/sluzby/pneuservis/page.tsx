@@ -139,8 +139,7 @@ export default function Pneuservis() {
             Pneuservis
           </h1>
           <p className="mg-phero__lead" data-heroline="">
-            Přezutí, vyvážení, opravy defektů i uskladnění přes sezónu. Jezdí se na objednání — a
-            než bude hotovo, usadíme vás ke kávě.
+            Přezutí, vyvážení, opravy defektů i uskladnění přes sezónu. Jezdí se na objednání.
           </p>
           <div className="mg-phero__cta" data-heroline="">
             <a className="mg-btn mg-btn--red mg-btn--lg" href="#cenik">

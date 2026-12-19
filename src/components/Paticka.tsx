@@ -43,7 +43,7 @@ export function Paticka() {
           <span className="mg-footer__txt">
             {FIRMA.ulice}, {FIRMA.obec}
           </span>
-          <span className="mg-footer__txt">Po–Pá 8:00–17:00</span>
+          <span className="mg-footer__txt">Otevřeno po telefonické domluvě</span>
         </div>
         <div className="mg-footer__col">
           <strong className="mg-footer__h">Sledujte nás</strong>
@@ -93,7 +93,7 @@ export function PatickaMobil() {
             <span className="mg-footerm__txt">
               {FIRMA.ulice}, {FIRMA.obec}
             </span>
-            <span className="mg-footerm__txt">Po–Pá 8:00–17:00</span>
+            <span className="mg-footerm__txt">Otevřeno po telefonické domluvě</span>
           </div>
         </div>
         <Socialni mobil />
