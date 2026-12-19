@@ -150,12 +150,21 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 /* nadpis sekce (červená patka jako na homepage) */
 /* position:relative je nutné — bez něj se .mg-tex uvnitř sekce neukotví k sekci,
    ale k celé stránce, a textura se objeví jen v horním pruhu */
-.mg-sec{position:relative;overflow:hidden;padding:78px 48px;}
+/* overflow: ořezává .mg-tex, aby textura nepřetekla ze sekce.
+   `clip` musí být až za `hidden` a je to podstatný rozdíl: `hidden` vyrobí
+   scroll kontejner a tím ZABIJE position:sticky uvnitř sekce — filtrační
+   panel v galerii kvůli tomu neuměl zůstat na místě. `clip` ořezává stejně,
+   ale scroll kontejner nedělá. Starší prohlížeč `clip` nezná a nechá si
+   `hidden`, takže se nic nerozbije. NESLUČOVAT zpátky do jedné deklarace. */
+.mg-sec{position:relative;overflow:hidden;overflow:clip;padding:78px 48px;}
 .mg-sec--alt{background:#F7F7F5;}
 .mg-sec--dark{background:#101113;color:#fff;}
 .mg-sec__label{display:block;font:600 13px 'Barlow',sans-serif;letter-spacing:3px;color:#D2232E;margin-bottom:10px;}
 .mg-sec__h2{font:italic 900 56px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.5px;margin:0 0 34px;}
 .mg-sec--dark .mg-sec__h2{color:#fff;}
+/* mezinadpis uvnitř sekce — o stupeň níž než h2, stejná rodina i sklon */
+.mg-sec__h3{font:italic 800 30px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#101113;margin:0 0 16px;}
+.mg-sec--dark .mg-sec__h3{color:#fff;}
 
 /* běžný text */
 .mg-prose p{font:400 17.5px/1.75 'Barlow',sans-serif;color:#3d4045;margin:0 0 18px;}
@@ -211,7 +220,10 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 @keyframes mgSlideRule{from{transform:scaleX(0);}to{transform:scaleX(1);}}
 
 /* --- ovládací pruh pod jevištěm --- */
-.mg-slides__tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:#26292c;margin-top:2px;}
+/* Počet sloupců se řídí počtem kroků — generátor (tools/slides.js) nastaví
+   --kroku inline. Napevno zadaných 5 by u čtyřkrokového postupu nechalo
+   viset prázdné pole. */
+.mg-slides__tabs{display:grid;grid-template-columns:repeat(var(--kroku,5),1fr);gap:2px;background:#26292c;margin-top:2px;}
 .mg-slides__tab{position:relative;overflow:hidden;display:block;width:100%;text-align:left;cursor:pointer;
   background:#101113;color:#8a8d90;border:0;padding:20px 20px 24px;font:inherit;
   transition:background .3s ease,color .3s ease;}
@@ -283,6 +295,43 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .mg-price tr:hover .mg-price__val--ask{color:#D2232E;}
 .mg-price__note{font:400 14px/1.6 'Barlow',sans-serif;color:#8a8d90;margin-top:14px;}
 
+/* ---------- balíčky vedle sebe ----------
+   Unikátní prvek stránky čištění (plán §4). Karta ukazuje obě ceny zvlášť —
+   interiér a exteriér jsou dva samostatné ceníky a nesčítají se. */
+.mg-baliky{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#E4E4E1;margin-top:26px;}
+.mg-balik{position:relative;display:flex;flex-direction:column;background:#fff;padding:30px 28px 28px;}
+.mg-balik::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:#D2232E;
+  transform:scaleX(0);transform-origin:left;transition:transform .3s ease;}
+.mg-balik:hover::before{transform:scaleX(1);}
+.mg-balik--top{background:#101113;}
+.mg-balik--top::before{transform:scaleX(1);}
+.mg-balik__stitek{position:absolute;top:0;right:0;font:600 11px 'Barlow',sans-serif;letter-spacing:1.5px;
+  text-transform:uppercase;color:#fff;background:#D2232E;padding:6px 12px;}
+.mg-balik__n{font:italic 900 30px/1 'Barlow Condensed',sans-serif;color:#c9ccd0;}
+.mg-balik--top .mg-balik__n{color:#4a4e53;}
+.mg-balik__h{font:italic 800 30px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px;
+  color:#101113;margin:6px 0 4px;}
+.mg-balik--top .mg-balik__h{color:#fff;}
+.mg-balik__t{font:400 15px/1.55 'Barlow',sans-serif;color:#8a8d90;margin:0 0 20px;}
+.mg-balik__ceny{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-top:1px solid #E4E4E1;border-bottom:1px solid #E4E4E1;}
+.mg-balik--top .mg-balik__ceny{border-color:#2b2e31;}
+.mg-balik__radek{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+.mg-balik__kde{font:600 12px 'Barlow',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#8a8d90;}
+.mg-balik__cena{font:italic 800 24px 'Barlow Condensed',sans-serif;color:#101113;white-space:nowrap;}
+.mg-balik--top .mg-balik__cena{color:#fff;}
+.mg-balik__co{list-style:none;margin:18px 0 22px;padding:0;display:flex;flex-direction:column;gap:9px;}
+.mg-balik__co li{position:relative;padding-left:20px;font:400 15px/1.5 'Barlow',sans-serif;color:#3d4045;}
+.mg-balik--top .mg-balik__co li{color:#c3c6c9;}
+.mg-balik__co li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;
+  background:#D2232E;transform:skewX(-8deg);}
+.mg-balik__btn{margin-top:auto;}
+
+@media (max-width:1100px){ .mg-baliky{grid-template-columns:1fr;} }
+@media (max-width:860px){
+  .mg-balik{padding:26px 22px 24px;}
+  .mg-balik__h{font-size:26px;}
+}
+
 /* FAQ (obecné, mimo #faq-g / #faq-m) */
 .mg-faq{max-width:none;}
 .mg-faq details{border-bottom:1px solid #E4E4E1;interpolate-size:allow-keywords;}
@@ -314,6 +363,111 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .mg-check{display:flex;align-items:flex-start;gap:10px;font:400 14.5px/1.55 'Barlow',sans-serif;color:#6b6e73;}
 .mg-check input{margin-top:3px;accent-color:#D2232E;width:17px;height:17px;flex:0 0 auto;}
 .mg-form__note{grid-column:1/-1;font:400 13.5px/1.6 'Barlow',sans-serif;color:#8a8d90;}
+
+/* ---------- pás fotek v sekci podstránky ----------
+   Placeholdery (.img-slot) drží rozvržení, dokud klient nedodá
+   fotodokumentaci — sekce tak nevypadá rozbitě ani prázdně.
+   Až fotky přijdou, stačí uvnitř .img-slot nahradit <span> za
+   <img class="img-load" data-src="…" alt="…">, nic dalšího se nemění. */
+.mg-fotky{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;}
+.mg-fotky .img-slot{aspect-ratio:4/3;}
+/* dvě fotky vedle sebe — ať se dvojice neroztáhne do třetinové mřížky */
+.mg-fotky--2{grid-template-columns:repeat(2,1fr);}
+.mg-fotky--2 .img-slot{aspect-ratio:16/10;}
+@media (max-width:860px){ .mg-fotky{grid-template-columns:1fr 1fr;gap:10px;} }
+@media (max-width:520px){ .mg-fotky,.mg-fotky--2{grid-template-columns:1fr;} }
+
+/* ============================================================
+   KALKULAČKA PŘEPRAVY  (Preprava.dc.html)
+   Tmavý panel v duchu .mg-cta — formulář vlevo, výsledek vpravo.
+   Bez JS zůstává celý blok skrytý přes [hidden], viz kalkulacka-ui.js.
+   ============================================================ */
+.mg-kalk{position:relative;overflow:hidden;background:#101113;color:#fff;padding:44px 46px;}
+.mg-kalk[hidden]{display:none;}
+.mg-kalk__accent{position:absolute;top:0;right:0;bottom:0;width:300px;background:linear-gradient(#D2232E,#8f141c);transform:skewX(-18deg) translateX(120px);opacity:.14;pointer-events:none;}
+.mg-kalk__tex{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 26px);pointer-events:none;}
+.mg-kalk__in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;}
+
+/* ---- levý sloupec: formulář ---- */
+.mg-kalk__h{font:italic 900 34px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 6px;}
+.mg-kalk__t{font:400 15.5px/1.6 'Barlow',sans-serif;color:#9a9da1;margin:0 0 22px;}
+.mg-kalk__form{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.mg-kalk__full{grid-column:1/-1;}
+.mg-kalk .mg-field label{color:#8a8d90;}
+.mg-kalk .mg-field input,.mg-kalk .mg-field select{background:#17191b;border-color:#2b2e31;color:#fff;}
+.mg-kalk .mg-field input::placeholder{color:#6b6e73;}
+.mg-kalk .mg-field input:focus,.mg-kalk .mg-field select:focus{border-color:#D2232E;box-shadow:0 0 0 3px rgba(210,35,46,.2);}
+.mg-kalk .mg-check{color:#9a9da1;}
+/* dotykové cíle: na mobilu je 70–80 % návštěv, zaškrtávátko musí být trefitelné */
+.mg-kalk__volby{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:2px;}
+.mg-kalk__volby .mg-check{min-height:44px;align-items:center;}
+
+/* ---- stav (hledám / chyba) ---- */
+.mg-kalk__stav{grid-column:1/-1;font:500 14.5px/1.5 'Barlow',sans-serif;color:#9a9da1;margin:0;}
+.mg-kalk__stav[hidden]{display:none;}
+.mg-kalk[data-stav="chyba"] .mg-kalk__stav,
+.mg-kalk[data-stav="rucne"] .mg-kalk__stav{color:#ff8189;}
+.mg-kalk[data-stav="hleda"] .mg-kalk__stav{color:#fff;}
+/* tečky u „hledám" — pohyb jen tam, kde ho uživatel povolil */
+.mg-kalk[data-stav="hleda"] .mg-kalk__stav::after{content:'';display:inline-block;width:6px;height:6px;margin-left:8px;border-radius:50%;background:#D2232E;animation:mgKalkPuls 1s ease-in-out infinite;vertical-align:middle;}
+@keyframes mgKalkPuls{0%,100%{opacity:.25;}50%{opacity:1;}}
+.mg-kalk__rucne[hidden]{display:none;}
+
+/* ---- pravý sloupec: výsledek ---- */
+.mg-kalk__vysledek{background:#17191b;border-left:4px solid #D2232E;padding:26px 28px;}
+.mg-kalk__vysledek[hidden]{display:none;}
+.mg-kalk__prazdno{background:#17191b;border-left:4px solid #2b2e31;padding:26px 28px;font:400 15.5px/1.65 'Barlow',sans-serif;color:#6b6e73;}
+.mg-kalk__vysledek:not([hidden])+.mg-kalk__prazdno{display:none;}
+.mg-kalk__kudy{font:600 13px 'Barlow',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#8a8d90;margin:0 0 16px;}
+.mg-kalk__castka{display:flex;flex-direction:column;gap:2px;padding-bottom:18px;border-bottom:1px solid #2b2e31;}
+.mg-kalk__castka-l{font:600 12.5px 'Barlow',sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#D2232E;}
+.mg-kalk__castka-v{font:italic 900 clamp(38px,6vw,54px)/1 'Barlow Condensed',sans-serif;color:#fff;}
+.mg-kalk__castka-d{font:400 14px 'Barlow',sans-serif;color:#8a8d90;}
+.mg-kalk__rozpis{list-style:none;margin:18px 0 0;padding:0;}
+.mg-kalk__rozpis li{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid #202325;font:400 15px 'Barlow',sans-serif;color:#9a9da1;}
+.mg-kalk__rozpis li:last-child{border-bottom:none;}
+.mg-kalk__rozpis strong{font:italic 800 18px 'Barlow Condensed',sans-serif;color:#fff;white-space:nowrap;}
+.mg-kalk__disclaimer{font:400 13.5px/1.6 'Barlow',sans-serif;color:#8a8d90;margin:18px 0 0;}
+.mg-kalk__disclaimer strong{color:#fff;font-weight:600;}
+.mg-kalk__akce{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;}
+.mg-kalk__zdroj{position:relative;z-index:2;margin:26px 0 0;font:400 12.5px/1.6 'Barlow',sans-serif;color:#5a5d61;}
+.mg-kalk__zdroj a{color:#8a8d90;text-decoration:underline;}
+
+/* ---- animace ----
+   Výsledek se nesmí jen objevit — je to jediné místo, kde stránka
+   odpovídá na akci uživatele, tak ať je ta odpověď vidět. */
+@keyframes mgPoIn{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:none;}}
+@keyframes mgKalkIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+@keyframes mgKalkRadek{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:none;}}
+@keyframes mgKalkPruh{from{transform:scaleY(0);}to{transform:scaleY(1);}}
+
+.mg-kalk__vysledek{position:relative;}
+/* červený pruh vlevo vyjede shora, ne že tam prostě je */
+.mg-kalk__vysledek.is-in{animation:mgKalkIn .5s cubic-bezier(.22,1,.36,1) both;}
+.mg-kalk__vysledek.is-in::after{content:'';position:absolute;left:-4px;top:0;bottom:0;width:4px;
+  background:#D2232E;transform-origin:top;animation:mgKalkPruh .5s cubic-bezier(.22,1,.36,1) both;}
+.mg-kalk__vysledek.is-in .mg-kalk__rozpis li{animation:mgKalkRadek .4s cubic-bezier(.22,1,.36,1) both;
+  animation-delay:calc(.22s + var(--i,0)*.06s);}
+.mg-kalk__vysledek.is-in .mg-kalk__disclaimer,
+.mg-kalk__vysledek.is-in .mg-kalk__akce{animation:mgKalkRadek .45s cubic-bezier(.22,1,.36,1) both;
+  animation-delay:calc(.3s + var(--radku,0)*.06s);}
+
+@media (max-width:1100px){
+  .mg-kalk__in{grid-template-columns:1fr;gap:32px;}
+}
+@media (max-width:860px){
+  .mg-kalk{padding:32px 22px;}
+  .mg-kalk__form{grid-template-columns:1fr;}
+  .mg-kalk__volby{flex-direction:column;gap:4px;}
+  .mg-kalk__vysledek,.mg-kalk__prazdno{padding:22px 20px;}
+  .mg-kalk__akce .mg-btn{width:100%;justify-content:center;}
+}
+@media (prefers-reduced-motion:reduce){
+  .mg-kalk[data-stav="hleda"] .mg-kalk__stav::after{animation:none;opacity:.8;}
+  .mg-kalk__vysledek.is-in,
+  .mg-kalk__vysledek.is-in::after,
+  .mg-kalk__vysledek.is-in *{animation:none !important;}
+}
 
 /* ---------- before / after posuvník ---------- */
 /* žádné max-height — při zastropované výšce prohlížeč kvůli aspect-ratio
@@ -353,6 +507,11 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 /* ---------- pás "další služby" na konci podstránky ---------- */
 /* všech šest služeb natvrdo v jednom řádku */
 .mg-more{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:#26292c;}
+/* Varianta se čtyřmi dlaždicemi ("co děláme" / "co převezeme").
+   Musí to být třída, ne inline style="grid-template-columns:..." — inline
+   zápis přebije media query níž a na telefonu pak zůstanou 4 sloupce,
+   ve kterých se nadpisy lámou po slabikách. */
+.mg-more--4{grid-template-columns:repeat(4,1fr);}
 .mg-more__i{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;
   min-height:150px;background:#101113;color:#fff;padding:20px 16px 18px;transition:background .3s ease;}
 .mg-more__i::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:#D2232E;
@@ -404,7 +563,13 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
   .mg-ba__handle::after{width:44px;height:44px;font-size:18px;}
   .mg-empty{padding:32px 20px;}
   .mg-more{grid-template-columns:repeat(2,1fr);}
+  .mg-more--4{grid-template-columns:repeat(2,1fr);}
   .mg-more__i{min-height:110px;padding:16px 14px 14px;}
+}
+@media (max-width:520px){
+  /* na úzkém telefonu se ani dva sloupce nadpisů nevejdou bez lámání */
+  .mg-more--4{grid-template-columns:1fr;}
+  .mg-more--4 .mg-more__i{min-height:0;}
 }
 @media (max-width:860px){
   .mg-phero{padding:38px 20px 44px;}
@@ -413,6 +578,7 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
   .mg-phero__accent{display:none;}
   .mg-sec{padding:46px 20px;}
   .mg-sec__h2{font-size:36px;margin-bottom:24px;}
+  .mg-sec__h3{font-size:24px;}
   .mg-prose p{font-size:16.5px;}
   .mg-cta{padding:44px 20px;}
   .mg-cta__h{font-size:34px;}
@@ -429,7 +595,11 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 
 
 /* --- mřížka --- */
-.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+/* overflow-anchor:none — Chrome sám dorovnává scroll, když se mění výška
+   obsahu nad viewportem. Při filtrování dlaždice mizí a objevují se, takže
+   to dorovnávání přebíjelo náš posun na začátek výsledků a stránka skončila
+   jinde, než měla. Tady o kotvení nestojíme, filtr řídí pozici sám. */
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;overflow-anchor:none;}
 .g-item{position:relative;display:flex;flex-direction:column;background:#101113;box-shadow:0 0 0 1px #E4E4E1;overflow:hidden;}
 .g-item[hidden]{display:none;}
 .g-item__media{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;
@@ -461,6 +631,17 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .g-detail__fakta div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #E4E4E1;}
 .g-detail__fakta dt{font:600 13px 'Barlow',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#8a8d90;}
 .g-detail__fakta dd{margin:0;font:600 15.5px 'Barlow',sans-serif;color:#101113;text-align:right;}
+/* tělo realizace — bloky textu a fotek v pořadí z galerie.json */
+.g-detail__obsah{margin-top:52px;}
+.g-blok+.g-blok{margin-top:44px;}
+.g-blok--text{max-width:760px;}
+.g-blok__h{font:italic 800 30px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;
+  letter-spacing:.5px;color:#101113;margin:0 0 16px;}
+.g-blok__foto{aspect-ratio:16/9;width:100%;}
+.g-blok__popisek{font:400 14.5px/1.6 'Barlow',sans-serif;color:#8a8d90;margin:12px 0 0;
+  padding-left:14px;border-left:2px solid #D2232E;}
+.g-blok .mg-prose p:last-child{margin-bottom:0;}
+
 .g-detail__sousedi{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:52px;background:#E4E4E1;}
 .g-detail__nav{display:flex;flex-direction:column;gap:5px;background:#F7F7F5;padding:22px 24px;transition:background .3s ease;}
 .g-detail__nav:hover{background:#101113;}
@@ -476,6 +657,10 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 @media (max-width:860px){
   .g-item__h{font-size:15px;}
   .g-detail__hlavni{aspect-ratio:4/3;}
+  .g-blok__foto{aspect-ratio:4/3;}
+  .g-blok__h{font-size:25px;}
+  .g-detail__obsah{margin-top:38px;}
+  .g-blok+.g-blok{margin-top:32px;}
   .g-detail__fotky{grid-template-columns:1fr;}
   .g-detail__sousedi{grid-template-columns:1fr;}
   .g-detail__nav--next{text-align:left;}
@@ -491,7 +676,14 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 .g-layout{display:grid;grid-template-columns:268px 1fr;gap:48px;align-items:start;}
 
 /* --- panel --- */
-.g-side{position:sticky;top:112px;}
+/* Lepkavý filtrační panel.
+   max-height je tu podstatná, ne kosmetická: sticky se smí posouvat jen uvnitř
+   své buňky mřížky, takže panel vyšší než okno se přilepí jen na pár desítek
+   pixelů a pak odjede s obsahem — vypadá to, jako by „skočil" a nechal nad
+   sebou prázdno. Když se vejde do okna, drží celou dobu.
+   Vlastní overflow na sticky prvku jeho lepkavost neruší. */
+.g-side{position:sticky;top:112px;max-height:calc(100vh - 136px);overflow-y:auto;
+  scrollbar-width:thin;overscroll-behavior:contain;}
 .g-side__body{display:flex;flex-direction:column;gap:30px;}
 .g-side__blok{display:flex;flex-direction:column;gap:12px;}
 .g-side__h{font:600 12px 'Barlow',sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#8a8d90;
@@ -562,7 +754,9 @@ section[id],header[id],div[id]{scroll-margin-top:84px;}
 @media (max-width:900px){
   /* panel se sbalí pod tlačítko a mřížka dostane celou šířku */
   .g-layout{grid-template-columns:1fr;gap:0;}
-  .g-side{position:static;}
+  /* na mobilu se panel rozbaluje pod tlačítkem — omezení výšky z desktopu
+     by ho oříznulo a vyrobilo v něm druhý posuvník */
+  .g-side{position:static;max-height:none;overflow:visible;}
   .g-side__toggle{display:flex;}
   .g-side__body{display:none;padding-bottom:28px;}
   .g-side.is-open .g-side__body{display:flex;}

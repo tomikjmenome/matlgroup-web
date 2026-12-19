@@ -127,8 +127,59 @@
       entries.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } });
     }, {threshold:0, rootMargin:'0px 0px -8% 0px'});
     items.forEach(function(el){ io.observe(el); });
-    // pojistka: cokoli neodhaleného (rychlý scroll, skok na kotvu) po 2 s zobraz
-    setTimeout(function(){ items.forEach(function(el){ if(!el.dataset.revealed){ el.style.opacity=''; el.style.animation=''; el.dataset.revealed='1'; io.unobserve(el);} }); }, 2000);
+    /* Pojistka pro rychlý scroll a skok na kotvu: co je po 2 s na obrazovce
+       a pořád skryté, rovnou zobraz.
+       Dřív se takhle odemklo VŠECHNO včetně sekcí hluboko pod ohybem — ty pak
+       při doscrollování jen naskočily bez animace. Pojistka proto sahá jen na
+       to, co uživatel opravdu vidí; zbytek dál čeká na svůj scroll. */
+    setTimeout(function(){
+      items.forEach(function(el){
+        if(el.dataset.revealed) return;
+        var r = el.getBoundingClientRect();
+        if(r.top < innerHeight && r.bottom > 0){ show(el); io.unobserve(el); }
+      });
+    }, 2000);
+  }
+
+  /* ---------- postupné nabíhání prvků ve skupině ----------
+     [data-reveal] animuje celý blok naráz, takže dlaždice a kroky postupu
+     "prostě naskočí". Tohle rozjede potomky jeden po druhém — pohyb pak
+     vede oko odshora dolů místo jednoho bliknutí.
+
+     Použití:  <div class="mg-more" data-reveal-po>  (potomci = dlaždice)
+     Skrývání řeší JS, ne CSS — bez JS musí obsah zůstat vidět. */
+  if (!reduce && 'IntersectionObserver' in window){
+    var skupiny = document.querySelectorAll('[data-reveal-po]');
+    var KROK = 0.075;      // prodleva mezi sousedy v sekundách
+    var STROP = 0.6;       // u dlouhých seznamů ať se čekání nesčítá donekonečna
+
+    skupiny.forEach(function(g){
+      [].forEach.call(g.children, function(dite){ dite.style.opacity = '0'; });
+    });
+
+    function rozjed(g){
+      if(g.dataset.revealedPo) return;
+      g.dataset.revealedPo = '1';
+      [].forEach.call(g.children, function(dite, i){
+        dite.style.opacity = '';
+        dite.style.animation = 'mgPoIn .55s cubic-bezier(.22,1,.36,1) both';
+        dite.style.animationDelay = Math.min(i * KROK, STROP) + 's';
+      });
+    }
+
+    var io3 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ rozjed(e.target); io3.unobserve(e.target); } });
+    }, {threshold:0, rootMargin:'0px 0px -12% 0px'});
+    skupiny.forEach(function(g){ io3.observe(g); });
+
+    /* stejná pojistka jako u [data-reveal] — také jen na to, co je vidět */
+    setTimeout(function(){
+      skupiny.forEach(function(g){
+        if(g.dataset.revealedPo) return;
+        var r = g.getBoundingClientRect();
+        if(r.top < innerHeight && r.bottom > 0){ rozjed(g); io3.unobserve(g); }
+      });
+    }, 2500);
   }
 
   /* hero lines stagger */
@@ -216,10 +267,34 @@
   (function(){
     var sel = document.querySelector('[data-sluzba-select]');
     if(!sel) return;
-    var slug = new URLSearchParams(location.search).get('sluzba');
-    if(!slug) return;
-    var ok = [].some.call(sel.options, function(o){ return o.value === slug; });
-    if(ok) sel.value = slug;
+    var q = new URLSearchParams(location.search);
+    var slug = q.get('sluzba');
+    if(slug){
+      var ok = [].some.call(sel.options, function(o){ return o.value === slug; });
+      if(ok) sel.value = slug;
+    }
+
+    /* Příchod z kalkulačky přepravy: parametry odkud/kam/km/prepravnik/cena
+       se složí do zprávy, aby zákazník nemusel psát znovu, co už zadal.
+       Přepisuje se jen prázdné pole — rozepsaný text uživatele nikdy. */
+    var zprava = document.querySelector('[name="zprava"]');
+    var kam = q.get('kam');
+    if(!zprava || zprava.value.trim() || !kam) return;
+
+    var km = q.get('km'), cena = q.get('cena');
+
+    /* Šipka místo předložek schválně: „z Rajhradice do Praha" by bylo
+       gramaticky špatně a skloňovat názvy obcí ve frontendu nejde spolehlivě. */
+    var radky = [
+      'Poptávám přepravu vozidla na trase ' + (q.get('odkud') || 'Rajhradice') + ' → ' + kam + '.',
+      km ? 'Vzdálenost podle kalkulačky: ' + km + ' km.' : null,
+      q.get('prepravnik') ? 'Přepravník: ' + q.get('prepravnik') + '.' : null,
+      cena ? 'Orientační cena z webu: ' + String(cena).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Kč bez DPH.' : null,
+      '',
+      'Doplňte prosím vozidlo a termín:'
+    ].filter(function(r){ return r !== null; });   // prázdný řádek musí zůstat
+
+    zprava.value = radky.join('\n');
   })();
 
   /* --- poptávkový formulář bez backendu ---
@@ -379,7 +454,7 @@
     var grid = document.querySelector('[data-gallery-grid]');
     if(!grid) return;
 
-    var KROK    = 12;                                   // kolik dlaždic přibude naráz
+    var KROK    = 24;                                   // kolik dlaždic přibude naráz
     var items   = [].slice.call(grid.querySelectorAll('.g-item'));
     var selects = [].slice.call(document.querySelectorAll('[data-filter]'));
     var searchEl= document.querySelector('[data-gallery-search]');
@@ -488,6 +563,39 @@
       }
       if(clearBtn) clearBtn.hidden = !q;
       prepocitejDlazdice();
+      pripniFiltrKDlazdicim();
+    }
+
+    /* Dlaždice si berou aktuální filtr s sebou do detailu.
+       Bez toho se filtr při otevření realizace tiše zahodil: návštěvník si
+       vybral třeba antikorozi, otevřel jednu práci, klikl na „Další" — a
+       přistál u pneuservisu. Detail si z adresy spočítá sousedy uvnitř výběru
+       a stejný filtr použije i pro návrat do galerie. */
+    function pripniFiltrKDlazdicim(){
+      var qs = location.search;   // doUrl() sem právě zapsal stav filtrů
+      items.forEach(function(el){
+        var zaklad = el.getAttribute('href').split('?')[0];
+        el.setAttribute('href', zaklad + qs);
+      });
+    }
+
+    /* Po zúžení filtru se výsledky posunou do záběru.
+       Bez toho zůstane odscrollovaný uživatel viset v místě, kde po zúžení
+       výběru žádné dlaždice nejsou — stránka se zkrátí, scroll se ořízne
+       a on kouká do prázdna nad patičkou. Volá se jen při ZMĚNĚ filtru,
+       ne při psaní do hledání (to by mu skákalo pod rukama) a ne při
+       „načíst další" (tam se přidává dolů, kde uživatel právě je). */
+    var mainEl = document.querySelector('.g-main');
+    function ukazVysledky(){
+      if(!mainEl) return;
+      var top = mainEl.getBoundingClientRect().top;
+      if(top >= 90) return;                       // výsledky jsou vidět, nehýbat
+      var cil = window.scrollY + top - 100;       // kousek pod zmenšenou lištou
+      /* Skok, ne plynulý posun. Během plynulého scrollu se dopočítávají
+         rozměry mizejících a objevujících se dlaždic a prohlížeč do toho
+         zasahuje vlastním dorovnáváním — výsledek pak skončí jinde.
+         Instant je tu i správnější pocitově: výsledky se mění naráz. */
+      window.scrollTo({ top: Math.max(0, cil), behavior: 'instant' });
     }
 
     /* filtry v adrese: galerie.html?sluzba=antikoroze&znacka=Škoda */
@@ -521,7 +629,7 @@
     }
 
     selects.forEach(function(sel){
-      sel.addEventListener('change', function(){ limit = KROK; doUrl(); vykresli(); });
+      sel.addEventListener('change', function(){ limit = KROK; doUrl(); vykresli(); ukazVysledky(); });
     });
     if(searchEl){
       var t = null;
@@ -543,7 +651,7 @@
           x.classList.toggle('is-on', on);
           x.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
-        limit = KROK; doUrl(); vykresli();
+        limit = KROK; doUrl(); vykresli(); ukazVysledky();
       });
     });
 

@@ -56,6 +56,38 @@
 </head>
 <body>
 
+<div class="mg-pageload" data-pageload="" role="presentation" aria-hidden="true">
+  <svg class="mg-pageload__m" viewBox="0 0 157.52 117" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <path class="mg-pageload__p" pathLength="1" d="M129.36,116.96h-22.21s13.26-45.16,13.26-45.16l-38.26,35.86-9.6,9.34-18.05-.03,7.8-58.18-11.25,11.27-22.59,23.1-21.4,21.77c-.53.54-1.98,2.05-1.98,2.05l-5.07-.03v-24.18s6.8-7.05,6.8-7.05l25.21-25.61,37.33-37.81L91.38,0l-13.1,87.91,11.88-11.27,14.5-13.95,14.24-13.7,10.41-9.93,10.16-9.77,18.04-.12"></path>
+  </svg>
+</div>
+<script>
+(function(){
+  var el = document.currentScript.previousElementSibling;
+  if(!el || !el.hasAttribute('data-pageload')) return;
+  /* podruhé v téže návštěvě se překryv vůbec neukáže */
+  try{
+    if(sessionStorage.getItem('mg-uvod')){ el.remove(); return; }
+    sessionStorage.setItem('mg-uvod','1');
+  }catch(e){}
+  var klid = false;
+  try{ klid = matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  var MIN = klid ? 200 : 1150;         // ať se stihne dokreslit a vyplnit
+  var start = Date.now();
+  function pryc(){
+    setTimeout(function(){
+      el.classList.add('is-done');
+      setTimeout(function(){ if(el.parentNode) el.remove(); }, 500);
+    }, Math.max(0, MIN - (Date.now() - start)));
+  }
+  /* Čeká se na DOM, ne na 'load'. Fotky se stahují líně (img-load), takže
+     'load' přijde klidně o dvě vteřiny později a překryv by zbytečně
+     přesluhoval — obsah je přitom dávno připravený. */
+  if(document.readyState !== 'loading') pryc();
+  else document.addEventListener('DOMContentLoaded', pryc);
+})();
+</script>
+
 <nav class="mg-nav mg-only-d" data-shrinknav="">
   <a class="mg-nav__brand" href="../../index.html" aria-label="Matl Automotive Group — úvodní stránka">
     <img class="mg-nav__logo" src="../../assets/media/748b7f3b-4647-4deb-a417-37d1e6d5c639.png" alt="Matl Automotive Group">
@@ -108,13 +140,11 @@
     <div class="mg-notice"><div><span class="mg-notice__h">Ukázkový záznam</span><p class="mg-notice__t">Tahle realizace je zatím jen ukázka, aby bylo vidět, jak bude galerie fungovat. Skutečné zakázky a fotky sem doplníme.</p></div></div>
     <div class="mg-empty"><span class="mg-empty__tex"></span><span class="mg-empty__h">Fotky připravujeme</span><p class="mg-empty__t">K téhle realizaci zatím fotodokumentaci nemáme.</p></div>
 
-
-
     <div class="g-detail__pod">
       <div class="g-detail__text">
         <h2 class="mg-sec__h2" style="font-size:36px;margin-bottom:18px;">O realizaci</h2>
         <div class="mg-prose"><p>Fólie a polepy — realizace v dílně Matl Automotive Group v Rajhradicích u Brna.</p></div>
-        <a class="mg-btn mg-btn--red mg-btn--md" href="../../index.html#sluzby-g"><span>Více o službě Fólie a polepy</span></a>
+        <a class="mg-btn mg-btn--red mg-btn--md" href="../../Folie.dc.html"><span>Více o službě Fólie a polepy</span></a>
       </div>
       <dl class="g-detail__fakta">
         <div><dt>Služba</dt><dd>Fólie a polepy</dd></div>
@@ -124,6 +154,7 @@
         <div><dt>Datum realizace</dt><dd>19. 11. 2025</dd></div>
       </dl>
     </div>
+
 
     <div class="g-detail__sousedi">
       <a class="g-detail__nav g-detail__nav--prev" href="../ukazka-superb-detailing/"><span>← Předchozí</span><strong>Škoda Superb</strong></a>
@@ -141,7 +172,7 @@
     <div class="mg-footer__col">
       <strong class="mg-footer__h">Služby</strong>
       <a class="mg-footer__link" href="../../Antikoroze.dc.html">Antikorozní ochrana</a>
-      <a class="mg-footer__link" href="../../index.html#sluzby-g">Přeprava vozidel</a>
+      <a class="mg-footer__link" href="../../Preprava.dc.html">Přeprava vozidel</a>
       <a class="mg-footer__link" href="../../index.html#sluzby-g">Nákup a prodej · Detailing</a>
       <a class="mg-footer__link" href="../../index.html#sluzby-g">Fólie a polepy · Pneuservis</a>
     </div>
@@ -176,7 +207,7 @@
       <div class="mg-footerm__col">
         <strong class="mg-footerm__h">Služby</strong>
         <a class="mg-footerm__link" href="../../Antikoroze.dc.html">Antikorozní ochrana</a>
-        <a class="mg-footerm__link" href="../../index.html#sluzby-g">Přeprava vozidel</a>
+        <a class="mg-footerm__link" href="../../Preprava.dc.html">Přeprava vozidel</a>
         <a class="mg-footerm__link" href="../../index.html#sluzby-m">Nákup a prodej · Detailing</a>
         <a class="mg-footerm__link" href="../../index.html#sluzby-m">Fólie a polepy · Pneuservis</a>
       </div>

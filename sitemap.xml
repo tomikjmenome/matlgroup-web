@@ -7,14 +7,38 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://tomikjmenome.github.io/matlgroup-web/Preprava.dc.html</loc>
+    <lastmod>2026-08-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tomikjmenome.github.io/matlgroup-web/Antikoroze.dc.html</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-08-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tomikjmenome.github.io/matlgroup-web/NakupProdej.dc.html</loc>
+    <lastmod>2026-08-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tomikjmenome.github.io/matlgroup-web/Cisteni.dc.html</loc>
+    <lastmod>2026-08-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tomikjmenome.github.io/matlgroup-web/Folie.dc.html</loc>
+    <lastmod>2026-08-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://tomikjmenome.github.io/matlgroup-web/Pneuservis.dc.html</loc>
-    <lastmod>2026-08-08</lastmod>
+    <lastmod>2026-08-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
